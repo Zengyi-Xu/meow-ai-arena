@@ -1,0 +1,313 @@
+{
+ "schema": 1,
+ "complete": true,
+ "rating_method": "fixed-haixuan",
+ "mode": "formal",
+ "budget": {
+  "budget_kind": "cpu",
+  "step_ms": 10,
+  "first_ms": 1000,
+  "max_timeouts": 20
+ },
+ "reference": {
+  "path": "boomerang/results/海选成绩.json",
+  "board": "海选个人榜",
+  "anchor": "13 位选手平均 = 0"
+ },
+ "source_sha256": "d446b8962314dc51dc262ab45c31ecfaf4d842e24581b164b844a03e67f106f9",
+ "seed": 61001,
+ "full": true,
+ "games": 1664,
+ "games_by_mode": {
+  "duel": 1248,
+  "ffa": 416
+ },
+ "ratings": {
+  "duel": 117.86921097611543,
+  "ffa": 85.03771068821865
+ },
+ "rating": 101.45346083216704,
+ "rank": 3,
+ "opponents": [
+  {
+   "name": "astra",
+   "display": "GPT-6.2 Astra",
+   "rating": 306.1186101724577,
+   "ratings": {
+    "duel": 345.17719750393536,
+    "ffa": 267.0600228409801
+   },
+   "tally": {
+    "duel": [
+     23,
+     4,
+     69
+    ],
+    "ffa": [
+     21,
+     8,
+     67
+    ]
+   }
+  },
+  {
+   "name": "fable",
+   "display": "Claude Fable 5.2",
+   "rating": 131.98522540923216,
+   "ratings": {
+    "duel": 139.99574142863588,
+    "ffa": 123.97470938982846
+   },
+   "tally": {
+    "duel": [
+     44,
+     1,
+     51
+    ],
+    "ffa": [
+     43,
+     5,
+     48
+    ]
+   }
+  },
+  {
+   "name": "opus",
+   "display": "Claude Opus 5.5",
+   "rating": 76.29596369217981,
+   "ratings": {
+    "duel": 82.33122674378093,
+    "ffa": 70.26070064057869
+   },
+   "tally": {
+    "duel": [
+     62,
+     1,
+     33
+    ],
+    "ffa": [
+     50,
+     5,
+     41
+    ]
+   }
+  },
+  {
+   "name": "carbon",
+   "display": "Gemini 4 Carbon",
+   "rating": 50.98541594341466,
+   "ratings": {
+    "duel": 36.722803645276514,
+    "ffa": 65.2480282415528
+   },
+   "tally": {
+    "duel": [
+     57,
+     1,
+     38
+    ],
+    "ffa": [
+     39,
+     6,
+     51
+    ]
+   }
+  },
+  {
+   "name": "sol",
+   "display": "GPT-6.2 Sol",
+   "rating": 33.07588691189356,
+   "ratings": {
+    "duel": 81.48570163235419,
+    "ffa": -15.33392780856707
+   },
+   "tally": {
+    "duel": [
+     59,
+     2,
+     35
+    ],
+    "ffa": [
+     58,
+     6,
+     32
+    ]
+   }
+  },
+  {
+   "name": "hydrogen",
+   "display": "Gemini 4 Hydrogen",
+   "rating": 29.846392030379967,
+   "ratings": {
+    "duel": 51.14063920337204,
+    "ffa": 8.552144857387894
+   },
+   "tally": {
+    "duel": [
+     60,
+     1,
+     35
+    ],
+    "ffa": [
+     54,
+     7,
+     35
+    ]
+   }
+  },
+  {
+   "name": "grok",
+   "display": "Grok 4.7",
+   "rating": -0.9173474478782953,
+   "ratings": {
+    "duel": 4.549034187487069,
+    "ffa": -6.38372908324366
+   },
+   "tally": {
+    "duel": [
+     68,
+     0,
+     28
+    ],
+    "ffa": [
+     56,
+     5,
+     35
+    ]
+   }
+  },
+  {
+   "name": "glm",
+   "display": "GLM 5.3",
+   "rating": -9.442858374071516,
+   "ratings": {
+    "duel": 16.933671655533466,
+    "ffa": -35.8193884036765
+   },
+   "tally": {
+    "duel": [
+     60,
+     1,
+     35
+    ],
+    "ffa": [
+     56,
+     8,
+     32
+    ]
+   }
+  },
+  {
+   "name": "deepseek",
+   "display": "DeepSeek-V4.1-Flash",
+   "rating": -29.991056869767345,
+   "ratings": {
+    "duel": -33.65448030339613,
+    "ffa": -26.327633436138562
+   },
+   "tally": {
+    "duel": [
+     73,
+     1,
+     22
+    ],
+    "ffa": [
+     66,
+     3,
+     27
+    ]
+   }
+  },
+  {
+   "name": "kimi",
+   "display": "Kimi K3.1 Pro",
+   "rating": -83.54398982096879,
+   "ratings": {
+    "duel": -84.12415694002054,
+    "ffa": -82.96382270191705
+   },
+   "tally": {
+    "duel": [
+     66,
+     0,
+     30
+    ],
+    "ffa": [
+     68,
+     11,
+     17
+    ]
+   }
+  },
+  {
+   "name": "qwen",
+   "display": "千问 Qwen4-Max",
+   "rating": -87.08246315826797,
+   "ratings": {
+    "duel": -98.03313469578632,
+    "ffa": -76.13179162074962
+   },
+   "tally": {
+    "duel": [
+     66,
+     3,
+     27
+    ],
+    "ffa": [
+     67,
+     2,
+     27
+    ]
+   }
+  },
+  {
+   "name": "mimo",
+   "display": "MiMo V2.6 Pro",
+   "rating": -166.592781437526,
+   "ratings": {
+    "duel": -212.22780963422713,
+    "ffa": -120.95775324082491
+   },
+   "tally": {
+    "duel": [
+     76,
+     3,
+     17
+    ],
+    "ffa": [
+     76,
+     2,
+     18
+    ]
+   }
+  },
+  {
+   "name": "doubao",
+   "display": "豆包 Seed-Evolving",
+   "rating": -250.73699705107794,
+   "ratings": {
+    "duel": -330.2964344269453,
+    "ffa": -171.17755967521055
+   },
+   "tally": {
+    "duel": [
+     79,
+     0,
+     17
+    ],
+    "ffa": [
+     78,
+     2,
+     16
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "timeouts": 0,
+  "invalid": 0,
+  "dropped": 0,
+  "first_ms": 55.264,
+  "max_ms": 3.751
+ }
+}
