@@ -1,0 +1,58 @@
+{
+ "exe": "/Users/xutony99/Documents/deepseek-harness/default-workspace/boomerang/workspace/var_dash50k.exe",
+ "summary": {
+  "games": 300,
+  "w": 150,
+  "l": 147,
+  "d": 3,
+  "winrate": 0.505,
+  "ci": 0.05657749729353535
+ },
+ "per_opponent": {
+  "astra": {
+   "w": 17,
+   "l": 43,
+   "d": 0,
+   "kills": 17,
+   "throws": 88,
+   "blocks": 150,
+   "steps": 13870
+  },
+  "fable": {
+   "w": 28,
+   "l": 31,
+   "d": 1,
+   "kills": 29,
+   "throws": 22,
+   "blocks": 23,
+   "steps": 16046
+  },
+  "opus": {
+   "w": 33,
+   "l": 27,
+   "d": 0,
+   "kills": 32,
+   "throws": 60,
+   "blocks": 88,
+   "steps": 11066
+  },
+  "sol": {
+   "w": 32,
+   "l": 26,
+   "d": 2,
+   "kills": 34,
+   "throws": 32,
+   "blocks": 60,
+   "steps": 3925
+  },
+  "carbon": {
+   "w": 40,
+   "l": 20,
+   "d": 0,
+   "kills": 40,
+   "throws": 84,
+   "blocks": 145,
+   "steps": 9900
+  }
+ }
+}

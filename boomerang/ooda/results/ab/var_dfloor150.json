@@ -1,0 +1,58 @@
+{
+ "exe": "/Users/xutony99/Documents/deepseek-harness/default-workspace/boomerang/workspace/var_dfloor150.exe",
+ "summary": {
+  "games": 300,
+  "w": 143,
+  "l": 152,
+  "d": 5,
+  "winrate": 0.485,
+  "ci": 0.05655485950237462
+ },
+ "per_opponent": {
+  "astra": {
+   "w": 14,
+   "l": 45,
+   "d": 1,
+   "kills": 14,
+   "throws": 86,
+   "blocks": 127,
+   "steps": 13774
+  },
+  "fable": {
+   "w": 23,
+   "l": 35,
+   "d": 2,
+   "kills": 25,
+   "throws": 25,
+   "blocks": 24,
+   "steps": 16373
+  },
+  "opus": {
+   "w": 37,
+   "l": 23,
+   "d": 0,
+   "kills": 37,
+   "throws": 64,
+   "blocks": 107,
+   "steps": 11029
+  },
+  "sol": {
+   "w": 30,
+   "l": 28,
+   "d": 2,
+   "kills": 32,
+   "throws": 31,
+   "blocks": 55,
+   "steps": 3854
+  },
+  "carbon": {
+   "w": 39,
+   "l": 21,
+   "d": 0,
+   "kills": 39,
+   "throws": 82,
+   "blocks": 151,
+   "steps": 10044
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "exe": "/Users/xutony99/Documents/deepseek-harness/default-workspace/boomerang/workspace/ooda_player.exe",
+ "summary": {
+  "games": 300,
+  "w": 150,
+  "l": 147,
+  "d": 3,
+  "winrate": 0.505,
+  "ci": 0.05657749729353535
+ },
+ "per_opponent": {
+  "astra": {
+   "w": 16,
+   "l": 43,
+   "d": 1,
+   "kills": 15,
+   "throws": 79,
+   "blocks": 136,
+   "steps": 14134
+  },
+  "fable": {
+   "w": 38,
+   "l": 21,
+   "d": 1,
+   "kills": 39,
+   "throws": 28,
+   "blocks": 23,
+   "steps": 16587
+  },
+  "opus": {
+   "w": 28,
+   "l": 32,
+   "d": 0,
+   "kills": 28,
+   "throws": 60,
+   "blocks": 132,
+   "steps": 10549
+  },
+  "sol": {
+   "w": 25,
+   "l": 34,
+   "d": 1,
+   "kills": 25,
+   "throws": 38,
+   "blocks": 59,
+   "steps": 3959
+  },
+  "carbon": {
+   "w": 43,
+   "l": 17,
+   "d": 0,
+   "kills": 43,
+   "throws": 89,
+   "blocks": 153,
+   "steps": 11051
+  }
+ }
+}

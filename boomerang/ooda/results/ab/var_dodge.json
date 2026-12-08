@@ -1,0 +1,58 @@
+{
+ "exe": "/Users/xutony99/Documents/deepseek-harness/default-workspace/boomerang/workspace/var_dodge.exe",
+ "summary": {
+  "games": 300,
+  "w": 161,
+  "l": 136,
+  "d": 3,
+  "winrate": 0.5416666666666666,
+  "ci": 0.056383524649066166
+ },
+ "per_opponent": {
+  "astra": {
+   "w": 18,
+   "l": 42,
+   "d": 0,
+   "kills": 18,
+   "throws": 86,
+   "blocks": 119,
+   "steps": 13510
+  },
+  "fable": {
+   "w": 34,
+   "l": 25,
+   "d": 1,
+   "kills": 34,
+   "throws": 32,
+   "blocks": 23,
+   "steps": 16744
+  },
+  "opus": {
+   "w": 35,
+   "l": 24,
+   "d": 1,
+   "kills": 36,
+   "throws": 63,
+   "blocks": 102,
+   "steps": 11093
+  },
+  "sol": {
+   "w": 37,
+   "l": 23,
+   "d": 0,
+   "kills": 37,
+   "throws": 41,
+   "blocks": 61,
+   "steps": 3940
+  },
+  "carbon": {
+   "w": 37,
+   "l": 22,
+   "d": 1,
+   "kills": 38,
+   "throws": 75,
+   "blocks": 141,
+   "steps": 9593
+  }
+ }
+}

@@ -1,0 +1,32 @@
+import numpy as np, time
+d=np.load("/tmp/delay2.npz"); X=d["X"]; Y=d["Y"]; B=d["B"]
+tw=np.load("/tmp/mlp_weights2.npz")
+# 教师预测（软标签）
+Z=((X-tw["mu"])/tw["sd"]).astype(np.float32)
+h1=np.maximum(0,Z@tw["W1"]+tw["b1"]); h2=np.maximum(0,h1@tw["W2"]+tw["b2"]); T=h2@tw["W3"]+tw["b3"]
+N=len(X); rng=np.random.default_rng(3); idx=rng.permutation(N)
+tr=idx[:int(N*0.9)]; te=idx[int(N*0.9):]
+mu=X[tr].mean(0); sd=X[tr].std(0)+1e-6
+Xs=((X-mu)/sd).astype(np.float32)
+def init(a,b): return (rng.standard_normal((a,b))*np.sqrt(2.0/a)).astype(np.float32), np.zeros(b,np.float32)
+W1,b1=init(592,64); W2,b2=init(64,10)
+P=[W1,b1,W2,b2]; M=[np.zeros_like(p) for p in P]; V=[np.zeros_like(p) for p in P]
+def fwd(x):
+    h=np.maximum(0,x@W1+b1); return h,h@W2+b2
+for ep in range(40):
+    perm=rng.permutation(len(tr))
+    for i in range(0,len(tr),1024):
+        bi=tr[perm[i:i+1024]]; x=Xs[bi]
+        h,o=fwd(x)
+        # 软标签为主 + 硬标签为辅
+        g=0.8*2*(o-T[bi])/len(bi) + 0.2*2*(o-Y[bi])/len(bi)
+        gW2=h.T@g; gb2=g.sum(0); g1=(g@W2.T)*(h>0); gW1=x.T@g1; gb1=g1.sum(0)
+        for j,(pp,gg) in enumerate(zip(P,[gW1,gb1,gW2,gb2])):
+            M[j]=0.9*M[j]+0.1*gg; V[j]=0.999*V[j]+0.001*gg*gg
+            pp-=2e-3*(M[j]/(1-0.9**(ep+1)))/(np.sqrt(V[j]/(1-0.999**(ep+1)))+1e-8)
+    if ep%10==0 or ep==39:
+        h,o=fwd(Xs[te])
+        et=np.linalg.norm((o-Y[te])*250,axis=1); tt=np.linalg.norm((T[te]-Y[te])*250,axis=1); bb=np.linalg.norm((B[te]-Y[te])*250,axis=1)
+        print(f"ep {ep} student {np.median(et):.0f}mm teacher {np.median(tt):.0f}mm base {np.median(bb):.0f}mm",flush=True)
+np.savez("/tmp/student_w.npz",W1=W1,b1=b1,W2=W2,b2=b2,mu=mu,sd=sd)
+print("params", W1.size+W2.size)
