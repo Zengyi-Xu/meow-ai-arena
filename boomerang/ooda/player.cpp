@@ -107,6 +107,9 @@ struct Params {
     // 我们冲到脸上那一瞬他正好恢复自由，等于把命送上去（实测 7/31 场死亡发生在 DASH_ML 后 10 步内）。
     // 1 = 对手有镖且到我们落地时能出手，就不冲刺近战；2 = 对手有镖就不冲（更保守）。
     int dashml_armed = 0;
+    // v5（候选）：对手空手且能动（S_FREE/S_DASH）时不冲刺近战——冲刺锁死 8 步，正撞他踢。
+    // 2400 局配对 +1.92pt（p=0.043），但 G1 反向，属弱候选。
+    int dashml_unarmed = 1;
     // E4：看不见对手时（草丛蹲点 / 超过记忆时间），别走直线——直线是最容易被"按速度外推"预判的。
     // ghost_mem = 最后看到的位置记多少步；blind_zig = 看不见时横移方向的加分（0 = 关）；
     // blind_zig_period = 每几步换一次横移方向（必须 <= 4，才能落在对手的预判窗口里）。
@@ -165,6 +168,9 @@ struct Params {
     // 0 = 旧模型（等观察延迟 N+1+N 步）；1 = 我出手那拍就躲（偏保守）；2 = 折中（一半延迟）。
     // 实测（600 局配对，两组独立种子）：对 Astra 胜率 +8.8pt / +9.0pt，p=0.0008 / 0.0005。
     int react0 = 2;
+    // v5（晋级）：扔镖覆盖率里加上"对手看到镖后横向冲刺闪避"（0=关；1=2 个垂直方向；
+    // 2=4 个方向；3=2 个方向且提前 3 步起冲；4/5=更早）。实测 3 档三组 600 局 +3.17/+4.17/+2.00pt。
+    int dashdodge = 3;
 };
 
 struct Core {
@@ -281,6 +287,7 @@ struct Core {
         bool blk = false;           // 从 react 起站着，我的镖飞进他的挥砍范围就挥砍格挡
         int mel = -1;               // 从推演起点算，第几步起冲上来近战（-1 不）
         int lead = -1;              // 出手瞄准的提前量（步）；-1 = 完美拦截
+        bool dash = false;          // 看到镖后先横向冲刺一次，再继续跑
     };
     // 镖下一步大概到哪（格挡瞄准用）
     static void dart_next(const Config& cf, const Dart& D, i64& x, i64& y) {
@@ -338,6 +345,7 @@ struct Core {
         Action acts[MAXP];
         Res r;
         bool fired = false;  // 推演里的对手已经按假设扔过镖
+        bool dashed = false; // 推演里的对手已经按假设冲刺闪避过
         bool mate_alive[MAXP];
         for (int k = 0; k < g.n; ++k) mate_alive[k] = g.p[k].alive && k != me && g.p[k].team == g.p[me].team;
         const Config& cf = gi->cfg;
@@ -399,6 +407,12 @@ struct Core {
                     } else if (s < op.react + op.run) {
                         a.mx = op.ex;
                         a.my = op.ey;
+                        if (op.dash && !dashed && Q.st == S_FREE && Q.cd == 0) {
+                            a.act = A_DASH;
+                            a.ax = op.ex;
+                            a.ay = op.ey;
+                            dashed = true;
+                        }
                     }
                     if (op.atk >= 0 && s >= op.atk && !fired && (P.lateatk || s == op.atk) && Q.st == S_FREE && g.d[k].st == D_HAND) {
                         fired = true;
@@ -600,6 +614,26 @@ struct Core {
             ++tot;
             if ((r.foe_death >= 0 || (stun_ok && r.foe_stun >= 0)) && r.my_death < 0) ++hit;
             if (r.mate_hit) mate_risk = true;
+        }
+        if (P.dashdodge && (!gi || gi->cfg.mode == M_DUEL) && pl.first.act == A_THROW && (pl.first.ax || pl.first.ay)) {
+            const i64 ang = iatan2(pl.first.ay, pl.first.ax);
+            const int n_off = (P.dashdodge >= 2) ? 4 : 2;
+            for (int ii = 0; ii < n_off; ++ii) {
+                Opp op;
+                op.who = who;
+                op.react = (P.dashdodge == 3) ? imax(0, react - 3) : (P.dashdodge == 4) ? imax(0, react - 6) : (P.dashdodge >= 5) ? 0 : react;
+                op.run = P.H + 8;
+                op.dash = true;
+                const i64 off = (n_off == 2) ? (ii == 0 ? -9000 : 9000)
+                                            : (ii == 0 ? -9000 : ii == 1 ? 9000 : ii == 2 ? -4500 : 4500);
+                const i64 da = ang + off;
+                op.ex = cosd(da);
+                op.ey = sind(da);
+                const Res r = roll(pl, op, P.H + 8);
+                ++tot;
+                if ((r.foe_death >= 0 || (stun_ok && r.foe_stun >= 0)) && r.my_death < 0) ++hit;
+                if (r.mate_hit) mate_risk = true;
+            }
         }
         int c = hit * 100 / tot;
         // 对手站着等、镖飞近了挥砍格挡：挡得住就打折扣
@@ -1328,6 +1362,8 @@ struct Core {
                 const i64 d = ilen(ex - Me.x, ey - Me.y);
                 // 我空手、他有镖而且没在硬直：不去踢他（冲上去等于送到他镖口）
                 const bool nokick = ((cf.mode == M_FFA || cf.mode == M_TEAM) ? P.nokick_multi : P.nokick) && !ihave && foe_armed(who) && !committed(E);
+                const bool foeArmedNow = nowDart[who] == D_HAND;
+                const bool foeCanKick = cf.mode == M_DUEL && !foeArmedNow && (nowST[who] == S_FREE || nowST[who] == S_DASH);
                 auto consider = [&](const Action& a, int need, bool stun_ok = false) {
                     if (nokick && a.act == A_MELEE) return;
                     if (work > bud) return;
@@ -1358,8 +1394,8 @@ struct Core {
                     consider(a, 40, !ihave && P.kickstun && (md.st == D_GROUND || P.kickstun_any));  // 空手踢：踢中后去捡镖补刀
                 }
                 // 冲刺突进：朝他（预计的位置）冲刺，冲完立刻砍 / 踢（DASH_SLASH=1 时也试冲到一半就接近战）
-                const bool dml_deny = P.dashml_armed && foe_armed(who) &&
-                                      (P.dashml_armed >= 2 || E.st == S_FREE || E.timer <= dpre(cf) + cf.dash_t + 2);
+                const bool dml_deny = (P.dashml_unarmed && foeCanKick) || (P.dashml_armed && foe_armed(who) &&
+                                      (P.dashml_armed >= 2 || E.st == S_FREE || E.timer <= dpre(cf) + cf.dash_t + 2));
                 if (free && !nokick && !dml_deny && work <= bud && P.dash && Me.cd == 0 && d > 1500 && d < cf.dash_v * cf.dash_t + 1800 && !wall_between(G.M(), Me.x, Me.y, ex, ey)) {
                     const i64 lead = dpre(cf) + cf.dash_t;
                     Action a;

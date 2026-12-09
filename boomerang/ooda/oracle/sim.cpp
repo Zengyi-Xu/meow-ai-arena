@@ -152,8 +152,10 @@ struct BotAgent : Agent {
             b.P.push = int(envl("OODA_PUSH", b.P.push));
             b.P.pref = int(envl("OODA_PREF", b.P.pref));
             b.P.dashml_armed = int(envl("OODA_DASHML", b.P.dashml_armed));
+            b.P.dashml_unarmed = int(envl("OODA_DASHML_UNARMED", b.P.dashml_unarmed));
             // ---- extended knobs (added for the Astra tuning run) ----
             b.P.react0 = int(envl("OODA_REACT0", b.P.react0));
+            b.P.dashdodge = int(envl("OODA_DASHDODGE", b.P.dashdodge));
             b.P.nreact = int(envl("OODA_NREACT", b.P.nreact));
             b.P.naim = int(envl("OODA_NAIM", b.P.naim));
             b.P.cover_ffa = int(envl("OODA_COVER_FFA", b.P.cover_ffa));
