@@ -77,6 +77,30 @@ namespace sol {
 namespace carbon {
 #include "../../bots/gemini-4-carbon/player.cpp"
 }
+namespace hydrogen {
+#include "../../bots/gemini-4-hydrogen/player.cpp"
+}
+namespace grok {
+#include "../../bots/grok-4.7/player.cpp"
+}
+namespace glm {
+#include "../../bots/glm-5.3/player.cpp"
+}
+namespace deepseek {
+#include "../../bots/deepseek-v4.1-flash/player.cpp"
+}
+namespace kimi {
+#include "../../bots/kimi-k3.1-pro/player.cpp"
+}
+namespace qwen {
+#include "../../bots/qwen4-max/player.cpp"
+}
+namespace mimo {
+#include "../../bots/mimo-v2.6-pro/player.cpp"
+}
+namespace doubao {
+#include "../../bots/doubao-seed-evolving/player.cpp"
+}
 
 using dart::Action;
 using dart::Config;
@@ -160,6 +184,20 @@ struct BotAgent : Agent {
             b.P.naim = int(envl("OODA_NAIM", b.P.naim));
             b.P.cover_ffa = int(envl("OODA_COVER_FFA", b.P.cover_ffa));
             b.P.pref_ffa = int(envl("OODA_PREF_FFA", b.P.pref_ffa));
+            b.P.ffa_react0 = int(envl("OODA_FFA_REACT0", b.P.ffa_react0));
+            b.P.ffa_dashdodge = int(envl("OODA_FFA_DASHDODGE", b.P.ffa_dashdodge));
+            b.P.ffa_throw_safe = int(envl("OODA_FFA_THROW_SAFE", b.P.ffa_throw_safe));
+            b.P.ffa_soft_tol = int(envl("OODA_FFA_SOFT_TOL", b.P.ffa_soft_tol));
+            b.P.ffa_throw_far = int(envl("OODA_FFA_THROW_FAR", b.P.ffa_throw_far));
+            b.P.ffa_melee = int(envl("OODA_FFA_MELEE", b.P.ffa_melee));
+            b.P.ffa_dashml = int(envl("OODA_FFA_DASHML", b.P.ffa_dashml));
+            b.P.ffa_dashml_unarmed = int(envl("OODA_FFA_DASHML_UNARMED", b.P.ffa_dashml_unarmed));
+            b.P.ffa_maxfoes = int(envl("OODA_FFA_MAXFOES", b.P.ffa_maxfoes));
+            b.P.ffa_push = int(envl("OODA_FFA_PUSH", b.P.ffa_push));
+            b.P.ffa_floors = int(envl("OODA_FFA_FLOORS", b.P.ffa_floors));
+            b.P.ffa_floor_w = int(envl("OODA_FFA_FLOOR_W", b.P.ffa_floor_w));
+            b.P.ffa_busy = int(envl("OODA_FFA_BUSY", b.P.ffa_busy));
+            b.P.ffa_H = int(envl("OODA_FFA_H", b.P.ffa_H));
             b.P.floor_w = int(envl("OODA_FLOOR_W", b.P.floor_w));
             b.P.floor_abs = envl("OODA_FLOOR_ABS", b.P.floor_abs ? 1 : 0) != 0;
             b.P.dash_floor_d = int(envl("OODA_DFLOOR_D", b.P.dash_floor_d));
@@ -288,6 +326,122 @@ struct Duel {
     }
 };
 
+// ------------------------------------------------------------------ 四人局（FFA）一局
+// 四人各自为战：名次按出局先后，积分 3/2/1/0（并列平分）+ 每次击杀 1 分（与 match.py 一致）
+struct Round {
+    Game g;
+    GameInfo info[MAXP];
+    Agent* ag[MAXP] = {};
+    Config cfg;
+
+    Round(const Config& c, std::shared_ptr<const dart::Map> map, u64 seed, Agent** agents, int np)
+        : g(c, map, false, seed), cfg(c) {
+        g.n = np;
+        for (int k = 0; k < np; ++k) {
+            ag[k] = agents[k];
+            GameInfo& gi = info[k];
+            gi.cfg = c;
+            gi.map = map;
+            gi.n = np;
+            gi.seat = k;
+            gi.step_ms = 10;
+            gi.first_ms = 1000;
+            for (int j = 0; j < np; ++j) {
+                gi.team[j] = g.p[j].team;
+                gi.spx[j] = g.spx[j];
+                gi.spy[j] = g.spy[j];
+            }
+        }
+        for (int k = 0; k < np; ++k) {
+            dart::current_info() = &info[k];
+            ag[k]->init(info[k]);
+        }
+    }
+
+    void run() {
+        while (!g.over && g.t <= cfg.steps + 10) {
+            Action acts[MAXP];
+            for (int k = 0; k < g.n; ++k) {
+                dart::current_info() = &info[k];
+                acts[k] = ag[k]->act(g.observe(k));
+            }
+            g.step(acts);
+        }
+    }
+};
+
+static std::unique_ptr<Agent> make_agent(const std::string& name);
+
+// 四人局赛程：每行 "G <gid> <seed> <map> <a0> <a1> <a2> <a3>"
+static int run_ffa(const char* sched) {
+    std::ifstream f(sched);
+    if (!f) {
+        std::fprintf(stderr, "打不开赛程 %s\n", sched);
+        return 2;
+    }
+    std::map<std::string, std::shared_ptr<const dart::Map>> mapcache;
+    std::string line;
+    while (std::getline(f, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        std::istringstream ss(line);
+        std::string tag;
+        i64 gid = 0;
+        unsigned long long seed = 0;
+        std::string mappath;
+        std::vector<std::string> names;
+        if (!(ss >> tag >> gid >> seed >> mappath)) continue;
+        if (tag != "G") continue;
+        std::string nm;
+        while (ss >> nm) names.push_back(nm);
+        if (names.size() != 4) {
+            std::fprintf(stderr, "赛程行要 4 个选手：%s\n", line.c_str());
+            return 2;
+        }
+        auto it = mapcache.find(mappath);
+        if (it == mapcache.end()) {
+            auto m = load_map(mappath);
+            it = mapcache.emplace(mappath, m).first;
+        }
+        Config cfg;
+        cfg.mode = 1;
+        std::array<std::unique_ptr<Agent>, 4> own;
+        Agent* ag[4] = {};
+        for (int k = 0; k < 4; ++k) {
+            own[k] = make_agent(names[size_t(k)]);
+            ag[k] = own[k].get();
+        }
+        Round r(cfg, it->second, seed, ag, 4);
+        r.run();
+        int rank[MAXP] = {};
+        r.g.ranks(rank);
+        // 积分：按 rank 分组，并列的人平分档位
+        double pts[MAXP] = {};
+        for (int k = 0; k < 4; ++k) {
+            int cnt = 0;
+            for (int q = 0; q < 4; ++q)
+                if (rank[q] == rank[k]) ++cnt;
+            static const double PTS[4] = {3, 2, 1, 0};
+            double s = 0;
+            for (int i = rank[k] - 1; i < rank[k] - 1 + cnt && i < 4; ++i) s += PTS[i];
+            pts[k] = s / cnt;
+        }
+        std::printf("R %lld %llu %lld %lld %s", (long long)gid, seed, (long long)r.g.t, (long long)r.g.winner,
+                    r.g.digest().c_str());
+        for (int k = 0; k < 4; ++k) {
+            const dart::Player& P = r.g.p[k];
+            std::printf(" | %d %d %.4f %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld",
+                        k, rank[k], pts[k], (long long)P.kills, (long long)P.dead_t, (long long)P.cause,
+                        (long long)P.killer, (long long)P.n_throw, (long long)P.n_slash, (long long)P.n_kick,
+                        (long long)P.n_dash, (long long)P.n_block, (long long)P.n_recall, (long long)P.n_catch,
+                        (long long)P.k_dart, (long long)P.k_slash, (long long)P.k_fall, (long long)P.k_team,
+                        (long long)P.multi, (long long)P.kick_hits, (long long)P.empty_steps, (long long)P.dash_steps);
+        }
+        std::printf("\n");
+        std::fflush(stdout);
+    }
+    return 0;
+}
+
 // ---- hidden-throw 数据：观察里看不到、但"现在"已经在飞的对手镖 ----
 struct HiddenStat { long long steps = 0, hidden = 0; };
 
@@ -298,6 +452,14 @@ static std::unique_ptr<Agent> make_agent(const std::string& name) {
     if (name == "opus") return std::make_unique<BotAgent<opus::Bot>>();
     if (name == "sol") return std::make_unique<BotAgent<sol::Bot>>();
     if (name == "carbon") return std::make_unique<BotAgent<carbon::Bot>>();
+    if (name == "hydrogen") return std::make_unique<BotAgent<hydrogen::Bot>>();
+    if (name == "grok") return std::make_unique<BotAgent<grok::Bot>>();
+    if (name == "glm") return std::make_unique<BotAgent<glm::Bot>>();
+    if (name == "deepseek") return std::make_unique<BotAgent<deepseek::Bot>>();
+    if (name == "kimi") return std::make_unique<BotAgent<kimi::Bot>>();
+    if (name == "qwen") return std::make_unique<BotAgent<qwen::Bot>>();
+    if (name == "mimo") return std::make_unique<BotAgent<mimo::Bot>>();
+    if (name == "doubao") return std::make_unique<BotAgent<doubao::Bot>>();
     std::fprintf(stderr, "未知选手 %s\n", name.c_str());
     std::exit(2);
 }
@@ -419,6 +581,11 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "steps %lld hidden %lld (%.2f%%)\n", total_steps, hidden_steps,
                      100.0 * double(hidden_steps) / double(total_steps));
         return 0;
+    }
+    if (mode == "ffa") {
+        // ffa <赛程文件>
+        if (argc < 3) { std::fprintf(stderr, "用法: sim ffa <赛程文件>\n"); return 1; }
+        return run_ffa(argv[2]);
     }
     if (mode != "batch" && mode != "bench") {
         std::fprintf(stderr, "未知模式 %s\n", mode.c_str());

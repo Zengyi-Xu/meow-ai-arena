@@ -8,7 +8,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `sim.cpp` | 进程内 1v1 对局台。`sim batch <opp> <map> <seed0> <n> <seat>`；`sim bench ...` 打印每步耗时。支持用环境变量覆盖现役 bot 的参数（见下）。 |
+| `sim.cpp` | 进程内 1v1 对局台。`sim batch <opp> <map> <seed0> <n> <seat>`；`sim bench ...` 打印每步耗时。支持用环境变量覆盖现役 bot 的参数（见下）。**2026-12-09 加了四人局：`sim ffa <赛程文件>`**（每行 `G <gid> <seed> <map> <a0> <a1> <a2> <a3>`，输出名次/积分/击杀/死因/死时/动作统计/指纹；14 个官方 bot 全编进去时 1000 局官方方法天梯约 23 秒）。 |
 | `coach.cpp` | 全信息教练：在真实对局里，关键步枚举"我的首拍"候选，用**真对手**续走到 120 步（或终局），按存亡选最好的一步；其余步用现役策略。`COACH_DUMP` 可把每次搜索的（观察特征 + 候选动作 + 结果）写盘，供蒸馏。 |
 | `feat.h` | 学生网络/教练共用的 40 维特征（全部只看 `Obs`，部署时也是延迟观察）。含"候选走位与对手飞镖预测轨迹的最近距离"等几何量。 |
 | `fixture.py` | 用 `sim` 跑与 `tools/ab.py` 相同的固定赛程（5 对手 × 6 图 × 5 种子 × 2 座位）。 |
@@ -102,6 +102,12 @@ twinlakes 21001/21002 × 两个座位共 4 局：胜负、步数（342/221/70/35
 `OODA_NDIR`、`OODA_H`、`OODA_BUDGET`、`OODA_AIM_LEAD`、`OODA_EVADE_ZIG`、
 `OODA_DASH_PEN`、`OODA_FLOOR_D`、`OODA_MEL_W`、`OODA_BLOCK_THR`、`OODA_PUSH`、
 `OODA_PREF`、`OODA_DASHML`、`OODA_GEO`、`OODA_STUDENT`。
+
+四人局专项（v6，只在 MODE=1 生效）：`OODA_COVER_FFA`、`OODA_PREF_FFA`、`OODA_FFA_PCT`、`OODA_FFA_REACT0`、
+`OODA_FFA_DASHDODGE`、`OODA_FFA_THROW_SAFE`、`OODA_FFA_SOFT_TOL`、`OODA_FFA_THROW_FAR`、`OODA_FFA_MELEE`、
+`OODA_FFA_DASHML`、`OODA_FFA_DASHML_UNARMED`、`OODA_FFA_MAXFOES`、`OODA_FFA_PUSH`、`OODA_FFA_FLOORS`、
+`OODA_FFA_FLOOR_W`、`OODA_FFA_BUSY`、`OODA_FFA_H`。2026-12-09 的四人局训练结论与负结果见
+`E:\XuZY\lab\ffa\REPORT_FFA.md` 和 `开发日志.md` 第 8 节。
 
 ### 6. oracle 给现役 bot 带来的实际晋级
 
