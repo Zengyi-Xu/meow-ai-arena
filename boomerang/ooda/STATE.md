@@ -167,3 +167,6 @@ python3 /Users/xutony99/Documents/deepseek-harness/default-workspace/tools/ab2.p
 3. 学习类方案先做"全信息上界"，学不会立即停。
 4. 每个改动先说机制和可证伪预测，再跑；说不清就是调参。
 5. 读对手源码/notes（Astra 的 `notes.md` + `player.cpp` 在 `boomerang/bots/gpt-6.2-astra/`），找固定习惯。
+6. **数据分析按 `ANALYSIS.md` 的协议走**：四层数据（结果/行为/机制/干预）、六步逻辑链（现象→机制→可证伪预测→
+   最小干预→预注册决策→记录）、三条硬规则（剂量响应先行；机制与结果必须同向；一轮只 confirm 1~2 个）。
+   L1/L2 只能排序候选，解释"为什么"必须用 L3/L4。
