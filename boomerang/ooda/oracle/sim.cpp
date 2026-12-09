@@ -123,6 +123,10 @@ struct BotAgent : Agent {
         const char* v = std::getenv(n);
         return v ? std::atol(v) : d;
     }
+    static double envd(const char* n, double d) {
+        const char* v = std::getenv(n);
+        return v ? std::atof(v) : d;
+    }
     void init(const GameInfo& gi) override {
         dart::current_info() = &gi;
         dart::call_init(b, gi, 0);
@@ -148,6 +152,48 @@ struct BotAgent : Agent {
             b.P.push = int(envl("OODA_PUSH", b.P.push));
             b.P.pref = int(envl("OODA_PREF", b.P.pref));
             b.P.dashml_armed = int(envl("OODA_DASHML", b.P.dashml_armed));
+            // ---- extended knobs (added for the Astra tuning run) ----
+            b.P.react0 = int(envl("OODA_REACT0", b.P.react0));
+            b.P.nreact = int(envl("OODA_NREACT", b.P.nreact));
+            b.P.naim = int(envl("OODA_NAIM", b.P.naim));
+            b.P.cover_ffa = int(envl("OODA_COVER_FFA", b.P.cover_ffa));
+            b.P.pref_ffa = int(envl("OODA_PREF_FFA", b.P.pref_ffa));
+            b.P.floor_w = int(envl("OODA_FLOOR_W", b.P.floor_w));
+            b.P.floor_abs = envl("OODA_FLOOR_ABS", b.P.floor_abs ? 1 : 0) != 0;
+            b.P.dash_floor_d = int(envl("OODA_DFLOOR_D", b.P.dash_floor_d));
+            b.P.dash_floor_w = int(envl("OODA_DFLOOR_W", b.P.dash_floor_w));
+            b.P.ghost_mem = int(envl("OODA_GHOST_MEM", b.P.ghost_mem));
+            b.P.blind_zig = int(envl("OODA_BLIND_ZIG", b.P.blind_zig));
+            b.P.blind_zig_period = int(envl("OODA_BLIND_PERIOD", b.P.blind_zig_period));
+            b.P.ghost_no_throw = envl("OODA_GHOST_NO_THROW", b.P.ghost_no_throw ? 1 : 0) != 0;
+            b.P.evade_zig_far = int(envl("OODA_EVADE_FAR", b.P.evade_zig_far));
+            b.P.throw_err = int(envl("OODA_THROW_ERR", b.P.throw_err));
+            b.P.throw_model = int(envl("OODA_THROW_MODEL", b.P.throw_model));
+            b.P.throw_p = envd("OODA_THROW_P", b.P.throw_p);
+            b.P.throw_close = int(envl("OODA_THROW_CLOSE", b.P.throw_close));
+            b.P.throw_cb_max = int(envl("OODA_THROW_CB", b.P.throw_cb_max));
+            b.P.close_d = int(envl("OODA_CLOSE_D", b.P.close_d));
+            b.P.close_c = int(envl("OODA_CLOSE_C", b.P.close_c));
+            b.P.mel_far = int(envl("OODA_MEL_FAR", b.P.mel_far));
+            b.P.near_dart = int(envl("OODA_NEAR_DART", b.P.near_dart));
+            b.P.recall_far = int(envl("OODA_RECALL_FAR", b.P.recall_far));
+            b.P.use_teacher = int(envl("OODA_TEACHER", b.P.use_teacher));
+            b.P.blkpen = int(envl("OODA_BLK_PEN", b.P.blkpen));
+            b.P.blkpen2 = int(envl("OODA_BLK_PEN2", b.P.blkpen2));
+            b.P.counter_far = int(envl("OODA_COUNTER_FAR", b.P.counter_far));
+            b.P.ffa_pct = int(envl("OODA_FFA_PCT", b.P.ffa_pct));
+            b.P.team_pct = int(envl("OODA_TEAM_PCT", b.P.team_pct));
+            b.P.softw = int(envl("OODA_SOFTW", b.P.softw));
+            b.P.kickstun = envl("OODA_KICKSTUN", b.P.kickstun ? 1 : 0) != 0;
+            b.P.kickstun_any = envl("OODA_KICKSTUN_ANY", b.P.kickstun_any ? 1 : 0) != 0;
+            b.P.nokick = envl("OODA_NOKICK", b.P.nokick ? 1 : 0) != 0;
+            b.P.lateatk = envl("OODA_LATEATK", b.P.lateatk ? 1 : 0) != 0;
+            b.P.intercept = envl("OODA_INTERCEPT", b.P.intercept ? 1 : 0) != 0;
+            b.P.passive = envl("OODA_PASSIVE", b.P.passive ? 1 : 0) != 0;
+            b.P.selfblk = envl("OODA_SELFBLK", b.P.selfblk ? 1 : 0) != 0;
+            b.P.predict = envl("OODA_PREDICT", b.P.predict ? 1 : 0) != 0;
+            b.P.counter = envl("OODA_COUNTER", b.P.counter ? 1 : 0) != 0;
+            b.P.dash = envl("OODA_DASH", b.P.dash ? 1 : 0) != 0;
         }
     }
     Action act(const Obs& o) override {

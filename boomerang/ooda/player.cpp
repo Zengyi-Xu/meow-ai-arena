@@ -111,7 +111,7 @@ struct Params {
     // ghost_mem = 最后看到的位置记多少步；blind_zig = 看不见时横移方向的加分（0 = 关）；
     // blind_zig_period = 每几步换一次横移方向（必须 <= 4，才能落在对手的预判窗口里）。
     int ghost_mem = 60;
-    int blind_zig = 0;
+    int blind_zig = 20000;  // 看不见对手时的横移加分（v5 晋级：两组独立种子 600 局配对 +3.8/+3.3pt，yinyang 图上收益最大）
     int blind_zig_period = 4;
     bool ghost_no_throw = false;  // 对"没看见的对手"不扔镖（扔了也只是暴露自己）
     // E3：对手有镖且在 5.5 米内时，按 3 步周期左右换向横移。他的观察延迟 4 步，
@@ -158,9 +158,13 @@ struct Params {
     int throw_model = 0;
     double throw_p = 0.10;
     int throw_close = 1800;
-    int throw_cb_max = 2500;   // 对手没镖（不能格挡）时，最远在这么远才扔：4~5 米基本是白送
+    int throw_cb_max = 3500;   // 对手没镖（不能格挡）时，最远在这么远才扔。配合 react0=2 时 3500 比 2500 稳（600 局配对两组同向 +3.0/+1.2pt）
     int softw = 15000;     // 躲闪时"对手完美预判扔镖、我看到也来不及"的每种时机扣多少分
     int push = 3000;      // 离对手比射程远、都有镖时，"被完美预判反扔的风险"每种扣多少分（越小越敢往前压；15000 = 第二版的保守）
+    // v4（晋级）：扔镖"覆盖率"评分里，对手从第几步开始躲。
+    // 0 = 旧模型（等观察延迟 N+1+N 步）；1 = 我出手那拍就躲（偏保守）；2 = 折中（一半延迟）。
+    // 实测（600 局配对，两组独立种子）：对 Astra 胜率 +8.8pt / +9.0pt，p=0.0008 / 0.0005。
+    int react0 = 2;
 };
 
 struct Core {
@@ -571,7 +575,14 @@ struct Core {
     // 出手的覆盖率：对手看到后（DELAY+1 步后，或硬直结束后）往 nreact 个方向跑或站着，有几成会被打死
     int coverage(const Plan& pl, int who, bool& mate_risk, bool stun_ok = false) const {
         const Player& E = base.p[who];
-        int react = N + 1 + N;  // 从推演起点算：我现在出手，他在 N+1 步后的观察里才看到
+        // v4：扔镖评分里对手"开始躲"的时刻。旧模型等他看到（N+1+N 步后）；实测强队会提前闪，
+        // 折中档（一半延迟）对 Astra 稳定 +9pt（两组独立种子 600 局配对）。
+        int react;
+        if (P.react0 <= 0) react = N + 1 + N;
+        else if (P.react0 == 1) react = 0;
+        else if (P.react0 == 2) react = (N + 1 + N) / 2;
+        else react = imin(N + 1 + N, 6);
+        if (gi && gi->cfg.mode != M_DUEL) react = N + 1 + N;  // 四人局/4v4 保持旧模型（本机 sim 只支持 1v1，无法验证，避免回归）
         if (committed(E) && E.st != S_RECALL) react = imax(react, int(E.timer) + 1);
         int hit = 0, tot = 0;
         mate_risk = false;
