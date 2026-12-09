@@ -144,3 +144,43 @@ AUC 0.905（`/tmp/hidden_detector.npz`，数据脚本 `sim3 dump ...`、训练 `
 3. **不要学动作，学"对手的镖会落在哪"**：这是延迟 4 步下真正的信息缺口，也是教练与现役 bot 差距的主要来源。
 4. 用 `COACH_DUMP` 的数据做**逐状态反事实**分析（每次死亡倒推 20 步，找唯一能活的走法），
    比全状态蒸馏更省样本。
+
+---
+
+# 2026-12-10 新增：1v1 场次分析工具（v7 轮）
+
+本轮的四个工具都在这里，配合 `AUDIT.md` 使用（**开工先读 AUDIT.md**）。
+
+## 新增 sim 模式
+
+```bash
+# 死亡上下文统计（每局一行 DEATH：双方状态/镖态/距离/致死镖龄）
+./sim diag <opp> <map> <seed0> <games> <seat>
+
+# 逐帧全状态导出（双方位置/速度/状态/计时/镖态 + 双方实际动作）→ autopsy.py 的输入
+./sim trace <me> <opp> <map> <seed0> <games> <seat> <out>
+
+# ledger 模式可指定"我是谁"（用 Astra 当参照：--me astra）
+./sim ledger <opp> <map> <seed0> <games> <seat> [mename]
+```
+
+## 新增 python 工具
+
+| 文件 | 用途 |
+|---|---|
+| `abx.py` | **多配置配对筛查**：同一批对局跑 K 个 env 配置（同一个 sim 二进制），输出每对手胜率 + 对 base 的 McNemar。例：`python3 abx.py --sim ./sim --seeds 11001-11019 --opps astra,fable,opus,sol,carbon --cfg base= --cfg v7=OODA_VFIX=2,OODA_PITKICK=150000,OODA_COVER=50` |
+| `detail.py` | 按 (对手, 地图) 拆分的胜率表 |
+| `autopsy.py` | 尸检：解析 `sim trace` 文件，把每次死亡回溯到"致死镖出手那一步"，统计当时我们的状态/意图/直线度/时间阶段、对手出手次数与"每次出手杀伤率" |
+
+尸检的标准用法：
+
+```bash
+# 1) 生成 trace（每个 (图, 座位) 一次调用，一局一条/或批量 19 局）
+./sim trace ooda fable ../../workspace/maps/twinlakes.txt 11001 19 0 /tmp/tr/tr_ooda_fable/twinlakes_s0.txt
+# 2) 汇总
+python3 autopsy.py /tmp tr_ooda
+```
+
+注意：
+- `trace` 的 `S` 行格式为 `S <n> <n 个整数>`，字段顺序见 `autopsy.py` 的 `idx_step`。
+- 尸检统计是**相关级**证据（R 级）；用之前先按 `AUDIT.md` 第 3 节做干预实验确认因果。

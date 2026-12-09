@@ -204,6 +204,16 @@ struct BotAgent : Agent {
             b.P.dash_floor_w = int(envl("OODA_DFLOOR_W", b.P.dash_floor_w));
             b.P.ghost_mem = int(envl("OODA_GHOST_MEM", b.P.ghost_mem));
             b.P.blind_zig = int(envl("OODA_BLIND_ZIG", b.P.blind_zig));
+            b.P.natw = int(envl("OODA_NATW", b.P.natw));
+            b.P.free_throw_d = int(envl("OODA_FREE_D", b.P.free_throw_d));
+            b.P.cover_free = int(envl("OODA_COVER_FREE", b.P.cover_free));
+            b.P.free_lead = int(envl("OODA_FREE_LEAD", b.P.free_lead));
+            b.P.jit = int(envl("OODA_JIT", b.P.jit));
+            b.P.vfix = int(envl("OODA_VFIX", b.P.vfix));
+            b.P.pitkick = int(envl("OODA_PITKICK", b.P.pitkick));
+            b.P.pitkick_d = int(envl("OODA_PITKICK_D", b.P.pitkick_d));
+            b.P.cover_close = int(envl("OODA_COVER_CLOSE", b.P.cover_close));
+            b.P.cover_close_d = int(envl("OODA_COVER_CLOSE_D", b.P.cover_close_d));
             b.P.blind_zig_period = int(envl("OODA_BLIND_PERIOD", b.P.blind_zig_period));
             b.P.ghost_no_throw = envl("OODA_GHOST_NO_THROW", b.P.ghost_no_throw ? 1 : 0) != 0;
             b.P.evade_zig_far = int(envl("OODA_EVADE_FAR", b.P.evade_zig_far));
@@ -478,9 +488,10 @@ int main(int argc, char** argv) {
         const u64 seed0 = std::strtoull(argv[4], nullptr, 10);
         const int n = std::atoi(argv[5]);
         const int seat = std::atoi(argv[6]);
+        const std::string mename = argc > 7 ? argv[7] : std::string("ooda");
         Config cfg;
         for (int gi = 0; gi < n; ++gi) {
-            auto me = make_agent("ooda");
+            auto me = make_agent(mename);
             auto op = make_agent(opp);
             Agent* a0 = seat == 0 ? me.get() : op.get();
             Agent* a1 = seat == 0 ? op.get() : me.get();
@@ -503,6 +514,137 @@ int main(int argc, char** argv) {
                         (long long)F.k_fall, (long long)F.cause, (long long)F.killer);
             std::fflush(stdout);
         }
+        return 0;
+    }
+    if (mode == "diag") {
+        // diag <opp> <map> <seed0> <games> <seat>  —— 死亡/击杀上下文 + 出手机会统计
+        if (argc < 7) { std::fprintf(stderr, "用法: sim diag <opp> <map> <seed0> <games> <seat>\n"); return 1; }
+        const std::string opp = argv[2];
+        auto map = load_map(argv[3]);
+        const u64 seed0 = std::strtoull(argv[4], nullptr, 10);
+        const int n = std::atoi(argv[5]);
+        const int seat = std::atoi(argv[6]);
+        Config cfg;
+        long long armed_free = 0, armed_free_far = 0, n_throw = 0, n_melee = 0, n_recall = 0, n_dash = 0;
+        long long dwindow = 0;  // steps where foe committed (would open throw window)
+        for (int gi = 0; gi < n; ++gi) {
+            auto me = make_agent("ooda");
+            auto op = make_agent(opp);
+            Agent* a0 = seat == 0 ? me.get() : op.get();
+            Agent* a1 = seat == 0 ? op.get() : me.get();
+            Duel d(cfg, map, seed0 + u64(gi), a0, a1);
+            const int foe = 1 - seat;
+            while (!d.g.over && d.g.t <= cfg.steps + 10) {
+                const dart::Player pre0 = d.g.p[0], pre1 = d.g.p[1];
+                const dart::Dart pred0 = d.g.d[0], pred1 = d.g.d[1];
+                const dart::Player pre[2] = {pre0, pre1};
+                const dart::Dart pred[2] = {pred0, pred1};
+                const i64 t0 = d.g.t;
+                Action acts[MAXP];
+                dart::current_info() = &d.info[0];
+                acts[0] = a0->act(d.g.observe(0));
+                dart::current_info() = &d.info[1];
+                acts[1] = a1->act(d.g.observe(1));
+                d.g.step(acts);
+                const Action& am = acts[seat];
+                if (pre[seat].alive && pre[seat].st == dart::S_FREE) {
+                    if (pred[seat].st == dart::D_HAND) {
+                        ++armed_free;
+                        const i64 ddx = pre[foe].x - pre[seat].x, ddy = pre[foe].y - pre[seat].y;
+                        if (dart::ilen(ddx, ddy) > 5000) ++armed_free_far;
+                    }
+                    if (am.act == dart::A_THROW) ++n_throw;
+                    else if (am.act == dart::A_MELEE) ++n_melee;
+                    else if (am.act == dart::A_DASH) ++n_dash;
+                    else if (am.act == dart::A_RECALL) ++n_recall;
+                }
+                // foe committed at decision time => punish window open
+                if (pre[foe].alive && pre[foe].st != dart::S_FREE && pre[foe].st != dart::S_DEAD && pre[foe].st != dart::S_RECALL) ++dwindow;
+                for (int p = 0; p < 2; ++p) {
+                    if (pre[p].alive && !d.g.p[p].alive) {
+                        const int other = 1 - p;
+                        const i64 ddx = pre[other].x - pre[p].x, ddy = pre[other].y - pre[p].y;
+                        const i64 dist = dart::ilen(ddx, ddy);
+                        const int killer = int(d.g.p[p].killer);
+                        const i64 kd_st = (killer >= 0 && killer < 2) ? d.g.d[killer].st : -1;
+                        const i64 kd_age = (killer >= 0 && killer < 2) ? d.g.d[killer].age : -1;
+                        std::printf("DEATH t %lld rel %d cause %lld killer %lld dist %lld "
+                                    "deadSt %lld deadTimer %lld deadDart %lld deadCd %lld "
+                                    "othSt %lld othTimer %lld othDart %lld othCd %lld "
+                                    "deadV %lld othV %lld kdSt %lld kdAge %lld\n",
+                                    (long long)t0, p == seat ? 0 : 1, (long long)d.g.p[p].cause,
+                                    (long long)d.g.p[p].killer, (long long)dist,
+                                    (long long)pre[p].st, (long long)pre[p].timer, (long long)pred[p].st, (long long)pre[p].cd,
+                                    (long long)pre[other].st, (long long)pre[other].timer, (long long)pred[other].st,
+                                    (long long)pre[other].cd,
+                                    (long long)(dart::ilen(pre[p].vx, pre[p].vy)),
+                                    (long long)(dart::ilen(pre[other].vx, pre[other].vy)),
+                                    (long long)kd_st, (long long)kd_age);
+                    }
+                }
+            }
+            std::printf("GAME %d seed %llu winner %lld steps %lld\n", gi, (unsigned long long)(seed0 + u64(gi)),
+                        (long long)d.g.winner, (long long)d.g.t);
+        }
+        std::printf("AGG armed_free %lld armed_free_far %lld throw %lld melee %lld recall %lld dash %lld foeCommit %lld\n",
+                    armed_free, armed_free_far, n_throw, n_melee, n_recall, n_dash, dwindow);
+        return 0;
+    }
+    if (mode == "trace") {
+        // trace <me> <opp> <map> <seed0> <games> <seat> <out>
+        if (argc < 9) { std::fprintf(stderr, "用法: sim trace <me> <opp> <map> <seed0> <games> <seat> <out>\n"); return 1; }
+        const std::string mename = argv[2];
+        const std::string opp = argv[3];
+        auto map = load_map(argv[4]);
+        const u64 seed0 = std::strtoull(argv[5], nullptr, 10);
+        const int n = std::atoi(argv[6]);
+        const int seat = std::atoi(argv[7]);
+        FILE* out = std::fopen(argv[8], "w");
+        if (!out) return 2;
+        Config cfg;
+        for (int gi = 0; gi < n; ++gi) {
+            auto me = make_agent(mename);
+            auto op = make_agent(opp);
+            Agent* a0 = seat == 0 ? me.get() : op.get();
+            Agent* a1 = seat == 0 ? op.get() : me.get();
+            Duel d(cfg, map, seed0 + u64(gi), a0, a1);
+            const int foe = 1 - seat;
+            std::fprintf(out, "GAME %d %llu %d\n", gi, (unsigned long long)(seed0 + u64(gi)), seat);
+            while (!d.g.over && d.g.t <= cfg.steps + 10) {
+                const i64 t0 = d.g.t;
+                Action acts[MAXP];
+                dart::current_info() = &d.info[0];
+                acts[0] = a0->act(d.g.observe(0));
+                dart::current_info() = &d.info[1];
+                acts[1] = a1->act(d.g.observe(1));
+                std::vector<long long> vv;
+                vv.push_back((long long)t0);
+                const dart::Player& MP = d.g.p[seat];
+                const dart::Dart& MD = d.g.d[seat];
+                const dart::Player& FP = d.g.p[foe];
+                const dart::Dart& FD = d.g.d[foe];
+                vv.insert(vv.end(), {(long long)MP.x, (long long)MP.y, (long long)MP.vx, (long long)MP.vy,
+                                     (long long)MP.st, (long long)MP.timer, (long long)MP.cd,
+                                     (long long)MD.st, (long long)MD.x, (long long)MD.y, (long long)MD.age});
+                vv.insert(vv.end(), {(long long)FP.x, (long long)FP.y, (long long)FP.vx, (long long)FP.vy,
+                                     (long long)FP.st, (long long)FP.timer, (long long)FP.cd,
+                                     (long long)FD.st, (long long)FD.x, (long long)FD.y, (long long)FD.age});
+                vv.insert(vv.end(), {(long long)acts[seat].act, (long long)acts[seat].mx, (long long)acts[seat].my,
+                                     (long long)acts[seat].ax, (long long)acts[seat].ay});
+                vv.insert(vv.end(), {(long long)acts[foe].act, (long long)acts[foe].mx, (long long)acts[foe].my,
+                                     (long long)acts[foe].ax, (long long)acts[foe].ay});
+                std::fprintf(out, "S %zu", vv.size());
+                for (size_t q = 0; q < vv.size(); ++q) std::fprintf(out, " %lld", vv[q]);
+                std::fprintf(out, "\n");
+                d.g.step(acts);
+            }
+            std::fprintf(out, "END %lld %d %lld %lld %lld %lld %lld\n", (long long)d.g.t, (int)d.g.over,
+                         (long long)d.g.winner,
+                         (long long)d.g.p[seat].cause, (long long)d.g.p[seat].killer,
+                         (long long)d.g.p[foe].cause, (long long)d.g.p[foe].killer);
+            std::fflush(out);
+        }
+        std::fclose(out);
         return 0;
     }
     if (mode == "dump") {
