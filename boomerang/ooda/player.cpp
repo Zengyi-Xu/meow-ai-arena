@@ -12,6 +12,16 @@
 // 在此基础上改造成 OODA 结构并做了本文件末尾注明的加强。
 
 #include "dart.hpp"
+// 实验用的编译期默认值（正常构建 = 1/0 = 现有行为；只给"arena 里没法传环境变量"的对照实验改）
+#ifndef OODA_FFA_LAG_DEFAULT
+#define OODA_FFA_LAG_DEFAULT 0
+#endif
+#ifndef OODA_FFA_HARD_DEFAULT
+#define OODA_FFA_HARD_DEFAULT 0
+#endif
+#ifndef OODA_FFA_HUNT_STOP_DEFAULT
+#define OODA_FFA_HUNT_STOP_DEFAULT 0
+#endif
 #include <chrono>
 #include <algorithm>
 #include <vector>
@@ -148,6 +158,20 @@ struct Params {
     bool lateatk = true;   // 对手镖不在手里（飞着、地上）时，也假设他一拿回镖就朝我扔
     int counter_far = 4000; // 对手离我不到 RANGE + 这么远时，才推演"他朝我完美预判扔镖"
     int counter_far_multi = 1000;  // 四人局、4v4 用的（省推演量）
+    // 反扔假设里"我什么时候开始躲"：1 = 老假设（对手一出手我就躲 —— 等于我们的观察延迟不存在）。
+    // DEATHTRACE 证据（64 局 arena，25 例死亡）：16/25 例死亡前搜索认为安全（sv=curH+1），因为模型以为
+    // "看到镖再躲总能躲开"；而实际飞行 1–5 步 < 观察延迟 4 步。dodge_lag = throw_pre + delay ≈ 6 才是现实。
+    int counter_dodge_lag = 1;
+    // 四人局专用：>0 时用这个躲闪时机（0 = 沿用 counter_dodge_lag）
+    int ffa_dodge_lag = OODA_FFA_LAG_DEFAULT;
+    // 四人局专用：1 = "近距离朝我扔的镖"在躲闪来不及时算硬死亡（不只是软风险）
+    int ffa_counter_hard = OODA_FFA_HARD_DEFAULT;
+    // 四人局专用：对手"手里没镖（不能格挡、也不能立刻反击）"时，扔镖覆盖率门槛降到这个值（0 = 沿用 cover_ffa）。
+    // 依据（arena 回放，全部 bot 合计）：对"没镖"的目标，4m 命中 25%、5m 22%；对"有镖"的目标 4m 只剩 14%
+    // （会被挡/反击）。而官方混合场里我们击杀 0.69 vs Astra 1.15，差距几乎全在"打弱队的出手量"。
+    int ffa_cover_unarmed = 0;
+    // 四人局：追"空手且自由"的对手时，只走到离他这么远（毫米）就停；0 = 关（走到底）。
+    int ffa_hunt_stop = OODA_FFA_HUNT_STOP_DEFAULT;
     int ffa_pct = 150;     // 四人局推演量（占 budget 的百分比）。四人局有 3 个对手，60% 时走位候选被预算截断；
                            // 120/150 档实测（1920 局配对）总分 +0.39/+0.59，CPU 平均约 1 ms/步（预算 10 ms）
     int team_pct = 25;     // 4v4 推演量
@@ -266,6 +290,10 @@ struct Core {
     static bool stats_on() {
         static const char* e = std::getenv("OODA_STATS");
         return e && *e && std::atoll(e) != 0;
+    }
+    static bool why_on() {
+        static const char* e = std::getenv("OODA_WHY");
+        return e && *e;
     }
 
     // ---- 推演用的世界
@@ -610,6 +638,9 @@ struct Core {
         int free_at = 1;
         bool have_traj = false;
         const Player& Me = base.p[me];
+        // 反扔假设的"我什么时候看得到他出手"：四人局可用单独档位（0 = 沿用 1v1 的 counter_dodge_lag）
+        const int clag = (cf.mode == M_FFA && P.ffa_dodge_lag > 0) ? P.ffa_dodge_lag : P.counter_dodge_lag;
+        const bool c_hard = cf.mode == M_FFA && P.ffa_counter_hard != 0;
         for (int who : foes) {
             const Player& E = base.p[who];
             for (int i = -1; i < 4; ++i) {  // 对手往 4 个方向动或保持（决定他回程的镖怎么拐）
@@ -641,7 +672,7 @@ struct Core {
                         Plan q = pl;
                         q.dodge = dd == 0 ? la + 9000 : dd == 1 ? la - 9000 : la;
                         q.blk = dd == 3;
-                        q.dodge_at = imax(free_at, at + 1);  // 我在现在起第 at+1 步才看得到他出手
+                        q.dodge_at = imax(free_at, at + clag);  // 我要等到出手后 throw_pre+延迟 步才能在观察里看到镖
                         Opp op;
                         op.who = who;
                         op.react = 0;
@@ -656,7 +687,10 @@ struct Core {
                         bestd = imax(bestd, v);
                         if (bestd > H) break;
                     }
-                    if (bestd <= H && soft) ++*soft;
+                    if (bestd <= H) {
+                        if (soft) ++*soft;
+                        if (c_hard) worst = imin(worst, bestd);  // 躲闪来不及 → 当硬死亡（四人局开关）
+                    }
                 }
             }
             // 近身威胁：他（从推演起点或 N 步后起）直接冲上来砍 / 踢（能冲刺就冲刺接近战），我看到后跑开或先砍他
@@ -1330,6 +1364,17 @@ struct Core {
                 if (!ehave || committed(E) || d > pref_now + 1500) {
                     gx = ex;
                     gy = ey;
+                    // v8 候选（Q3）：对手空手且自由时，只要走到"扔镖窗口"里就够了，不要一路走到他身上。
+                    // 回放证据（开局 4 人阶段的死亡）：我们常常从 3.3m 继续走到 1–2m，被空手对手 2 步起脚踢中
+                    // （观察延迟 4 步躲不开）→ 12 步硬直 → 被打死；这类"被踢后 40 步内死亡"占全部死亡的 24%。
+                    if (cf.mode == M_FFA && P.ffa_hunt_stop > 0 && !ehave && !committed(E)) {
+                        const i64 hx = ex - Me.x, hy = ey - Me.y;
+                        const i64 hl = imax(i64(1), ilen(hx, hy));
+                        // 目标点 = 从对手往我们这边退 ffa_hunt_stop：比它远就只走到窗口边，
+                        // 已经比它近就往后退（同一公式两个方向都成立）
+                        gx = ex - hx * P.ffa_hunt_stop / hl;
+                        gy = ey - hy * P.ffa_hunt_stop / hl;
+                    }
                 } else {
                     const i64 a = iatan2(Me.y - ey, Me.x - ex);
                     const i64 pr = pref_now;
@@ -1599,6 +1644,8 @@ struct Core {
                 const bool foeArmedNow = nowDart[who] == D_HAND;
                 const bool foeCanKick = (cf.mode == M_DUEL || (cf.mode == M_FFA && P.ffa_dashml_unarmed)) && !foeArmedNow &&
                                         (nowST[who] == S_FREE || nowST[who] == S_DASH);
+                int dbg_c = -1;      // OODA_WHY：这个目标最好的覆盖率
+                bool dbg_mr = false;
                 auto consider = [&](const Action& a, int need, bool stun_ok = false) {
                     if (a.act == A_THROW) ++DS.try_;
                     if (nokick && a.act == A_MELEE) return;
@@ -1612,6 +1659,10 @@ struct Core {
                     pl.hold = 0;
                     bool mr = false;
                     const int c = coverage(pl, who, mr, stun_ok);
+                    if (a.act == A_THROW && c > dbg_c) {
+                        dbg_c = c;
+                        dbg_mr = mr;
+                    }
                     if ((mr && P.team) || c < need || c <= bestc) {
                         if (a.act == A_THROW && !(mr && P.team) && c < need) ++DS.rej_cover;
                         return;
@@ -1728,8 +1779,25 @@ struct Core {
                         a.ax = cosd(ba + offs[i]);
                         a.ay = sind(ba + offs[i]);
                         why = punish ? "THROW_PUNISH" : (noDartNow ? "THROW_UNARMED" : "THROW_CLOSE");
-                        consider(a, punish ? 35 : cover_now);
-                    }                }
+                        const int need_now = punish ? 35
+                                             : (noDartNow && P.ffa_cover_unarmed > 0 ? imin(cover_now, P.ffa_cover_unarmed) : cover_now);
+                        consider(a, need_now);
+                    }
+                    if (why_on()) {
+                        std::fprintf(stderr,
+                                     "WHYC t=%lld seat=%d who=%d d=%lld dNow=%lld win=%d aim=%d model=%d wall=%d "
+                                     "cover=%d mr=%d bestc=%d movsv=%d\n",
+                                     (long long)o.t, me, who, (long long)d, (long long)dNow, int(inWindow), int(aimable),
+                                     int(model_ok), int(wall_between(G.M(), Me.x, Me.y, ex, ey)), dbg_c, int(dbg_mr),
+                                     bestc, move_sv);
+                    }
+                }
+                if (why_on() && free && ihave && !throw_go) {
+                    std::fprintf(stderr,
+                                 "WHYG t=%lld seat=%d who=%d d=%lld dNow=%lld win=%d aim=%d model=%d wall=%d movsv=%d\n",
+                                 (long long)o.t, me, who, (long long)d, (long long)dNow, int(inWindow), int(aimable),
+                                 int(model_ok), int(wall_between(G.M(), Me.x, Me.y, ex, ey)), move_sv);
+                }
             }
             if (bestc >= 0) {
                 if (bestA.act == A_THROW) { ++nThrow; lastThrowT = o.t; ++DS.acc_throw; }
