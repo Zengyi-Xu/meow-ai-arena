@@ -170,6 +170,18 @@ struct Params {
     int ffa_floor_w = 100;     // 上面这条底线每压进 1 毫米扣多少分
     int ffa_busy = 0;          // >0：四人局扔镖时，目标正忙着和第三人交手（朝第三人跑）→ 反应慢这么多步（实测+0.02，噪声级）
     int ffa_H = 14;            // >0：四人局用这个推演步数（1v1 仍是 H=18）。1920 局：14 比 18 略好（+0.05~0.11）
+    // —— v7 候选（2026-12-10，L2/L3 回放分析后新增；默认值 = 不改动 v6 行为）
+    // 回放证据（128 局 arena，ooda+astra+fable+X）：我们格挡 2.17 次/局，Astra 0.26、Fable 0.13；格挡有 2+6 步不能动，
+    // 而格挡后 30 步内死亡占我们全部死亡的 20%。四人局里第三个对手/镖主人会趁这 8 步冲上来补刀。
+    int ffa_block = -1;        // 四人局格挡：-1 = 原行为；0 = 不主动格挡（只保留"站着必死"以外的情况也不挡）；2 = 严格（还要求镖落点离主人 ≥3.5m 且身边 3.5m 内没有第三个对手）
+    // 回放证据：被踢 30 次/128 局，踢中时我们离对方中位 1.26m；被踢后 40 步内死亡 21 次（= 全部死亡的 24%）。
+    // 空手且自由的对手 2 步就能起脚，而我们观察延迟 4 步——进了 1.5m 基本躲不开。
+    int ffa_keepkick = 0;      // >0：四人局走位时，落点别进"空手且自由"的对手这么近（毫米），每压进 1mm 扣 ffa_floor_w
+    int ffa_endgame = 0;       // 1 = 四人局只剩 2 人时切成 1v1 参数（H=P.H、cover/pref 用 1v1 值、格挡/冲刺近战按 1v1）
+    // 回放证据（128 局 arena 强敌场 + 官方混合场）：我们的死亡里 61% 在 4.4m 内被镖打中，95% 的凶手=最近对手；
+    // E1 距离底线（floor_d=4200）在 1v1 里被关掉（floor_w=0），但四人局的死亡分布显示它在这里才对。
+    // 官方场 960 局配对：floor_w 60/150 局分 +0.02/+0.09，死亡 0.551→0.539→0.520、击杀不降（剂量响应成立）。
+    int ffa_e1w = 0;           // >0：四人局 E1 距离底线的扣分权重（每压进 1mm 扣多少）；0 = 沿用 P.floor_w
     int blkpen2 = 40;      // 认出他会格挡以后用的折扣
     int blkpen = 0;       // 对手能站着挡下这一镖时，覆盖率打几折（百分比扣减）
     bool selfblk = true;   // 躲闪推演里把"原地等着格挡"也当成一种躲法
@@ -251,6 +263,10 @@ struct Core {
         static const char* e = std::getenv("PRO_DEBUG");
         return e && std::atoll(e) == t;
     }
+    static bool stats_on() {
+        static const char* e = std::getenv("OODA_STATS");
+        return e && *e && std::atoll(e) != 0;
+    }
 
     // ---- 推演用的世界
     const GameInfo* gi = nullptr;
@@ -268,6 +284,78 @@ struct Core {
     mutable long long work = 0;  // 这一步已经推演了多少个 Game::step（用来按固定工作量收手，结果和机器快慢无关）
     long long bud = 0;           // 这一步的工作量上限（4v4 一步推演更贵，取 Params::budget 的六成）
     int curH = 18;               // 这一步用的推演步数（四人局可以用单独的 ffa_H）
+    // ---- OODA_STATS：决策漏斗（编译期开关 -DOODA_STATS_ENABLED=1，运行时 OODA_STATS=1 才输出）
+    // 每步统计"有多少次机会、卡在哪个门"，每 200 步和每局开头输出一行，用来定位"参数不在因果路径上"的问题。
+    struct DStats {
+        long long open = 0;        // 有镖+自由（扔镖的前提成立）的步数
+        long long win = 0;         // 其中 inWindow 成立（距离/目标状态允许出手）
+        long long w_passive = 0;   // inWindow 但被 adaptPassive（局内保守锁）拦掉
+        long long w_aim = 0;       // inWindow 但 aimable 不成立
+        long long w_model = 0;     // inWindow 但命中率模型不看好
+        long long w_wall = 0;      // inWindow 但中间有墙
+        long long w_range = 0;     // inWindow 但距离超过射程+1500
+        long long try_ = 0;        // 真正进入 consider 的扔镖候选数
+        long long rej_cover = 0;   // 覆盖率 < 门槛
+        long long rej_safe = 0;    // 安全度 < 最安全走法（hv 门）
+        long long rej_soft = 0;    // 软风险超限
+        long long rej_bud = 0;     // 预算用完
+        long long acc_throw = 0;   // 采纳的扔镖
+        long long blk_try = 0, blk_acc = 0, blk_skip = 0;
+        long long work_sum = 0, bud_sum = 0, nsteps = 0;
+        long long stun_steps = 0, slash_steps = 0, throw_steps = 0;
+        long long last_blk_t = -1000;
+        long long died_after_blk = 0;
+        bool death_seen = false;
+        void reset() { *this = DStats(); }
+        void dump(long long t, int seat, int md) const {
+            std::fprintf(stderr,
+                         "STATS t=%lld seat=%d md=%d open=%lld win=%lld pass=%lld aim=%lld model=%lld wall=%lld "
+                         "rng=%lld try=%lld rcov=%lld rsafe=%lld rsoft=%lld rbud=%lld acc=%lld "
+                         "blk=%lld/%lld bskip=%lld diedblk=%lld stun=%lld slash=%lld thr=%lld "
+                         "work=%lld bud=%lld steps=%lld\n",
+                         t, seat, md, open, win, w_passive, w_aim, w_model, w_wall, w_range, try_,
+                         rej_cover, rej_safe, rej_soft, rej_bud, acc_throw, blk_acc, blk_try, blk_skip,
+                         died_after_blk, stun_steps, slash_steps, throw_steps,
+                         nsteps ? work_sum / nsteps : 0, nsteps ? bud_sum / nsteps : 0, nsteps);
+        }
+    };
+    mutable DStats DS;
+    // ---- DEATHTRACE：致命决策回放（OODA_DEATHTRACE=1）。死亡时把最后 24 步的动作/安全值/对手态势全部打出来，
+    // 用来回答"死前那几步，搜索到底以为我们安不安全、最近的那个对手当时是什么状态"。
+    struct DTrace {
+        long long t = -1;
+        int act = 0;
+        const char* why = "";
+        int sv = 0;               // 这一步选中方案的安全度（越小越危险；>curH 表示搜索认为安全）
+        int work = 0, bud = 0;
+        int alive = 4;
+        int nf = 0;
+        int fd[3] = {0, 0, 0};
+        int fs[3] = {0, 0, 0};
+        int fdr[3] = {0, 0, 0};
+    };
+    DTrace ring[32];
+    int ring_n = 0;
+    int dbg_sv = 0;
+    static bool dtrace_on() {
+        static const char* e = std::getenv("OODA_DEATHTRACE");
+        return e && *e && std::atoll(e) != 0;
+    }
+    void dtrace_dump(long long t, const Obs& o) const {
+        const Player& M = o.me();
+        std::fprintf(stderr, "DTH t=%lld seat=%d cause=%d killer=%d dead_t=%lld x=%lld y=%lld mydart=%lld\n",
+                     (long long)t, me, int(M.cause), int(M.killer), (long long)M.dead_t,
+                     (long long)M.x, (long long)M.y, (long long)o.my_dart().st);
+        const int n = imin(24, ring_n);
+        for (int i = 0; i < n; ++i) {
+            const DTrace& e = ring[(ring_n - n + i) & 31];
+            std::fprintf(stderr, "DT t=%lld act=%d why=%s sv=%d work=%d/%d alive=%d",
+                         e.t, e.act, e.why, e.sv, e.work, e.bud, e.alive);
+            for (int j = 0; j < e.nf; ++j)
+                std::fprintf(stderr, " | f%d d=%d st=%d dart=%d", j, e.fd[j], e.fs[j], e.fdr[j]);
+            std::fprintf(stderr, "\n");
+        }
+    }
     Action past[MAX_DELAY + 1];
 
     // 出手后 k 步镖飞了多远（去程变速）
@@ -850,6 +938,14 @@ struct Core {
         }
         myp[o.t % HB] = Me;
         myd[o.t % HB] = o.my_dart();
+        // OODA_STATS：每局开头清零；累计"被控步数"（被踢硬直 / 挥砍硬直 / 出手硬直）
+        if (o.t == 0) DS.reset();
+        if (o.t == 0) ring_n = 0;
+        if (Me.alive) {
+            if (Me.st == S_STUN) ++DS.stun_steps;
+            if (Me.st == S_SLASH || Me.st == S_SLASHED) ++DS.slash_steps;
+            if (Me.st == S_THROW || Me.st == S_THROWN) ++DS.throw_steps;
+        }
         if (P.use_teacher && int(cf.mode) == 0 && o.n == 2 && o.t >= 4) {
             const int u = int(o.t) - 4, foe = 1 - me;
             if (foe >= 0 && foe < o.n) {
@@ -870,6 +966,8 @@ struct Core {
 #else
         Action out = think(o);
 #endif
+        DS.work_sum += work; DS.bud_sum += bud; ++DS.nsteps;
+        if (stats_on() && o.t % 100 == 0) DS.dump(o.t, me, int(cf.mode));
         if (std::getenv("PRO_WORKLOG")) std::fprintf(stderr, "W %lld %d %lld\n", o.t, me, work);
         if (o.me().alive) out.msg = 1 + cell_index(o.me().x) * 64 + cell_index(o.me().y);  // 告诉队友我现在在哪一格
         mya[o.t % HB] = out;
@@ -881,8 +979,17 @@ struct Core {
         const Config& cf = G.cfg;
         curH = (cf.mode == M_FFA && P.ffa_H > 0) ? P.ffa_H : int(P.H);  // 四人局可用单独的推演步数
         const Player& Me = o.me();
-        if (!Me.alive) return Action();
+        if (!Me.alive) {
+            if (!DS.death_seen) {  // 死后的每一步引擎仍会调用我们，只统计第一次
+                DS.death_seen = true;
+                DS.died_after_blk += (DS.last_blk_t >= 0 && o.t - DS.last_blk_t <= 30) ? 1 : 0;
+                if (stats_on()) DS.dump(o.t, me, int(cf.mode));
+                if (dtrace_on()) dtrace_dump(o.t, o);
+            }
+            return Action();
+        }
         if (o.t == 0) { nThrow = nPunish = nThrowKill = 0; lastThrowT = -1000; adaptPassive = false; prevMyDartSt = 0; }
+        dbg_sv = 0;
         for (int k = 0; k < o.n; ++k)
             if (o.p[k].vis) {
                 if (k != me && pred_t[k] > 0) {  // 先算"上一帧外推 vs 这一帧实际"的误差
@@ -1009,12 +1116,22 @@ struct Core {
         const size_t maxfoes = cf.mode == M_FFA ? size_t(iclamp(i64(P.ffa_maxfoes), 1, 3)) : 2;
         for (size_t i = 0; i < fl.size() && i < maxfoes; ++i) foes.push_back(fl[i].second);
         const int tgt = foes.empty() ? -1 : foes[0];
+        // v7 候选：四人局残局（只剩 1 个对手）切 1v1 参数；以及"空手且自由"的对手（能起脚）列表
+        const bool ffa_eg = cf.mode == M_FFA && P.ffa_endgame && foes.size() == 1;
+        if (ffa_eg) curH = int(P.H);
+        const int cover_now = ffa_eg ? P.cover : (cf.mode == M_FFA ? P.cover_ffa : P.cover);
+        const i64 pref_now = ffa_eg ? P.pref : (cf.mode == M_FFA ? P.pref_ffa : P.pref);
+        std::vector<int> kickers;
+        if (cf.mode == M_FFA && P.ffa_keepkick > 0 && P.ffa_floor_w > 0)
+            for (int k : foes)
+                if (!foe_armed(k) && base.p[k].st == S_FREE) kickers.push_back(k);
         const Dart& md = o.my_dart();
         const bool ihave = md.st == D_HAND;
         // E1：最近的"有镖且自由"的对手（他这一步就能起手扔），作为距离底线的参照。
+        const i64 e1w = (cf.mode == M_FFA && P.ffa_e1w > 0) ? i64(P.ffa_e1w) : i64(P.floor_w);
         int floorWho = -1;
         i64 floorD0 = 0;
-        if (P.floor_w > 0) {
+        if (e1w > 0) {
             for (int k : foes) {
                 if (!foe_armed(k)) continue;
                 if (base.p[k].st != S_FREE) continue;  // 硬直 / 蓄势 / 冲刺中扔不出来
@@ -1044,6 +1161,27 @@ struct Core {
         const char* pickWhy = "MOVE";
         // 一步之势：最近对手的距离/状态/镖状态、最近飞镖的距离与预计到达步数
         auto fin = [&](Action a, const char* r) {
+            // DEATHTRACE：记录本步决策（动作/理由/安全值/3 个对手的距离+状态+镖），死亡时整段回放
+            if (dtrace_on() && Me.alive) {
+                DTrace& e = ring[ring_n & 31];
+                e.t = o.t;
+                e.act = int(a.act);
+                e.why = r;
+                e.sv = dbg_sv;
+                e.work = work;
+                e.bud = bud;
+                e.alive = 0;
+                for (int k = 0; k < o.n; ++k) e.alive += o.p[k].alive ? 1 : 0;
+                e.nf = 0;
+                for (int k : foes) {
+                    if (e.nf >= 3) break;
+                    e.fd[e.nf] = int(ilen(nowX[k] - Me.x, nowY[k] - Me.y));
+                    e.fs[e.nf] = int(nowST[k]);
+                    e.fdr[e.nf] = int(nowDart[k]);
+                    ++e.nf;
+                }
+                ++ring_n;
+            }
 #if OODA_TRACE_ENABLED
             if (trace_on()) {
                 i64 td = -1, tst = -1, tdr = -1;
@@ -1098,7 +1236,8 @@ struct Core {
         };
 
         // 格挡（规则开了才有）：对着飞过来的镖
-        if (free && P.block && cf.block && ihave) {
+        const int ffa_blk = (cf.mode == M_FFA) ? (ffa_eg ? -1 : P.ffa_block) : -1;
+        if (free && P.block && cf.block && ihave && ffa_blk != 0) {
             // 用推演把别人的镖推到"我现在挥砍、下一步判定"那一刻（含观察里还在蓄势、其实已经出手的镖）
             Game g = base;
             {
@@ -1132,6 +1271,7 @@ struct Core {
                 const i64 px = g.d[k].x, py = g.d[k].y;
                 const i64 dd = ilen(px - Me.x, py - Me.y);
                 if (dd > cf.slash_reach - 100 || dd < 150 || wall_between(G.M(), Me.x, Me.y, px, py)) continue;
+                ++DS.blk_try;
                 Plan pl;
                 pl.first.act = A_MELEE;
                 pl.first.ax = px - Me.x;
@@ -1143,6 +1283,15 @@ struct Core {
                 const i64 ox = Own.x + Own.vx * (N + cf.slash_pre + 1);
                 const i64 oy = Own.y + Own.vy * (N + cf.slash_pre + 1);
                 const i64 ddrop = ilen(px - ox, py - oy);
+                // v7 严格档：镖落点离主人太近（他能立刻捡回）或身边 3.5m 内有第三个对手，挡了就是 8 步活靶
+                if (ffa_blk == 2 && ddrop < 3500) { ++DS.blk_skip; continue; }
+                if (ffa_blk == 2) {
+                    bool third_near = false;
+                    for (int q = 0; q < o.n; ++q)
+                        if (q != me && q != k && base.p[q].alive && ilen(base.p[q].x - Me.x, base.p[q].y - Me.y) < 3500)
+                            third_near = true;
+                    if (third_near) { ++DS.blk_skip; continue; }
+                }
                 const bool ret = base.d[k].st == D_BACK || base.d[k].st == D_CALL;
                 double V = 30000.0 * double(iclamp(ddrop - 900, 0, 3000)) / 3000.0;
                 if (ret) V += 15000;
@@ -1157,7 +1306,12 @@ struct Core {
                     block_ok = true;
                 }
             }
-            if (block_ok && (sv_stand <= curH || block_best >= P.block_thr)) return fin(block_act, "BLOCK");
+            if (block_ok && (sv_stand <= curH || block_best >= P.block_thr)) {
+                ++DS.blk_acc;
+                DS.last_blk_t = o.t;
+                dbg_sv = sv_stand;
+                return fin(block_act, "BLOCK");
+            }
         }
 
         // —— 2. 想去的方向
@@ -1173,12 +1327,12 @@ struct Core {
             const bool ehave = base.d[tgt].st == D_HAND;
             const i64 d = ilen(ex - Me.x, ey - Me.y);
             if (ihave) {
-                if (!ehave || committed(E) || d > (cf.mode == M_FFA ? P.pref_ffa : P.pref) + 1500) {
+                if (!ehave || committed(E) || d > pref_now + 1500) {
                     gx = ex;
                     gy = ey;
                 } else {
                     const i64 a = iatan2(Me.y - ey, Me.x - ex);
-                    const i64 pr = cf.mode == M_FFA ? P.pref_ffa : P.pref;
+                    const i64 pr = pref_now;
                     const i64 x1 = ex + cosd(a + 3000) * pr / 1000, y1 = ey + sind(a + 3000) * pr / 1000;
                     const i64 x2 = ex + cosd(a - 3000) * pr / 1000, y2 = ey + sind(a - 3000) * pr / 1000;
                     const bool s1 = standable(G, x1, y1, o.t + 20), s2 = standable(G, x2, y2, o.t + 20);
@@ -1367,7 +1521,7 @@ struct Core {
                 if (c.dash) scale_to(c.mx, c.my, dash_len, ux, uy);
                 else scale_to(c.mx, c.my, cf.run_v * 6, ux, uy);
                 const i64 nd = ilen(nowX[floorWho] - (Me.x + ux), nowY[floorWho] - (Me.y + uy));
-                if (nd < P.floor_d && (P.floor_abs || nd < floorD0)) sc -= (P.floor_d - nd) * P.floor_w;
+                if (nd < P.floor_d && (P.floor_abs || nd < floorD0)) sc -= (P.floor_d - nd) * e1w;
             }
             // E1b 冲刺落点底线：冲刺锁死 8 步，落点离有镖的对手太近 = 送到他镖口
             if (c.dash && armedWho >= 0) {
@@ -1392,6 +1546,16 @@ struct Core {
                     if (nd < P.ffa_floors) sc -= (P.ffa_floors - nd) * P.ffa_floor_w;
                 }
             }
+            // v7 候选：别落进"空手且自由"对手的踢击圈（他 2 步起手，我们观察延迟 4 步，进 1.5m 基本躲不开）
+            if (!kickers.empty()) {
+                i64 ux = 0, uy = 0;
+                if (c.dash) scale_to(c.mx, c.my, dash_len, ux, uy);
+                else scale_to(c.mx, c.my, cf.run_v * 6, ux, uy);
+                for (int k : kickers) {
+                    const i64 nd = ilen(nowX[k] - (Me.x + ux), nowY[k] - (Me.y + uy));
+                    if (nd < P.ffa_keepkick) sc -= (P.ffa_keepkick - nd) * P.ffa_floor_w;
+                }
+            }
             if (c.dash) {
                 sc -= P.dash_pen;  // 冲刺有冷却、锁死 8 步：同样安全时不浪费
                 // 跑不过去的地方（隔着坑）冲刺过去：想去的方向走不到、冲刺方向对得上时加分
@@ -1407,6 +1571,7 @@ struct Core {
                 pick = pl.first;
                 move_sv = sv;
                 move_soft = sf;
+                dbg_sv = sv;
                 if (c.dash) pickWhy = "DASH_MOVE";
                 else if (go_dart) pickWhy = "MOVE_DART";
                 else if (L1 && L2 && iabs(align) > 700) pickWhy = "MOVE_PATH";
@@ -1418,6 +1583,7 @@ struct Core {
         if (free || dashm) {
             int bestc = -1;
             Action bestA;
+            if (free && P.throws && ihave && !P.passive) ++DS.open;  // 有镖+自由：扔镖的前提
             for (int who : foes) {
                 const Player& E = base.p[who];
                 i64 ex, ey;
@@ -1434,8 +1600,9 @@ struct Core {
                 const bool foeCanKick = (cf.mode == M_DUEL || (cf.mode == M_FFA && P.ffa_dashml_unarmed)) && !foeArmedNow &&
                                         (nowST[who] == S_FREE || nowST[who] == S_DASH);
                 auto consider = [&](const Action& a, int need, bool stun_ok = false) {
+                    if (a.act == A_THROW) ++DS.try_;
                     if (nokick && a.act == A_MELEE) return;
-                    if (work > bud) return;
+                    if (work > bud) { if (a.act == A_THROW) ++DS.rej_bud; return; }
                     if (P.team && !mates.empty()) {  // 镖的去程线上、挥砍范围里有队友：不出手
                         if (a.act == A_THROW && mate_near_line(a.ax, a.ay, cf.range, cf.body_r + cf.dart_r + 900)) return;
                         if (a.act == A_MELEE && mate_near_line(a.ax, a.ay, cf.slash_reach, 1300)) return;
@@ -1445,7 +1612,10 @@ struct Core {
                     pl.hold = 0;
                     bool mr = false;
                     const int c = coverage(pl, who, mr, stun_ok);
-                    if ((mr && P.team) || c < need || c <= bestc) return;
+                    if ((mr && P.team) || c < need || c <= bestc) {
+                        if (a.act == A_THROW && !(mr && P.team) && c < need) ++DS.rej_cover;
+                        return;
+                    }
                     int sf = 0;
                     const int hv = safety(pl, foes, true, nullptr, &sf);
                     const bool close = d < P.close_d && c >= P.close_c;  // 贴得很近、命中率高：先下手为强，不管"被反扔"的风险
@@ -1453,13 +1623,17 @@ struct Core {
                     const bool ffa_throw = cf.mode == M_FFA && a.act == A_THROW;
                     const int hv_need = imin(move_sv, curH + 1) - (ffa_throw ? P.ffa_throw_safe : 0);
                     const int soft_need = move_soft + 1 + (ffa_throw ? P.ffa_soft_tol : 0);
-                    if (hv < hv_need || (sf > soft_need && !close)) return;  // 出手不能比"不出手、挑最安全的走法"明显更危险
+                    if (hv < hv_need || (sf > soft_need && !close)) {  // 出手不能比"不出手、挑最安全的走法"明显更危险
+                        if (a.act == A_THROW) { if (hv < hv_need) ++DS.rej_safe; else ++DS.rej_soft; }
+                        return;
+                    }
                     bestc = c;
                     bestA = a;
                     whyAccepted = why;
+                    dbg_sv = imin(hv, curH + 1);
                 };
                 bool melee_allowed = true;
-                if (cf.mode == M_FFA) {
+                if (cf.mode == M_FFA && !ffa_eg) {
                     if (P.ffa_melee <= 0) melee_allowed = false;
                     else if (P.ffa_melee == 1) melee_allowed = commitNow;
                 }
@@ -1474,7 +1648,7 @@ struct Core {
                 // 冲刺突进：朝他（预计的位置）冲刺，冲完立刻砍 / 踢（DASH_SLASH=1 时也试冲到一半就接近战）
                 const bool dml_deny = (P.dashml_unarmed && foeCanKick) || (P.dashml_armed && foe_armed(who) &&
                                       (P.dashml_armed >= 2 || E.st == S_FREE || E.timer <= dpre(cf) + cf.dash_t + 2));
-                const bool dml_ok = cf.mode != M_FFA || (P.ffa_dashml == 1) || (P.ffa_dashml >= 2 && commitNow);
+                const bool dml_ok = cf.mode != M_FFA || ffa_eg || (P.ffa_dashml == 1) || (P.ffa_dashml >= 2 && commitNow);
                 if (free && dml_ok && !nokick && !dml_deny && work <= bud && P.dash && Me.cd == 0 && d > 1500 && d < cf.dash_v * cf.dash_t + 1800 && !wall_between(G.M(), Me.x, Me.y, ex, ey)) {
                     const i64 lead = dpre(cf) + cf.dash_t;
                     Action a;
@@ -1514,8 +1688,19 @@ struct Core {
                 const bool aimable = P.throw_err <= 0 || pred_err[who] <= P.throw_err ||
                                      nowST[who] == S_STUN || nowST[who] == S_RECALL;
                 const bool model_ok = !P.throw_model || (o.p[who].vis && model_hit_prob(who, o, Me) >= P.throw_p);
-                if (free && P.throws && !P.passive && !adaptPassive && ihave && inWindow && aimable && model_ok && dNow < cf.range + 1500 &&
-                    !wall_between(G.M(), Me.x, Me.y, ex, ey)) {
+                const bool throw_go = free && P.throws && !P.passive && !adaptPassive && ihave && inWindow && aimable && model_ok &&
+                                      dNow < cf.range + 1500 && !wall_between(G.M(), Me.x, Me.y, ex, ey);
+                if (free && P.throws && ihave && inWindow) ++DS.win;
+                if (free && P.throws && ihave) {
+                    if (!throw_go) {
+                        if (P.passive || adaptPassive) ++DS.w_passive;
+                        else if (inWindow && !aimable) ++DS.w_aim;
+                        else if (inWindow && !model_ok) ++DS.w_model;
+                        else if (inWindow && dNow >= cf.range + 1500) ++DS.w_range;
+                        else if (inWindow) ++DS.w_wall;
+                    }
+                }
+                if (throw_go) {
                     const bool punish = punish0;
                     i64 lx = ex, ly = ey;
                     for (int k = 1; k <= 30; ++k) {
@@ -1543,11 +1728,11 @@ struct Core {
                         a.ax = cosd(ba + offs[i]);
                         a.ay = sind(ba + offs[i]);
                         why = punish ? "THROW_PUNISH" : (noDartNow ? "THROW_UNARMED" : "THROW_CLOSE");
-                        consider(a, punish ? 35 : (cf.mode == M_FFA ? P.cover_ffa : P.cover));
+                        consider(a, punish ? 35 : cover_now);
                     }                }
             }
             if (bestc >= 0) {
-                if (bestA.act == A_THROW) { ++nThrow; lastThrowT = o.t; }
+                if (bestA.act == A_THROW) { ++nThrow; lastThrowT = o.t; ++DS.acc_throw; }
                 return fin(bestA, whyAccepted);
             }
             // 拦镖：挑好的走法仍然躲不开（推演里会死）时，朝飞来的镖扔镖，看能不能把它撞下来（镖撞镖）
@@ -1588,7 +1773,7 @@ struct Core {
                         }
                     }
                 }
-                if (found) { ++nThrow; lastThrowT = o.t; return fin(bestI, "INTERCEPT"); }
+                if (found) { ++nThrow; lastThrowT = o.t; dbg_sv = imin(bestv, curH + 1); return fin(bestI, "INTERCEPT"); }
             }
         }
         return fin(pick, pickWhy);
