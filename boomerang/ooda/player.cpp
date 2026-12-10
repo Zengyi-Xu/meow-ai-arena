@@ -176,6 +176,12 @@ struct Params {
     int ffa_commit_lag = 0;
     // 对 committed 目标不做速度提前量（默认 0 = 保持原行为）
     int ffa_commit_aim = 0;
+    // v9 候选"安全刷分"（默认 0=关）：满足条件时把空手目标窗口放宽到 ffa_safe_farm_range，
+    // 并且用 ffa_safe_farm_cover 作为该窗口的覆盖率门槛。条件：无镖且自由、不朝我冲、第三人在 d3 外。
+    int ffa_safe_farm = 0;
+    int ffa_safe_farm_range = 5000;
+    int ffa_safe_farm_d3 = 5000;
+    int ffa_safe_farm_cover = 22;
     // 四人局：追"空手且自由"的对手时，只走到离他这么远（毫米）就停；0 = 关（走到底）。
     int ffa_hunt_stop = OODA_FFA_HUNT_STOP_DEFAULT;
     int ffa_pct = 150;     // 四人局推演量（占 budget 的百分比）。四人局有 3 个对手，60% 时走位候选被预算截断；
@@ -1745,7 +1751,22 @@ struct Core {
                 const bool aimable = P.throw_err <= 0 || pred_err[who] <= P.throw_err ||
                                      nowST[who] == S_STUN || nowST[who] == S_RECALL;
                 const bool model_ok = !P.throw_model || (o.p[who].vis && model_hit_prob(who, o, Me) >= P.throw_p);
-                const bool throw_go = free && P.throws && !P.passive && !adaptPassive && ihave && inWindow && aimable && model_ok &&
+                // v9 候选"安全刷分"：对手空手、没在硬直、不朝我冲，且身边没有第三个对手——
+                // 这是混战里唯一"扔了也不亏"的远窗口（Astra 对空手目标一路扔到 7.2m，我们卡在 3.5m）。
+                bool safe_farm = false;
+                if (cf.mode == M_FFA && P.ffa_safe_farm > 0 && noDartNow && !committed(E)) {
+                    i64 d3min = 1LL << 40;
+                    for (int k = 0; k < o.n; ++k) {
+                        if (k == me || k == who || !base.p[k].alive) continue;
+                        d3min = imin(d3min, ilen(nowX[k] - nowX[who], nowY[k] - nowY[who]));
+                    }
+                    const i64 rx = nowX[who] - Me.x, ry = nowY[who] - Me.y;
+                    const i64 rl = imax(i64(1), ilen(rx, ry));
+                    const i64 toward = (E.vx * rx + E.vy * ry) / rl;   // 目标速度朝我方向的分量（<300 = 不冲我）
+                    safe_farm = (d3min > P.ffa_safe_farm_d3) && toward < 300 && dNow <= P.ffa_safe_farm_range;
+                }
+                const bool throw_go = free && P.throws && !P.passive && !adaptPassive && ihave &&
+                                      (inWindow || safe_farm) && aimable && model_ok &&
                                       dNow < cf.range + 1500 && !wall_between(G.M(), Me.x, Me.y, ex, ey);
                 if (free && P.throws && ihave && inWindow) ++DS.win;
                 if (free && P.throws && ihave) {
@@ -1792,7 +1813,8 @@ struct Core {
                         a.ay = sind(ba + offs[i]);
                         why = punish ? "THROW_PUNISH" : (noDartNow ? "THROW_UNARMED" : "THROW_CLOSE");
                         const int need_now = punish ? 35
-                                             : (noDartNow && P.ffa_cover_unarmed > 0 ? imin(cover_now, P.ffa_cover_unarmed) : cover_now);
+                                             : (safe_farm ? imin(cover_now, P.ffa_safe_farm_cover)
+                                                          : (noDartNow && P.ffa_cover_unarmed > 0 ? imin(cover_now, P.ffa_cover_unarmed) : cover_now));
                         consider(a, need_now);
                     }
                     if (why_on()) {
