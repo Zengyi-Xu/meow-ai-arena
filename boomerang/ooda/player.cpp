@@ -170,6 +170,12 @@ struct Params {
     // 依据（arena 回放，全部 bot 合计）：对"没镖"的目标，4m 命中 25%、5m 22%；对"有镖"的目标 4m 只剩 14%
     // （会被挡/反击）。而官方混合场里我们击杀 0.69 vs Astra 1.15，差距几乎全在"打弱队的出手量"。
     int ffa_cover_unarmed = 0;
+    // v9 候选（回放校准驱动）：目标处于硬直/出手状态时，模型假设它"行动结束+1 步就开始躲"，
+    // 但真实对手也有观察延迟（4 步）和自己的决策延迟。回放实测：我们对 committed 目标 2–3m 命中 62–67%，
+    // 覆盖率模型却只给 ~31%，于是"打不还手的窗口"全被门槛挡住。ffa_commit_lag = 给它的反应额外加几步。
+    int ffa_commit_lag = 0;
+    // 对 committed 目标不做速度提前量（默认 0 = 保持原行为）
+    int ffa_commit_aim = 0;
     // 四人局：追"空手且自由"的对手时，只走到离他这么远（毫米）就停；0 = 关（走到底）。
     int ffa_hunt_stop = OODA_FFA_HUNT_STOP_DEFAULT;
     int ffa_pct = 150;     // 四人局推演量（占 budget 的百分比）。四人局有 3 个对手，60% 时走位候选被预算截断；
@@ -740,7 +746,7 @@ struct Core {
         else if (P.react0 == 2) react = (N + 1 + N) / 2;
         else react = imin(N + 1 + N, 6);
         if (gi && gi->cfg.mode != M_DUEL && !(gi->cfg.mode == M_FFA && P.ffa_react0 > 0)) react = N + 1 + N;  // 四人局默认保持旧模型；ffa_react0>0 时沿用上面的档位
-        if (committed(E) && E.st != S_RECALL) react = imax(react, int(E.timer) + 1);
+        if (committed(E) && E.st != S_RECALL) react = imax(react, int(E.timer) + 1 + P.ffa_commit_lag);
         int hit = 0, tot = 0;
         mate_risk = false;
         for (int i = -1; i < P.nreact; ++i) {
@@ -1754,13 +1760,19 @@ struct Core {
                 if (throw_go) {
                     const bool punish = punish0;
                     i64 lx = ex, ly = ey;
-                    for (int k = 1; k <= 30; ++k) {
-                        const i64 ts = cf.throw_pre - 1 + k;
-                        const i64 px = ex + E.vx * ts, py = ey + E.vy * ts;
-                        if (ilen(px - Me.x, py - Me.y) <= flown(k)) {
-                            lx = px;
-                            ly = py;
-                            break;
+                    // v9 候选：目标正在硬直/出手（committed）时，别按"他现在的速度"做提前量——
+                    // 被踢滑行/挥砍收势的速度不是他会继续走的方向。回放校准：我们对 committed 目标
+                    // 2–3m 命中 62–67%，但覆盖率模型只给 ~31%（门槛 35）→ 白扔不出去。
+                    const bool tgt_committed = committed(E) && E.st != S_RECALL;
+                    if (!(P.ffa_commit_aim > 0 && tgt_committed)) {
+                        for (int k = 1; k <= 30; ++k) {
+                            const i64 ts = cf.throw_pre - 1 + k;
+                            const i64 px = ex + E.vx * ts, py = ey + E.vy * ts;
+                            if (ilen(px - Me.x, py - Me.y) <= flown(k)) {
+                                lx = px;
+                                ly = py;
+                                break;
+                            }
                         }
                     }
                     if (P.use_teacher && int(cf.mode) == 0 && o.n == 2 && who == 1 - me && o.p[who].vis) {
@@ -1784,19 +1796,19 @@ struct Core {
                         consider(a, need_now);
                     }
                     if (why_on()) {
-                        std::fprintf(stderr,
-                                     "WHYC t=%lld seat=%d who=%d d=%lld dNow=%lld win=%d aim=%d model=%d wall=%d "
-                                     "cover=%d mr=%d bestc=%d movsv=%d\n",
-                                     (long long)o.t, me, who, (long long)d, (long long)dNow, int(inWindow), int(aimable),
-                                     int(model_ok), int(wall_between(G.M(), Me.x, Me.y, ex, ey)), dbg_c, int(dbg_mr),
-                                     bestc, move_sv);
-                    }
+                    std::fprintf(stderr,
+                                 "WHYC t=%lld seat=%d who=%d d=%lld dNow=%lld win=%d aim=%d model=%d wall=%d "
+                                 "cover=%d mr=%d bestc=%d movsv=%d cmp=%d\n",
+                                 (long long)o.t, me, who, (long long)d, (long long)dNow, int(inWindow), int(aimable),
+                                 int(model_ok), int(wall_between(G.M(), Me.x, Me.y, ex, ey)), dbg_c, int(dbg_mr),
+                                 bestc, move_sv, int(commitNow));
+                }
                 }
                 if (why_on() && free && ihave && !throw_go) {
                     std::fprintf(stderr,
-                                 "WHYG t=%lld seat=%d who=%d d=%lld dNow=%lld win=%d aim=%d model=%d wall=%d movsv=%d\n",
+                                 "WHYG t=%lld seat=%d who=%d d=%lld dNow=%lld win=%d aim=%d model=%d wall=%d movsv=%d cmp=%d\n",
                                  (long long)o.t, me, who, (long long)d, (long long)dNow, int(inWindow), int(aimable),
-                                 int(model_ok), int(wall_between(G.M(), Me.x, Me.y, ex, ey)), move_sv);
+                                 int(model_ok), int(wall_between(G.M(), Me.x, Me.y, ex, ey)), move_sv, int(commitNow));
                 }
             }
             if (bestc >= 0) {

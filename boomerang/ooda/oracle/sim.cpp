@@ -206,6 +206,8 @@ struct BotAgent : Agent {
             b.P.ffa_dodge_lag = int(envl("OODA_FFA_DODGE_LAG", b.P.ffa_dodge_lag));
             b.P.ffa_counter_hard = int(envl("OODA_FFA_COUNTER_HARD", b.P.ffa_counter_hard));
             b.P.ffa_cover_unarmed = int(envl("OODA_FFA_COVER_UNARMED", b.P.ffa_cover_unarmed));
+            b.P.ffa_commit_lag = int(envl("OODA_FFA_COMMIT_LAG", b.P.ffa_commit_lag));
+            b.P.ffa_commit_aim = int(envl("OODA_FFA_COMMIT_AIM", b.P.ffa_commit_aim));
             b.P.ffa_hunt_stop = int(envl("OODA_FFA_HUNT_STOP", b.P.ffa_hunt_stop));
             b.P.floor_w = int(envl("OODA_FLOOR_W", b.P.floor_w));
             b.P.floor_abs = envl("OODA_FLOOR_ABS", b.P.floor_abs ? 1 : 0) != 0;
