@@ -222,6 +222,7 @@ struct BotAgent : Agent {
             b.P.throw_hold = int(envl("OODA_THROW_HOLD", b.P.throw_hold));
             b.P.ap_fix = int(envl("OODA_AP_FIX", b.P.ap_fix));
             b.P.safemel = int(envl("OODA_SAFEMEL", b.P.safemel));
+            b.P.safemel_d = int(envl("OODA_SAFEMEL_D", b.P.safemel_d));
             b.P.near_dart = int(envl("OODA_NEAR_DART", b.P.near_dart));
             b.P.recall_far = int(envl("OODA_RECALL_FAR", b.P.recall_far));
             b.P.use_teacher = int(envl("OODA_TEACHER", b.P.use_teacher));

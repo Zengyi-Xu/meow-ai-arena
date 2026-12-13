@@ -226,6 +226,7 @@ struct Params {
     int throw_hold = 0;        // G10：投掷候选出手后的横移尾巴步数（0=旧行为站定；Codex 终审建议扫 4/6）
     int ap_fix = 0;            // G8：1=踢硬直事件计数+对手死亡事件解锁 adaptPassive（0=旧死代码路径）
     int safemel = 0;           // G7：1=safety 补"近距对手冲上来近战"假设（防召回/蓄势期被踢；Codex 复现过送死局）
+    int safemel_d = 3500;      // G7：触发距离门（扫 2200=真踢程威胁）
     int softw = 15000;     // 躲闪时"对手完美预判扔镖、我看到也来不及"的每种时机扣多少分
     int push = 3000;      // 离对手比射程远、都有镖时，"被完美预判反扔的风险"每种扣多少分（越小越敢往前压；15000 = 第二版的保守）
     // v4（晋级）：扔镖"覆盖率"评分里，对手从第几步开始躲。
@@ -732,7 +733,7 @@ struct Core {
             // roll() 的 mel 分支（冲砍/冲刺近战/逼近）一直存在，原 safety() 从不设置——
             // 站桩计划（召回/格挡蓄势/出手蓄势）对踢击不设防。
             if (P.safemel > 0 && E.alive && (E.st == S_FREE || E.st == S_DASH) &&
-                ilen(E.x - Me.x, E.y - Me.y) < 3500) {
+                ilen(E.x - Me.x, E.y - Me.y) < P.safemel_d) {
                 Opp op;
                 op.who = who;
                 op.mel = N;  // 隐藏窗口结束（=现在）起开始冲
