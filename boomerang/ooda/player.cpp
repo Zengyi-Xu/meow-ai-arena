@@ -1962,7 +1962,8 @@ struct Core {
                                         (nowST[who] == S_FREE || nowST[who] == S_DASH);
                 int dbg_c = -1;      // OODA_WHY：这个目标最好的覆盖率
                 bool dbg_mr = false;
-                auto consider = [&](const Action& a, int need, bool stun_ok = false, bool recovery_penalty = false) {
+                auto consider = [&](const Action& a, int need, bool stun_ok = false, bool recovery_penalty = false,
+                                    int then_at = -1, int then_who = -1) {
                     const int ak = a.act == A_THROW ? 2 : 0;
                     if (stats_on()) ++DS.atk_gen[ak];
                     if (a.act == A_THROW) ++DS.try_;
@@ -1989,6 +1990,7 @@ struct Core {
                     Plan pl;
                     pl.first = a;
                     pl.hold = 0;
+                    if (then_at >= 0) { pl.then_at = then_at; pl.then_who = then_who; }
                     bool mr = false;
                     int empty = 0;
                     int c = coverage(pl, who, mr, stun_ok, &empty);
@@ -2044,28 +2046,9 @@ struct Core {
                     if (standable(G, Me.x + ux, Me.y + uy, o.t + dpre(cf) + cf.dash_t + 2)) {
                         const int tend = int(dpre(cf) + cf.dash_t + cf.dash_post);
                         for (int ta = cf.dash_slash ? int(imax(1, dpre(cf))) : tend; ta <= tend; ++ta) {
-                            if (stats_on()) ++DS.atk_gen[1];
-                            if (work > bud) {
-                                if (stats_on()) ++DS.atk_bud[1];
-                                break;
-                            }
-                            if (stats_on()) ++DS.atk_eval[1];
-                            Plan pl;
-                            pl.first = a;
-                            pl.hold = 0;
-                            pl.then_at = ta;
-                            pl.then_who = who;
-                            bool mr = false;
-                            const int c = coverage(pl, who, mr, !ihave && P.kickstun && (md.st == D_GROUND));
-                            if (!(mr && P.team) && c >= 45 && c > bestc) {
-                                int sf = 0;
-                                const int hv = safety(pl, foes, true, nullptr, &sf);
-                                if (hv >= imin(move_sv, curH + 1) && sf <= move_soft + 1) {
-                                    bestc = c;
-                                    bestA = a;
-                                    whyAccepted = "DASH_ML";
-                                }
-                            }
+                            if (work > bud) break;  // 预算门：consider 内部同样拦，提前跳出只为省推演
+                            why = "DASH_ML";
+                            consider(a, 45, !ihave && P.kickstun && (md.st == D_GROUND), false, ta, who);
                         }
                     }
                 }
