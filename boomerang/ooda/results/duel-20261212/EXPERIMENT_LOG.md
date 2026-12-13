@@ -664,3 +664,9 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
   地形加分不改变安全门判决 → PITAIM 不修，对辩省下一整套实现+A/B。
 - 附带制度收获：对辩义务条款有效；KBAND 计数器保留（踢击漏斗今后可见）。
 - 踢击链真瓶颈排序：①接近（dist 门）②vs 持械的安全门（可能理性正确）③payoff 需己方镖在手边。
+
+## 2026-12-13 小黑首轮值班记录
+- 前台正确执行协议：自检失败 → 定位根因到打包缺陷（oracle 嵌套层被压 + 漏 workspace/match.py）
+  → PYTHONPATH 验证修复可行 → ESCALATION 请示，未动输入文件、未越权。
+- 批复选 B（授权本地修，范围限定两项），DIRECTIVE 已落盘 xiaohei/。
+- 本地 make_job.py 已修（repo/ 嵌套 + match.py）。mimo 已关停，Qwen4-3B 下载中（~42min）。
