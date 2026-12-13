@@ -362,6 +362,7 @@ struct Core {
                   rung_throw = 0, rung_dashml = 0, rung_move = 0, rung_other = 0;
         long long rej_cov_band[5] = {};   // 被拒投掷的覆盖率分布：0-9/10-19/20-29/30-39/40-49
         long long roll_n = 0, invalid_n = 0;  // G9：safety 推演总次数 / 其中 invalid（回放自相矛盾被丢弃）次数
+        long long kick_band[5] = {};          // 踢击被拒的覆盖率分布带（对辩基率义务）
         void reset() { *this = DStats(); }
         void dump(long long t, int seat, int md) const {
             std::fprintf(stderr,
@@ -392,6 +393,8 @@ struct Core {
             if (roll_n > 0)
                 std::fprintf(stderr, "INV t=%lld seat=%d md=%d roll=%lld invalid=%lld (%.3f%%)\n",
                              t, seat, md, roll_n, invalid_n, 100.0 * double(invalid_n) / double(roll_n));
+            std::fprintf(stderr, "KBAND t=%lld seat=%d md=%d k0=%lld k1=%lld k2=%lld k3=%lld k4=%lld\n",
+                         t, seat, md, kick_band[0], kick_band[1], kick_band[2], kick_band[3], kick_band[4]);
         }
     };
     mutable DStats DS;
@@ -1868,6 +1871,8 @@ struct Core {
                             ++DS.rej_cover;
                             ++DS.rej_cov_band[imin(c, 49) / 10];  // 覆盖率拒绝分布带（Phase 2 诊断）
                         }
+                        // 踢击漏斗：反方对辩后的基率义务——280/280 全灭，看它们死在哪个带
+                        if (a.act == A_MELEE && c < need) ++DS.kick_band[imin(c, 49) / 10];
                         return;
                     }
                     int sf = 0;
