@@ -1,0 +1,5631 @@
+{
+ "jobs": 600,
+ "seeds": "21001-21010",
+ "opps": [
+  "astra",
+  "fable",
+  "opus",
+  "sol",
+  "carbon"
+ ],
+ "sim": "D:\\kimi_workspace\\AI-games\\arena006\\_worktrees\\ooda-duel\\boomerang\\ooda\\oracle\\sim_h1.exe",
+ "sim_sha256": "026ad6b8f6292649dd0f23c8642a4f78c868db4c208f9f8045d6b294363dac52",
+ "configs": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "maskB",
+   "env": {
+    "OODA_PITMASK": "1"
+   }
+  },
+  {
+   "name": "priceC",
+   "env": {
+    "OODA_PITW": "30000",
+    "OODA_DASHJUMP_SAFE": "1"
+   }
+  }
+ ],
+ "schedule": [
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "yinyang.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "icefloes.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "ruins.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "skybridge.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "stonecircle.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "yinyang.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "icefloes.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "ruins.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "skybridge.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "stonecircle.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "twinlakes.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "yinyang.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "icefloes.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "ruins.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "skybridge.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "sol",
+   "map": "stonecircle.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "twinlakes.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "yinyang.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "icefloes.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "ruins.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "skybridge.txt",
+   "seed": 21010,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21001,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21001,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21002,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21002,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21003,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21003,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21004,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21004,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21005,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21005,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21006,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21006,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21007,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21007,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21008,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21008,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21009,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21009,
+   "seat": 1
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21010,
+   "seat": 0
+  },
+  {
+   "opponent": "carbon",
+   "map": "stonecircle.txt",
+   "seed": 21010,
+   "seat": 1
+  }
+ ],
+ "results": {
+  "base": [
+   -1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   -1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "maskB": [
+   -1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   -1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "priceC": [
+   -1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   -1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   -1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1
+  ]
+ },
+ "paired_by_opponent": {
+  "maskB": {
+   "astra": {
+    "n": 120,
+    "delta": -0.020833333333333332,
+    "base_only": 14,
+    "cfg_only": 11,
+    "p": 0.6900379657745361
+   },
+   "fable": {
+    "n": 120,
+    "delta": -0.004166666666666667,
+    "base_only": 12,
+    "cfg_only": 10,
+    "p": 0.8318119049072266
+   },
+   "opus": {
+    "n": 120,
+    "delta": 0.0625,
+    "base_only": 9,
+    "cfg_only": 18,
+    "p": 0.12207812070846558
+   },
+   "sol": {
+    "n": 120,
+    "delta": -0.008333333333333333,
+    "base_only": 5,
+    "cfg_only": 4,
+    "p": 1.0
+   },
+   "carbon": {
+    "n": 120,
+    "delta": -0.058333333333333334,
+    "base_only": 10,
+    "cfg_only": 3,
+    "p": 0.09228515625
+   }
+  },
+  "priceC": {
+   "astra": {
+    "n": 120,
+    "delta": 0.0375,
+    "base_only": 10,
+    "cfg_only": 14,
+    "p": 0.5412561893463135
+   },
+   "fable": {
+    "n": 120,
+    "delta": -0.008333333333333333,
+    "base_only": 11,
+    "cfg_only": 9,
+    "p": 0.8238029479980469
+   },
+   "opus": {
+    "n": 120,
+    "delta": 0.05416666666666667,
+    "base_only": 10,
+    "cfg_only": 17,
+    "p": 0.24778856337070465
+   },
+   "sol": {
+    "n": 120,
+    "delta": -0.008333333333333333,
+    "base_only": 5,
+    "cfg_only": 4,
+    "p": 1.0
+   },
+   "carbon": {
+    "n": 120,
+    "delta": -0.025,
+    "base_only": 7,
+    "cfg_only": 4,
+    "p": 0.548828125
+   }
+  }
+ },
+ "summary": {
+  "base": {
+   "astra": {
+    "w": 66,
+    "d": 1,
+    "l": 53,
+    "s": 66.5,
+    "n": 120
+   },
+   "fable": {
+    "w": 73,
+    "d": 4,
+    "l": 43,
+    "s": 75.0,
+    "n": 120
+   },
+   "opus": {
+    "w": 88,
+    "d": 4,
+    "l": 28,
+    "s": 90.0,
+    "n": 120
+   },
+   "sol": {
+    "w": 82,
+    "d": 1,
+    "l": 37,
+    "s": 82.5,
+    "n": 120
+   },
+   "carbon": {
+    "w": 96,
+    "d": 0,
+    "l": 24,
+    "s": 96.0,
+    "n": 120
+   }
+  },
+  "maskB": {
+   "astra": {
+    "w": 63,
+    "d": 2,
+    "l": 55,
+    "s": 64.0,
+    "n": 120
+   },
+   "fable": {
+    "w": 71,
+    "d": 7,
+    "l": 42,
+    "s": 74.5,
+    "n": 120
+   },
+   "opus": {
+    "w": 97,
+    "d": 1,
+    "l": 22,
+    "s": 97.5,
+    "n": 120
+   },
+   "sol": {
+    "w": 81,
+    "d": 1,
+    "l": 38,
+    "s": 81.5,
+    "n": 120
+   },
+   "carbon": {
+    "w": 89,
+    "d": 0,
+    "l": 31,
+    "s": 89.0,
+    "n": 120
+   }
+  },
+  "priceC": {
+   "astra": {
+    "w": 70,
+    "d": 2,
+    "l": 48,
+    "s": 71.0,
+    "n": 120
+   },
+   "fable": {
+    "w": 71,
+    "d": 6,
+    "l": 43,
+    "s": 74.0,
+    "n": 120
+   },
+   "opus": {
+    "w": 95,
+    "d": 3,
+    "l": 22,
+    "s": 96.5,
+    "n": 120
+   },
+   "sol": {
+    "w": 81,
+    "d": 1,
+    "l": 38,
+    "s": 81.5,
+    "n": 120
+   },
+   "carbon": {
+    "w": 93,
+    "d": 0,
+    "l": 27,
+    "s": 93.0,
+    "n": 120
+   }
+  }
+ }
+}
