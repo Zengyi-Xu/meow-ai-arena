@@ -512,3 +512,15 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
   不是实现问题，是方向问题：对手会重新选位，粗糙开放度探针≠roll() 的 26 步真实逃逸。
 - Phase 4 窗口创造转向其他候选：接近/踢击主动性、block→punish 转换率、假动作诱导
   （astra 破绽 #2 方向连续性）。
+
+## 2026-12-13 Phase 0b 全部完成（batch1-4）
+- 四批共删除 ~35 项死开关/死代码块（Qwen4 出 patch ×4，我审核+24局零漂移验收 ×4）。
+- 死亡主干 commit_kick+mel_w（47行）已拔。player.cpp 净减约 350 行。
+
+## 2026-12-13 DEATHTRACE 工具链勘误 + FFA 死亡回放首例
+- 勘误：DEATHTRACE 只在 FFA 生效（duel 一方死亡即 game.over，死后不再调用 decide），
+  duel 死因分析目前只能人工读 trace 尾部。如需 duel 自动化死因分类，要改引擎或改用 bench 逐局 G 行。
+- FFA 回放（twinlakes 11001，t=27 坠坑死）：死前 24 步 sv=15 恒定（搜索一直认为安全），
+  最后一步 sv=0 且 work=74（全候选死亡时的短路）。直接死因是踏上进塌区——与对手无关。
+- 附带发现：t=15 我们对 committed 的 astra（st=7）在 1.27m 出手（THROW_CLOSE）——
+  punish 窗口的利用是存在的，问题依旧是无窗口时的零主动性。
