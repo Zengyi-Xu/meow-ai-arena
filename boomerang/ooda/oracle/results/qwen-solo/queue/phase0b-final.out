@@ -1,0 +1,66 @@
+{"wall_seconds": 393.21, "finish_reason": "stop", "usage": {"completion_tokens": 4815, "prompt_tokens": 52122, "prompt_tokens_details": {"cached_tokens": 13}, "total_tokens": 56937}, "out": "results\\qwen-solo\\queue\\phase0b-final.json"}
+# player.cpp 死开关盘点（终版，使用点已补全）
+
+## 一、终版盘点表
+
+> 判定列：**死**=默认关且使用点分支结构性不可达；**仅观测**=只在 DS/stats_on/why_on/dbg 路径；**活**=默认路径在用；**哨兵**=默认值是"沿用其他参数"的哨兵，非死开关。
+
+| 开关 | 定义行 | 默认 | 使用点（实） | 判定 | 关闭时死代码块 | 建议 |
+|---|---|---|---|---|---|---|
+| commit_kick | 205 | 0 | 853, 882 | 死（与 mel_w 同门） | 853–899（47） | **删**（背景已否决） |
+| mel_w / mel_far | 211–212 | 0 / 6000 | 853, 881 | 死 | 同上（共用块） | **删** |
+| natw | 135 | 0 | 992–999 | 死 | 992–999（8） | 删（无实验计划） |
+| jit | 140 | 0 | 1200–1205, 1911–1914 | 死 | ~10 | 删 |
+| cover_close / _d | 153–154 | 0 / 2500 | 2150 | 死（三元恒取 cover_now） | 0（仅表达式） | 删 |
+| floor_w / floor_abs | 168–169 | 0 / false | 1395, 1847 | 死（e1w=0→floorWho=-1） | 1396–1408 + 1842–1848（20） | 删（1v1 已定案关） |
+| dash_floor_w / _d | 172–173 | 4200 / 0 | 1412, 1850–1861 | 死（armedWho=-1） | 1410–1421 + 1850–1861（24） | 删 |
+| dashml_armed | 177 | 0 | 2023–2024 | 死（dml_deny 恒 false 分量） | 0 | 删 |
+| **ghost_no_throw** | 187 | false | **无** | **死（零使用点）** | 0 | **删（最干净）** |
+| evade_zig / _period / _far | 190–192 | 0 / 3 / 5500 | 1827–1834 | 死 | 1827–1834（8） | 删 |
+| aim_lead | 196 | -1 | 807, 839 | 死（op.lead 恒 -1） | 0 | 删（E5 未晋级） |
+| pre_fix | 197 | 0 | 673, 678, 2112, 2131 | 死（+0 恒等） | 2131–2134（4） | 删 |
+| est_gate | 198 | 0 | 1291 | 活（教师路径） | — | 留 |
+| passive | 207 | false | 1936, 2090, 2096 | 死（对照打法） | 0 | 删（非生产路径） |
+| close_d / close_c | 209–210 | 0 / 60 | 1995 | 死（close 恒 false） | 0 | 删 |
+| recall_mode | 215 | 0 | 1705 | 死（恒不重置 recall_danger） | 0 | 删 |
+| nokick | 216 | false | 1948 | 死（DUEL 分支） | 0 | 删（保留 nokick_multi） |
+| kickstun_any | 218 | false | 2020, 2052 | 死 | 0 | 删 |
+| counter_dodge_lag | 225 | 1 | 762 | 活（值=1 老假设） | — | 留（值待定案） |
+| actual_dodge | 226 | 0 | 801, 831 | 死（real_dodge 恒 false） | 0 | 删 |
+| ffa_cover_unarmed | 235 | 0 | 2154 | 死 | 0 | 删 |
+| ffa_commit_lag | 239 | 0 | 915 | 死 | 0 | 删 |
+| ffa_commit_aim | 241 | 0 | 2110 | 死 | 0 | 删 |
+| **ffa_safe_farm 簇** | 244–247 | 0/5000/5000/22 | 2079–2089, 2091, 2153 | 死（safe_farm 恒 false） | 2078–2089（12） | **删** |
+| ffa_throw_safe | 258 | 0 | 1998 | 死 | 0 | 删（注释自证否决） |
+| ffa_soft_tol | 259 | 0 | 1999 | 死 | 0 | 删 |
+| ffa_throw_far | 260 | 0 | 2069 | 死 | 0 | 删 |
+| ffa_dashml | 263 | 0 | 2025 | 死（仅 FFA；DUEL 仍可达） | 2029–2064（36，模式相关） | 删 FFA 分支 |
+| ffa_dashml_unarmed | 265 | 0 | 1950 | 死 | 0 | 删 |
+| ffa_push | 267 | -1 | 1738 | 哨兵 | — | 留 |
+| **ffa_floors 簇** | 268–269 | 0 / 100 | 1863–1871（floor_w 另见 1389, 1879） | 死 | 1863–1871（9） | **删** |
+| ffa_busy | 270 | 0 | 937–965 | 死 | 937–965（29） | **删** |
+| ffa_block | 275 | -1 | 1503–1504, 1556–1563 | 哨兵；==2 分支死 | 1556–1563（8） | 删 0/2 分支，留 -1 |
+| ffa_keepkick | 278 | 0 | 1389–1391, 1873–1881 | 死（kickers 恒空） | 1388–1391 + 1873–1881（13） | 删 |
+| ffa_endgame | 279 | 0 | 1384–1387, 1503, 2010 | 死（ffa_eg 恒 false） | 0 | 删 |
+| throw_model 簇 | 293–295 | 0 | 2075 + model_hit_prob 1088–1141 | 死（默认关） | 1088–1141（54） | **暂缓**：文档标"活组件"，需先确认 |
+
+## 二、死代码块 Top5（按删除收益行数）
+
+| # | 主开关 | 行范围 | 行数 | 备注 |
+|---|---|---|---|---|
+| 1 | commit_kick + mel_w/mel_far | 853–899 | 47 | 同一 `if` 门，二者默认全关；含 882–897 子块 |
+| 2 | ffa_busy | 937–965 | 29 | coverage() 内独立块 |
+| 3 | dash_floor_w | 1410–1421 + 1850–1861 | 24 | 含 OODA_DF 调试打印 |
+| 4 | floor_w / floor_abs | 1396–1408 + 1842–1848 | 20 | E1 底线 |
+| 5 | ffa_keepkick | 1388–1391 + 1873–1881 | 13 | 与 ffa_floor_w 耦合 |
+
+（次级：ffa_safe_farm 12、ffa_floors 9、evade_zig 8、natw 8、jit 10、ghost_no_throw 0 行但零引用。）
+
+## 三、删除顺序建议（≤8 行）
+
+1. 先删零引用叶子：`ghost_no_throw`（无使用点，纯字段）。
+2. 再删"仅表达式恒等"类：`pre_fix`、`aim_lead`、`actual_dodge`、`recall_mode`、`kickstun_any`、`cover_close*`、`close_d/c`、`nokick`、`ffa_commit_lag/aim`、`ffa_cover_unarmed`、`dashml_armed`、`ffa_dashml_unarmed`、`ffa_throw_safe/soft_tol/throw_far`。
+3. 再删成簇的默认关块（子参数随主开关同批）：`ffa_safe_farm`、`ffa_floors`、`evade_zig`、`natw`、`jit`、`floor_w/floor_abs`、`dash_floor_w`、`ffa_keepkick`、`ffa_busy`、`ffa_endgame`、`passive`。
+4. 主干最后删：`commit_kick + mel_w/mel_far`（853–899，删后需检查 `use_counter` 形参是否仍被调用方需要）。
+5. `throw_model` 簇（54 行）暂缓，待 PHASE1_REFACTOR.md 第 33 行修订确认后再动。
+6. 每批删完跑一次 sol 镜像零漂移验收；`est_gate`、`counter_dodge_lag`、`ffa_push`、`ffa_block=-1` 保留不动。

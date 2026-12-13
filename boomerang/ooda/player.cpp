@@ -1499,6 +1499,11 @@ struct Core {
             return false;
         };
 
+        // —— 决策阶梯（BLOCK）的外层记录位：早退 → 阶梯（phase1 步骤3）。
+        // 资格门与定价仍在原址（依赖 g/推演局部量），这里只把"通过后的 return"挪到 think() 尾部。
+        bool block_ok2 = false;
+        Action block_act2;
+        int sv_stand2 = curH + 1;
         // 格挡（规则开了才有）：对着飞过来的镖
         const int ffa_blk = (cf.mode == M_FFA) ? (ffa_eg ? -1 : P.ffa_block) : -1;
         if (free && P.block && cf.block && ihave && ffa_blk != 0) {
@@ -1575,11 +1580,11 @@ struct Core {
                     block_ok = true;
                 }
             }
+            // 旧出口1：不再 return，只记录；副作用（blk_acc/last_blk_t/dbg_sv）随阶梯在尾部执行。
             if (block_ok && (sv_stand <= curH || block_best >= P.block_thr)) {
-                ++DS.blk_acc;
-                DS.last_blk_t = o.t;
-                dbg_sv = sv_stand;
-                return fin(block_act, "BLOCK");
+                block_ok2 = true;
+                block_act2 = block_act;
+                sv_stand2 = sv_stand;
             }
         }
 
@@ -1939,6 +1944,14 @@ struct Core {
         // 最终候选：默认即最优移动；free/dashm 块内的生成器（THROW/拦镖）可能改写它。
         Action cand = pick;
         const char* candWhy = pickWhy;
+        // —— 决策阶梯第0级：BLOCK（旧出口1，优先级最高）。资格门与定价在原址（1504 附近），
+        // 完整接受条件已在原址求值存入 block_ok2，尾部不重读 curH/P.block_thr，避免漂移。
+        if (block_ok2) {
+            ++DS.blk_acc;
+            DS.last_blk_t = o.t;
+            dbg_sv = sv_stand2;
+            return fin(block_act2, "BLOCK");
+        }
         int cand_sv = move_sv;
         // 决策阶梯第1级：RECALL。旧代码 eligible 时无条件抢占 THROW/INTERCEPT/MOVE，
         // eligible ⟺ rv=curH+1（safety 上界），故 >= 即可复刻，平局选 RECALL。
