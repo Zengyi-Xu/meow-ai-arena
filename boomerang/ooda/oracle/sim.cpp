@@ -539,6 +539,7 @@ int main(int argc, char** argv) {
         const int seat = std::atoi(argv[6]);
         Config cfg;
         const bool dartlog = std::getenv("DARTLOG") && std::atoi(std::getenv("DARTLOG"));
+        static const bool p1log = std::getenv("P1LOG") && std::atoi(std::getenv("P1LOG"));
         struct DTrack { bool active = false; i64 t0 = 0; i64 minD[4] = {-1, -1, -1, -1}; } trk[4] = {};
         long long armed_free = 0, armed_free_far = 0, n_throw = 0, n_melee = 0, n_recall = 0, n_dash = 0, empty_steps = 0;
         long long dwindow = 0;  // steps where foe committed (would open throw window)
@@ -552,6 +553,12 @@ int main(int argc, char** argv) {
                 trk[q].active = false;
                 for (int j = 0; j < 4; ++j) trk[q].minD[j] = -1;
             }
+            // P1 环形缓冲（IQ3 生成，K2.8 修观察索引）：hist[0]=上一步对手快照，hist[k]=k+1 步前
+            long long hist[8][5];
+            for (int i = 0; i < 8; ++i) { hist[i][0] = hist[i][1] = hist[i][2] = hist[i][3] = hist[i][4] = 0; }
+            int p1n = 0;
+            double p1home_x = 0.0, p1home_y = 0.0;
+            bool p1home_set = false;
             const int foe = 1 - seat;
             while (!d.g.over && d.g.t <= cfg.steps + 10) {
                 const dart::Player pre0 = d.g.p[0], pre1 = d.g.p[1];
@@ -609,6 +616,44 @@ int main(int argc, char** argv) {
                             trk[k].active = false;
                         }
                     }
+                }
+                // P1 每 tick 日志（ADC-2 触发器探针；IQ3 生成，K2.8 修观察索引为 hist[3]）
+                if (p1log) {
+                    const int os = 1 - seat;
+                    const double my_x = d.g.p[seat].x, my_y = d.g.p[seat].y;
+                    const long long my_cd = d.g.p[seat].cd;
+                    const long long my_act = (long long)acts[seat].act;
+                    const long long my_dart = d.g.d[seat].st;
+                    const double op_x = d.g.p[os].x, op_y = d.g.p[os].y;
+                    const double op_vx = d.g.p[os].vx, op_vy = d.g.p[os].vy;
+                    const long long op_st = d.g.p[os].st;
+                    const int op_dash_pre = (op_st == 7) ? 1 : 0;
+                    if (!p1home_set) { p1home_x = op_x; p1home_y = op_y; p1home_set = true; }
+                    // 打印时刻 hist[k]=snap_{p1n-1-k}；决策可见的对手态=snap_{p1n-4}→hist[3]
+                    const bool have_obs = (p1n >= 4);
+                    const double dist = std::sqrt((op_x - my_x) * (op_x - my_x) + (op_y - my_y) * (op_y - my_y));
+                    const double home_d = std::sqrt((op_x - p1home_x) * (op_x - p1home_x) + (op_y - p1home_y) * (op_y - p1home_y));
+                    fprintf(stderr,
+                        "P1 {\"tick\":%lld,\"seed\":%lld,\"ep\":%d,"
+                        "\"o_pos\":[%.6g,%.6g],\"o_vel\":[%.6g,%.6g],\"o_act\":%lld,\"o_dart\":%lld,\"o_cd\":%lld,"
+                        "\"a_true_st\":%lld,\"a_true_pos\":[%.6g,%.6g],\"a_true_vel\":[%.6g,%.6g],\"a_act\":%lld,\"a_dash_pre\":%d,"
+                        "\"a_obs_st\":%s,\"a_obs_pos\":[%s],\"dist\":%.6g,\"los\":1,\"home_d\":%.6g}\n",
+                        (long long)t0, (long long)seed0, gi,
+                        my_x, my_y,
+                        d.g.p[seat].vx, d.g.p[seat].vy,
+                        my_act, my_dart, my_cd,
+                        op_st, op_x, op_y, op_vx, op_vy, op_st, op_dash_pre,
+                        have_obs ? std::to_string(hist[3][2]).c_str() : "null",
+                        have_obs ? (std::string(std::to_string(hist[3][0])) + "," + std::to_string(hist[3][1])).c_str() : "null",
+                        dist, home_d);
+                    for (int i = 7; i > 0; --i) {
+                        hist[i][0] = hist[i-1][0]; hist[i][1] = hist[i-1][1];
+                        hist[i][2] = hist[i-1][2]; hist[i][3] = hist[i-1][3];
+                        hist[i][4] = hist[i-1][4];
+                    }
+                    hist[0][0] = (long long)op_x; hist[0][1] = (long long)op_y;
+                    hist[0][2] = op_st; hist[0][3] = (long long)t0; hist[0][4] = 0;
+                    ++p1n;
                 }
                 const Action& am = acts[seat];
                 if (pre[seat].alive && pre[seat].st == dart::S_FREE) {
