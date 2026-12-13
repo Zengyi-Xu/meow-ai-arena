@@ -50,6 +50,12 @@ def snapshot():
                 for f in r.iterdir():
                     if f.is_file():
                         cur.add(f"result:{job.name}/{f.name}")
+    # 小黑状态文件协议（2026-12-13 晚起）：xiaohei/status/ 生命周期文件
+    st = TRANSIT / "xiaohei/status"
+    if st.exists():
+        for f in st.iterdir():
+            if f.is_file():
+                cur.add(f"status:{f.name}")
     return cur
 
 def attention(line):
