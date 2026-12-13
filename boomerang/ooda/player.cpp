@@ -263,6 +263,7 @@ struct Params {
     double throw_p = 0.10;
     int throw_close = 1800;
     int throw_cb_max = 3500;   // 对手没镖（不能格挡）时，最远在这么远才扔。配合 react0=2 时 3500 比 2500 稳（600 局配对两组同向 +3.0/+1.2pt）
+    int herd = 0;              // 1 = 逼位绕行：双方持镖对峙时，选对手背后更封闭的一侧绕（详见 orbit 分支）
     int softw = 15000;     // 躲闪时"对手完美预判扔镖、我看到也来不及"的每种时机扣多少分
     int push = 3000;      // 离对手比射程远、都有镖时，"被完美预判反扔的风险"每种扣多少分（越小越敢往前压；15000 = 第二版的保守）
     // v4（晋级）：扔镖"覆盖率"评分里，对手从第几步开始躲。
@@ -1610,13 +1611,27 @@ struct Core {
                     const i64 x1 = ex + cosd(a + 3000) * pr / 1000, y1 = ey + sind(a + 3000) * pr / 1000;
                     const i64 x2 = ex + cosd(a - 3000) * pr / 1000, y2 = ey + sind(a - 3000) * pr / 1000;
                     const bool s1 = standable(G, x1, y1, o.t + 20), s2 = standable(G, x2, y2, o.t + 20);
-                    if (s1 != s2 ? s1 : ilen(x1 - cx, y1 - cy) <= ilen(x2 - cx, y2 - cy)) {
-                        gx = x1;
-                        gy = y1;
+                    bool pick1;
+                    if (s1 != s2) pick1 = s1;
+                    else if (P.herd > 0 && cf.mode == M_DUEL) {
+                        // 逼位：选"对手背后更封闭"的一侧绕，把它往墙/坑边赶——
+                        // 逃逸扇被地形削掉后，coverage() 的物理推演自然抬高，出手门才过得去。
+                        auto openness = [&](i64 px, i64 py) {
+                            i64 bx = ex - px, by = ey - py;
+                            const i64 bl = imax(i64(1), ilen(bx, by));
+                            bx = bx * 1000 / bl;
+                            by = by * 1000 / bl;
+                            int open = 0;
+                            for (int k = 1; k <= 5; ++k)
+                                if (standable(G, ex + bx * k, ey + by * k, o.t + 20)) ++open;
+                            return open;
+                        };
+                        const int o1 = openness(x1, y1), o2 = openness(x2, y2);
+                        pick1 = (o1 != o2) ? o1 < o2 : ilen(x1 - cx, y1 - cy) <= ilen(x2 - cx, y2 - cy);
                     } else {
-                        gx = x2;
-                        gy = y2;
+                        pick1 = ilen(x1 - cx, y1 - cy) <= ilen(x2 - cx, y2 - cy);
                     }
+                    if (pick1) { gx = x1; gy = y1; } else { gx = x2; gy = y2; }
                 }
             } else {
                 if (md.st == D_GROUND) {
