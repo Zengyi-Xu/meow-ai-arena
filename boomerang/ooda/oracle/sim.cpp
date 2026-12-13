@@ -538,6 +538,8 @@ int main(int argc, char** argv) {
         const int n = std::atoi(argv[5]);
         const int seat = std::atoi(argv[6]);
         Config cfg;
+        const bool dartlog = std::getenv("DARTLOG") && std::atoi(std::getenv("DARTLOG"));
+        struct DTrack { bool active = false; i64 t0 = 0; i64 minD[4] = {-1, -1, -1, -1}; } trk[4] = {};
         long long armed_free = 0, armed_free_far = 0, n_throw = 0, n_melee = 0, n_recall = 0, n_dash = 0, empty_steps = 0;
         long long dwindow = 0;  // steps where foe committed (would open throw window)
         for (int gi = 0; gi < n; ++gi) {
@@ -546,6 +548,10 @@ int main(int argc, char** argv) {
             Agent* a0 = seat == 0 ? me.get() : op.get();
             Agent* a1 = seat == 0 ? op.get() : me.get();
             Duel d(cfg, map, seed0 + u64(gi), a0, a1);
+            for (int q = 0; q < 4; ++q) {
+                trk[q].active = false;
+                for (int j = 0; j < 4; ++j) trk[q].minD[j] = -1;
+            }
             const int foe = 1 - seat;
             while (!d.g.over && d.g.t <= cfg.steps + 10) {
                 const dart::Player pre0 = d.g.p[0], pre1 = d.g.p[1];
@@ -559,6 +565,51 @@ int main(int argc, char** argv) {
                 dart::current_info() = &d.info[1];
                 acts[1] = a1->act(d.g.observe(1));
                 d.g.step(acts);
+                // DARTLOG（ADC-1）：镖事件 ground truth 日志。RELEASE=离手几何，RES=落点结局。
+                // 引擎侧诊断，不碰 player.cpp，对 bot 行为零影响。放在 step 后：pred=step 前快照，d.g=step 后真值。
+                if (dartlog) {
+                    for (int k = 0; k < 2; ++k) {
+                        const dart::Dart& D = d.g.d[k];
+                        const bool flyPre = dart::dart_flying(pred[k].st);
+                        const bool flyNow = dart::dart_flying(D.st);
+                        if (!flyPre && flyNow) {
+                            trk[k].active = true;
+                            trk[k].t0 = d.g.t;
+                            std::fprintf(stderr, "DG REL t=%lld thr=%d x=%lld y=%lld vx=%lld vy=%lld",
+                                         (long long)d.g.t, k, (long long)D.x, (long long)D.y,
+                                         (long long)D.vx, (long long)D.vy);
+                            for (int j = 0; j < 2; ++j) {
+                                if (j == k) continue;
+                                std::fprintf(stderr, " | e%d d=%lld st=%lld sp=%lld", j,
+                                             (long long)dart::ilen(D.x - d.g.p[j].x, D.y - d.g.p[j].y),
+                                             (long long)d.g.p[j].st,
+                                             (long long)dart::ilen(d.g.p[j].vx, d.g.p[j].vy));
+                            }
+                            std::fprintf(stderr, "\n");
+                        }
+                        if (trk[k].active && flyNow) {
+                            for (int j = 0; j < 2; ++j) {
+                                if (j == k || !d.g.p[j].alive) continue;
+                                const i64 dd = dart::ilen(D.x - d.g.p[j].x, D.y - d.g.p[j].y);
+                                if (trk[k].minD[j] < 0 || dd < trk[k].minD[j]) trk[k].minD[j] = dd;
+                            }
+                        }
+                        if (trk[k].active && !flyNow) {
+                            int hit = -1;
+                            for (int j = 0; j < 2; ++j)
+                                if (j != k && pre[j].alive && !d.g.p[j].alive &&
+                                    d.g.p[j].killer == k && d.g.p[j].cause == dart::K_DART)
+                                    hit = j;
+                            std::fprintf(stderr, "DG RES t=%lld thr=%d dur=%lld hit=%d", (long long)d.g.t, k,
+                                         (long long)(d.g.t - trk[k].t0), hit);
+                            for (int j = 0; j < 2; ++j)
+                                if (j != k)
+                                    std::fprintf(stderr, " | e%d minD=%lld", j, (long long)trk[k].minD[j]);
+                            std::fprintf(stderr, "\n");
+                            trk[k].active = false;
+                        }
+                    }
+                }
                 const Action& am = acts[seat];
                 if (pre[seat].alive && pre[seat].st == dart::S_FREE) {
                     if (pred[seat].st == dart::D_HAND) {
