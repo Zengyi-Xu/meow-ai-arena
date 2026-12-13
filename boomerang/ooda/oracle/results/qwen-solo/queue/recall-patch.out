@@ -1,0 +1,86 @@
+{"wall_seconds": 273.14, "finish_reason": "stop", "usage": {"completion_tokens": 9856, "prompt_tokens": 6711, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 16567}, "out": "results\\qwen-solo\\queue\\recall-patch.json"}
+```diff
+--- a/boomerang/ooda/player.cpp
++++ b/boomerang/ooda/player.cpp
+@@ -1703,13 +1703,18 @@ struct Core {
+                 if (recall_commit_only) ++DS.recall_commit;
+             }
+         }
+         if ((P.recall_mode == 1 && recall_commit_only) || P.recall_mode == 2) recall_danger = false;
++        // RECALL 候选：不再独占早退出口，记录后交由 think() 尾部与移动/拦截候选同池比较。
++        bool recall_ok = false;
++        Action recall_act;
++        int recall_sv = 0;
+         if (cf.recall && (Me.st == S_RECALL || (free && md.st == D_GROUND && want_recall && !recall_danger))) {
+             Plan pl;
+             pl.first.act = A_RECALL;
+             bool mh = false;
+             int sf = 0;
+-            if (safety(pl, foes, true, &mh, &sf) > curH && sf <= 1 && !(mh && P.team)) return fin(pl.first, "RECALL");
++            const int rv = safety(pl, foes, true, &mh, &sf);
++            if (rv > curH && sf <= 1 && !(mh && P.team)) {
++                recall_ok = true;
++                recall_act = pl.first;
++                recall_sv = rv;
++            }
+         }
+ 
+         // —— 4. 移动 / 冲刺：安全第一，然后回程镖能扫到对手，然后接近想去的方向
+@@ -1929,7 +1934,10 @@ struct Core {
+         // —— 5. 出手（在选好的走法之后：出手不能比它更危险）。DASH_SLASH=1 时冲刺中也能接近战
+         const bool dashm = cf.dash_slash && Me.st == S_DASH;
+         // 最终候选：默认即最优移动；free/dashm 块内的早退（bestc/拦镖）可能改写它。
+         Action cand = pick;
+         const char* candWhy = pickWhy;
++        // 安全价值提升到 cand 同作用域：RECALL 在块外尾部比较，INTERCEPT 在块内复用。
++        int cand_sv = move_sv;
+         if (free || dashm) {
+             int bestc = -1;
+             Action bestA;
+@@ -2174,7 +2182,6 @@ struct Core {
+             // 拦镖候选：与移动候选同池比较（不再独占一个早退出口）。
+             // 资格门"移动会死"(move_sv<=curH)暂保留：语义与旧早退一致，零漂移；
+             // 后续实验把它放松为纯评分项时须 A/B。
+-            int cand_sv = move_sv;
+             if (free && P.intercept && cf.clash && ihave && move_sv <= curH && work <= bud) {
+                 int bestv = move_sv;
+                 Action bestI;
+@@ -2220,6 +2227,12 @@ struct Core {
+                     cand_sv = bestv; cand = bestI; candWhy = "INTERCEPT";
+                 }
+             }
++            // RECALL 与块内候选（移动/拦截）比较：eligible 时 rv=curH+1 为 safety 上界，
++            // 平局必须选 RECALL 以复刻旧代码的无条件抢占。
++            if (recall_ok && recall_sv >= cand_sv) {
++                cand = recall_act;
++                candWhy = "RECALL";
++                cand_sv = recall_sv;
++            }
+             return fin(cand, candWhy);
+         }
++        // RECALL 与块外候选（移动）比较：S_RECALL 续召回路径不要求 free，
++        // 平局必须选 RECALL 以复刻旧代码的无条件抢占。
++        if (recall_ok && recall_sv >= cand_sv) {
++            cand = recall_act;
++            candWhy = "RECALL";
++            cand_sv = recall_sv;
++        }
+         return fin(cand, candWhy);
+     }
+ };
+```
+
+## 零漂移论证
+
+`safety()` 返回值域为 `[0, curH+1]`：`worst` 初始化为 `curH+1`，仅通过 `imin(worst, r.my_death)` 递减，且 `r.my_death >= 0`；counter 分支的 `bestd` 亦被限制在 `[0, curH+1]`。RECALL eligible 条件含 `rv > curH`，故 eligible 时 `rv` 必等于上界 `curH+1`。移动候选的 `move_sv` 同样来自 `safety()`，安全走法可达 `curH+1`，因此 `move_sv >= recall_sv` 可能成立；若用严格 `>` 会在平局时让移动/拦截胜出，违背旧代码“recall eligible 即无条件抢占”。改用 `>=` 后，平局选 RECALL，与旧行为一致。
+
+路径对照：
+- **S_RECALL 续召回（非 free）**：旧代码在 1706 直接 return；新代码记录候选，移动循环后 `cand=pick`，块外 `recall_sv >= cand_sv` 成立（`cand_sv=move_sv<=curH+1=recall_sv`），选 RECALL。
+- **free 主动召回**：旧代码直接 return；新代码块内 INTERCEPT 资格门要求 `move_sv<=curH`，若成立则 `cand_sv<=curH<recall_sv`，`>=` 选 RECALL；若 INTERCEPT 未触发，`cand_sv=move_sv<=curH+1`，平局亦选 RECALL。
+- **非 free 且无召回**：`recall_ok=false`，两处比较均不触发，行为与旧代码一致。
+
+## 【风险】
+
+1. **THROW 早退未改造**：THROW（出口3，约 2174 行）仍为早退 `return`。旧代码 RECALL 在 THROW 之前检查，若两者同时 eligible，旧代码选 RECALL；新代码 THROW 早退会跳过尾部 RECALL 比较。本 diff 仅按任务要求改造 RECALL，未动 THROW，**存在 RECALL vs THROW 的潜在漂移**，需在后续 THROW→候选改造中消除，或在本步临时将 RECALL 比较前移至 THROW 之前（但会偏离“尾部比较”的任务约束）。
+2. **`move_sv` 声明位置未在本片段中展示**：假设 `move_sv` 在移动循环前已声明且初始值不高于 `curH+1`（通常如此）。若其初始值为未定义或大于 `curH+1`，块外 `cand_sv` 初值可能影响非 free 路径比较；需以完整文件核实。
+3. **`recall_sf` 未参与比较**：任务要求记录软分 `sf`，但零漂移等价仅依赖 `rv` 与 `cand_sv`；`sf<=1` 已在 eligible 门内过滤，未纳入尾部评分，符合“不改评分语义”要求，但若后续引入统一软分扣分需重新评估。

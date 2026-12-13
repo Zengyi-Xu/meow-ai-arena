@@ -1703,12 +1703,21 @@ struct Core {
             }
         }
         if ((P.recall_mode == 1 && recall_commit_only) || P.recall_mode == 2) recall_danger = false;
+        // RECALL 候选：不再独占早退出口，记录后交由 think() 尾部决策阶梯处理。
+        bool recall_ok = false;
+        Action recall_act;
+        int recall_sv = 0;
         if (cf.recall && (Me.st == S_RECALL || (free && md.st == D_GROUND && want_recall && !recall_danger))) {
             Plan pl;
             pl.first.act = A_RECALL;
             bool mh = false;
             int sf = 0;
-            if (safety(pl, foes, true, &mh, &sf) > curH && sf <= 1 && !(mh && P.team)) return fin(pl.first, "RECALL");
+            const int rv = safety(pl, foes, true, &mh, &sf);
+            if (rv > curH && sf <= 1 && !(mh && P.team)) {
+                recall_ok = true;
+                recall_act = pl.first;
+                recall_sv = rv;
+            }
         }
 
         // —— 4. 移动 / 冲刺：安全第一，然后回程镖能扫到对手，然后接近想去的方向
@@ -1927,9 +1936,14 @@ struct Core {
         }
         // —— 5. 出手（在选好的走法之后：出手不能比它更危险）。DASH_SLASH=1 时冲刺中也能接近战
         const bool dashm = cf.dash_slash && Me.st == S_DASH;
-        // 最终候选：默认即最优移动；free/dashm 块内的早退（bestc/拦镖）可能改写它。
+        // 最终候选：默认即最优移动；free/dashm 块内的生成器（THROW/拦镖）可能改写它。
         Action cand = pick;
         const char* candWhy = pickWhy;
+        int cand_sv = move_sv;
+        // 决策阶梯第1级：RECALL。旧代码 eligible 时无条件抢占 THROW/INTERCEPT/MOVE，
+        // eligible ⟺ rv=curH+1（safety 上界），故 >= 即可复刻，平局选 RECALL。
+        const bool recall_win = recall_ok && recall_sv >= cand_sv;
+        if (recall_win) { cand = recall_act; candWhy = "RECALL"; cand_sv = recall_sv; }
         if (free || dashm) {
             int bestc = -1;
             Action bestA;
@@ -2170,14 +2184,13 @@ struct Core {
                                  int(model_ok), int(wall_between(G.M(), Me.x, Me.y, ex, ey)), move_sv, int(commitNow));
                 }
             }
-            if (bestc >= 0) {
+            if (!recall_win && bestc >= 0) {
                 if (bestA.act == A_THROW) { ++nThrow; lastThrowT = o.t; ++DS.acc_throw; }
                 return fin(bestA, whyAccepted);
             }
             // 拦镖候选：与移动候选同池比较（不再独占一个早退出口）。
             // 资格门"移动会死"(move_sv<=curH)暂保留：语义与旧早退一致，零漂移；
             // 后续实验把它放松为纯评分项时须 A/B。
-            int cand_sv = move_sv;
             if (free && P.intercept && cf.clash && ihave && move_sv <= curH && work <= bud) {
                 int bestv = move_sv;
                 Action bestI;

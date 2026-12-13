@@ -1,0 +1,63 @@
+{"wall_seconds": 299.04, "finish_reason": "stop", "usage": {"completion_tokens": 9427, "prompt_tokens": 4654, "prompt_tokens_details": {"cached_tokens": 13}, "total_tokens": 14081}, "out": "results\\qwen-solo\\queue\\block-patch.json"}
+```diff
+--- a/boomerang/ooda/player.cpp
++++ b/boomerang/ooda/player.cpp
+@@ -1500,6 +1500,12 @@ struct Core {
+         };
+ 
++        // —— 决策阶梯（BLOCK）的外层记录位（phase1 步骤3：早退 → 阶梯）。
++        // 资格门与定价仍在原址（依赖 g/推演局部量），这里只把"通过后的 return"挪到 think() 尾部。
++        // block_ok2 存的是旧路径的【完整接受条件】(block_ok && (sv_stand<=curH || block_best>=P.block_thr))，
++        // 在原址求值，避免 curH/P.block_thr 在尾部前被改写造成漂移；sv_stand2 供尾部 dbg_sv 用。
++        bool block_ok2 = false;
++        Action block_act2;
++        int sv_stand2 = curH + 1;
+         // 格挡（规则开了才有）：对着飞过来的镖
+         const int ffa_blk = (cf.mode == M_FFA) ? (ffa_eg ? -1 : P.ffa_block) : -1;
+         if (free && P.block && cf.block && ihave && ffa_blk != 0) {
+@@ -1575,10 +1581,10 @@ struct Core {
+                 }
+             }
+-            if (block_ok && (sv_stand <= curH || block_best >= P.block_thr)) {
+-                ++DS.blk_acc;
+-                DS.last_blk_t = o.t;
+-                dbg_sv = sv_stand;
+-                return fin(block_act, "BLOCK");
++            // 旧出口1：不再 return，只记录；副作用（blk_acc/last_blk_t/dbg_sv）随阶梯在尾部执行。
++            if (block_ok && (sv_stand <= curH || block_best >= P.block_thr)) {
++                block_ok2 = true;
++                block_act2 = block_act;
++                sv_stand2 = sv_stand;
+             }
+         }
+ 
+@@ -1929,6 +1935,15 @@ struct Core {
+         // 最终候选：默认即最优移动；free/dashm 块内的早退（bestc/拦镖）可能改写它。
+         Action cand = pick;
+         const char* candWhy = pickWhy;
++        // —— 决策阶梯（BLOCK）：旧出口1。必须位于 free||dashm 块（THROW 早退）与 INTERCEPT 之前，
++        // 才能保持旧优先级 BLOCK > RECALL > THROW > INTERCEPT > MOVE；RECALL 比较点若已合入亦在其前。
++        if (block_ok2) {
++            ++DS.blk_acc;
++            DS.last_blk_t = o.t;
++            dbg_sv = sv_stand2;
++            return fin(block_act2, "BLOCK");
++        }
+         if (free || dashm) {
+             int bestc = -1;
+             Action bestA;
+```
+
+零漂移论证（≤10 行）：
+1. 资格门 `free && P.block && cf.block && ihave && ffa_blk != 0`、推演、定价循环、`++work` 全部原位未动，`block_ok/block_act/block_best/sv_stand` 仍是块内局部量，取值逐位相同。
+2. 接受条件 `block_ok && (sv_stand <= curH || block_best >= P.block_thr)` 在原址求值一次并存入 `block_ok2`，尾部不再重读 `curH/P.block_thr`，故即使二者在 1584→1935 之间被改写也不会漂移。
+3. 副作用 `++DS.blk_acc / DS.last_blk_t / dbg_sv` 与 `return fin(block_act2,"BLOCK")` 绑定在同一阶梯节点，触发集合与旧路径完全一致（未触发时三者均不执行，与旧代码相同）。
+4. 阶梯置于 `if (free || dashm)` 之前：THROW(bestc>=0)、INTERCEPT、MOVE 均在其后，BLOCK 优先级不变；`work<=bud`、`nThrow/lastThrowT` 等门与副作用都在阶梯之后，BLOCK 帧不会触及。
+5. block 未触发时 `block_ok2=false`，阶梯为 no-op，`cand/candWhy` 初值与两条最终 `return fin(cand,candWhy)` 路径不变。
+6. 未改评分语义、未加开关、未动行 80-87 权重表。
+
+【风险】
+- 1584→1935 之间的移动/RECALL 段现在会在"旧 BLOCK 帧"上执行：若该段含 DS 计数器或 `lastXxxT` 类副作用，机制读数（非返回动作）可能漂移；返回动作不变。
+- 若 RECALL 改造后续把比较点放到 `if (free||dashm)` 之后，本阶梯仍在其前，优先级保持；合入时勿下移。
+- 行号基于 post-INTERCEPT 状态（`if (free||dashm)` ≈1933）；若 RECALL patch 先行合入需重定位 hunk 2 锚点。
+- 未声明 `block_best2`（判定已在原址完成，避免 unused-but-set 警告）；如需候选池评分再补。

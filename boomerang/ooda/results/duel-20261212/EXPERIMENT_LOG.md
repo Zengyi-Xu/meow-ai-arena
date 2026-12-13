@@ -412,3 +412,14 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
 - 修法：文件尾 `return fin(cand, candWhy);` 之后需要补回一个 `}`（它原来关闭 think() 的外层块），
   且 return 必须移出该外层块（非 free 情况也要能 return）。
 - 验收：编译 + sol 镜像逐字节零漂移（vs results/qwen-solo/zero-drift/pre1.txt）。
+
+## 2026-12-13 Phase 1 第1步完成：INTERCEPT→候选（c5b4c359c）
+- 改动：拦镖从独占早退出口改为与移动候选同池比较（cand/candWhy 提升到 think 尾部作用域，
+  尾部统一 `return fin(cand, candWhy)`）。
+- 验收：编译通过 + sol 镜像逐字节零漂移（pre1.txt）；另生成 4图×6种子=24 局基线轨迹
+  （zero-drift/base_*.txt，旧二进制 sim_commitkick.exe）供后续每步对照。
+- 注意：24 局基线中 RECALL 一次未触发——RECALL/BLOCK 改造的零漂移验收必须靠
+  代码级优先级论证 + 全轨迹等价，单靠 11001 单局不够。
+- 排队中：Qwen4 并行执行 (a) RECALL→候选 patch 生成（high 推理档）(b) Phase 0b 死开关盘点（low 档）。
+- 关键审核点（RECALL）：旧优先级 BLOCK>RECALL>THROW>INTERCEPT>MOVE，RECALL 变尾部候选后
+  不得让 THROW(bestc 早退) 反超，否则非零漂移。
