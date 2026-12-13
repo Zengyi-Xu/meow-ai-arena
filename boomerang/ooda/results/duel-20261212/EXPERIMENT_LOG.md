@@ -638,3 +638,7 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
 - 元模式（今日 8 连否）：COVER/TCLose/HERD/HERD2/dodge_lag↑/passive_rec/THROW_HOLD/AP_FIX 全部
   否决。共同特征：都是"在现有估值结构内提高激进度/改参数"。断言：参数级与单机制级空间已挖透，
   下一波增量必须来自估值结构的改变（G7 近战建模/G9 invalid 语义）或对手针对性训练。
+
+## 2026-12-13 G9 量化：invalid 率 0.000%（86,425 rolls，6 局 vs astra/fable）
+- DeepSeek R1 担忧在 1v1 实测可忽略（我方历史回放确定性自洽）。语义修改降级，计数器保留（免费）。
+- 下一个估值结构修复：G7（safety 补对手近战假设——Codex 复现过召回送死局）。
