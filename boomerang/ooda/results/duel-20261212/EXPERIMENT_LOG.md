@@ -500,3 +500,8 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
 - 推论：窗口创造类机制必须同时约束"我方站位不退化"——下一代设计要把 openness 探针
   双向化（对手封闭 + 我方开放），或并入 move 候选评分而非替换目标点。
 - HERD 保持默认 0（代码留档，kill-switch 已内置）。
+
+## 2026-12-13 Phase 0b batch3 完成
+- 删 11 簇默认关开关（evade_zig/natw/jit/floor_w/dash_floor/ffa_safe_farm/ffa_busy/ffa_keepkick/
+  ffa_floors/ffa_endgame/passive），sim.cpp env 加载表同步清理。24 局零漂移 + FFA 冒烟过。
+- 遗留死字段入 batch4：floor_d、ffa_e1w、commit_kick+mel_w 主干（47行）、jseed/mix64。

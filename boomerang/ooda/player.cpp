@@ -229,6 +229,7 @@ struct Params {
     int throw_close = 1800;
     int throw_cb_max = 3500;   // 对手没镖（不能格挡）时，最远在这么远才扔。配合 react0=2 时 3500 比 2500 稳（600 局配对两组同向 +3.0/+1.2pt）
     int herd = 0;              // 1 = 逼位绕行：双方持镖对峙时，选对手背后更封闭的一侧绕（详见 orbit 分支）
+    int herd2 = 0;             // 逼位梯度权重：移动打分项，"让对手更封闭"的走法加分（tie-break 级；v1 已否决）
     int softw = 15000;     // 躲闪时"对手完美预判扔镖、我看到也来不及"的每种时机扣多少分
     int push = 3000;      // 离对手比射程远、都有镖时，"被完美预判反扔的风险"每种扣多少分（越小越敢往前压；15000 = 第二版的保守）
     // v4（晋级）：扔镖"覆盖率"评分里，对手从第几步开始躲。
@@ -1759,6 +1760,33 @@ struct Core {
                     const i64 lx = px + rx * 2800 / rl, ly = py + ry * 2800 / rl;
                     if (!standable(G, lx, ly, o.t + 14)) sc -= P.pitkick;
                 }
+            }
+            // 逼位梯度（HERD2，v2）：只给"让对手更封闭"的走法 tie-break 级加分，不改目标点——
+            // v1（HERD 替换绕行点）牺牲自身站位被否决（4/5 对手净负）。
+            if (P.herd2 > 0 && tgt >= 0 && cf.mode == M_DUEL && ihave && base.d[tgt].st == D_HAND) {
+                auto opp_open = [&](i64 px, i64 py) {
+                    i64 bx = nowX[tgt] - px, by = nowY[tgt] - py;
+                    const i64 bl = imax(i64(1), ilen(bx, by));
+                    bx = bx * 1000 / bl;
+                    by = by * 1000 / bl;
+                    int open = 0;
+                    for (int k = 1; k <= 5; ++k)
+                        if (standable(G, nowX[tgt] + bx * k, nowY[tgt] + by * k, o.t + 20)) ++open;
+                    return open;
+                };
+                i64 px = Me.x, py = Me.y;
+                if (c.dash) {
+                    i64 ux, uy;
+                    scale_to(c.mx, c.my, dash_len, ux, uy);
+                    px += ux;
+                    py += uy;
+                } else if (c.mx || c.my) {
+                    i64 ux, uy;
+                    scale_to(c.mx, c.my, cf.run_v * 2, ux, uy);
+                    px += ux;
+                    py += uy;
+                }
+                sc += P.herd2 * (opp_open(Me.x, Me.y) - opp_open(px, py));
             }
             if (dbg_on(o.t)) std::fprintf(stderr, "t %lld me %d cand mx %lld my %lld dash %d sv %d sc %lld\n", o.t, me, c.mx, c.my, int(c.dash), sv, sc);
             if (sc > bests) {

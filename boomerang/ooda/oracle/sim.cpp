@@ -220,6 +220,7 @@ struct BotAgent : Agent {
             b.P.throw_close = int(envl("OODA_THROW_CLOSE", b.P.throw_close));
             b.P.throw_cb_max = int(envl("OODA_THROW_CB", b.P.throw_cb_max));
             b.P.herd = int(envl("OODA_HERD", b.P.herd));
+            b.P.herd2 = int(envl("OODA_HERD2", b.P.herd2));
             b.P.mel_far = int(envl("OODA_MEL_FAR", b.P.mel_far));
             b.P.commit_kick = int(envl("OODA_COMMIT_KICK", b.P.commit_kick));
             b.P.near_dart = int(envl("OODA_NEAR_DART", b.P.near_dart));
