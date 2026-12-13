@@ -423,3 +423,22 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
 - 排队中：Qwen4 并行执行 (a) RECALL→候选 patch 生成（high 推理档）(b) Phase 0b 死开关盘点（low 档）。
 - 关键审核点（RECALL）：旧优先级 BLOCK>RECALL>THROW>INTERCEPT>MOVE，RECALL 变尾部候选后
   不得让 THROW(bestc 早退) 反超，否则非零漂移。
+
+## 2026-12-13 Phase 1 第2、3步完成：RECALL→阶梯（cf7ed1799）、BLOCK→阶梯（0e9e28d05）
+- 决策阶梯现状（旧优先级完整保留）：BLOCK(0) > RECALL(1) > THROW(2) > INTERCEPT(3) > MOVE(4)。
+- RECALL 关键论证（Qwen4 发现，已核实）：safety() 值域 [0,curH+1]，eligible⟺rv=curH+1，
+  故 >= 比较复刻旧的无条件抢占；THROW 早退用 !recall_win 门防反超。
+- 验收：各步 24 局 sol 镜像逐字节零漂移。THROW/INTERCEPT/MOVE 三个出口已全部在同一条脊柱上。
+- Phase 0b 死开关盘点（Qwen4 两轮）：~35 项默认关开关确认，死代码块约 230 行
+  （top：commit_kick+mel_w 47 行、ffa_busy 29、dash_floor_w 24、floor_w 20）。
+  throw_model 簇（54 行）暂缓——与教师网络活组件身份待最终确认。est_gate/counter_dodge_lag/ffa_push 保留。
+- MoE 架构路线备忘：docs/MOE_ARCHITECTURE.md（三层稀疏 MoE：路由/专家/统一仲裁；Phase 4=多假设世界+在线校准）。
+
+## 2026-12-13 方法学发现：A/B harness 受机器负载污染（重要）
+- 背景：player.cpp 行1-7 宏默认早已烘焙为生产值（VFIX=2 等），故 base= 默认配置 == 生产 env。
+- 观测：OODA_VFIX=2 vs base（本应逐位等价）测出 +1.8pt p=0.0086，opus 单格 74.3→82.5。
+- 归因：9/13 对手用墙钟预算（thread_cpu_100ns），同种子不等于同行为；评测期间并行跑
+  Qwen4 GPU 推理 + 9 workers → 对手每 tick 可用时间抖动 → 决策改变 → 配对失效。
+- 规则（写入纪律）：配对 A/B 必须在 GPU/大负载空闲时跑；±2pt 以内的结论一律存疑，
+  需重复验证。此前 evotune/commit_kick 的否决结论幅度 -7~-8pt 远大于污染量级，维持有效。
+- 另：Phase 2 ROI 计数器已加入 DStats+fin()+dump（RUNG 行），24 局零漂移验证通过。

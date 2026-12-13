@@ -427,6 +427,9 @@ struct Core {
         long long last_blk_t = -1000;
         long long died_after_blk = 0;
         bool death_seen = false;
+        // Phase 2 ROI 账本：决策阶梯各 rung 的选中计数（fin() 里按理由首字符分类）
+        long long rung_blk = 0, rung_rec = 0, rung_int = 0, rung_melee = 0,
+                  rung_throw = 0, rung_dashml = 0, rung_move = 0, rung_other = 0;
         void reset() { *this = DStats(); }
         void dump(long long t, int seat, int md) const {
             std::fprintf(stderr,
@@ -447,6 +450,10 @@ struct Core {
             for (int k = 0; k < 3; ++k)
                 std::fprintf(stderr, "COV t=%lld seat=%d md=%d kind=%s gen=%lld eval=%lld bud=%lld other=%lld\n",
                              t, seat, md, an[k], atk_gen[k], atk_eval[k], atk_bud[k], atk_other[k]);
+            std::fprintf(stderr,
+                         "RUNG t=%lld seat=%d md=%d blk=%lld rec=%lld int=%lld mel=%lld thr=%lld dml=%lld mv=%lld oth=%lld\n",
+                         t, seat, md, rung_blk, rung_rec, rung_int, rung_melee, rung_throw, rung_dashml,
+                         rung_move, rung_other);
         }
     };
     mutable DStats DS;
@@ -1425,6 +1432,15 @@ struct Core {
         const char* pickWhy = "MOVE";
         // 一步之势：最近对手的距离/状态/镖状态、最近飞镖的距离与预计到达步数
         auto fin = [&](Action a, const char* r) {
+            // Phase 2 ROI 账本：按决策阶梯 rung 计数（纯统计，零行为影响）。
+            if (r[0] == 'B') ++DS.rung_blk;                                        // BLOCK
+            else if (r[0] == 'R') ++DS.rung_rec;                                 // RECALL
+            else if (r[0] == 'I') ++DS.rung_int;                                 // INTERCEPT
+            else if (r[0] == 'M' && r[1] == 'E') ++DS.rung_melee;                // MELEE
+            else if (r[0] == 'T') ++DS.rung_throw;                               // THROW_*
+            else if (r[0] == 'D' && r[1] == 'A') ++DS.rung_dashml;               // DASH_ML / DASH_MOVE
+            else if (r[0] == 'M') ++DS.rung_move;                                // MOVE*
+            else ++DS.rung_other;
             // DEATHTRACE：记录本步决策（动作/理由/安全值/3 个对手的距离+状态+镖），死亡时整段回放
             if (dtrace_on() && Me.alive) {
                 DTrace& e = ring[ring_n & 31];
