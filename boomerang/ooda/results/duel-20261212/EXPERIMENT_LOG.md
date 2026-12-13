@@ -524,3 +524,9 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
   最后一步 sv=0 且 work=74（全候选死亡时的短路）。直接死因是踏上进塌区——与对手无关。
 - 附带发现：t=15 我们对 committed 的 astra（st=7）在 1.27m 出手（THROW_CLOSE）——
   punish 窗口的利用是存在的，问题依旧是无窗口时的零主动性。
+
+## 2026-12-13 Token 对比（K3.1 阶段 vs K2.8 阶段，02:44 分界，wire.jsonl usage.record 口径）
+- K3.1 阶段（11-25~12-13 02:44）：2454M total（k3.1-pro 2016M/7636 turns；kimi-for-coding 438M/1464 turns）。
+- K2.8 阶段（02:44~05:41，约 3 小时）：71M total（490 turns，全部 kimi-for-coding）。
+- 单轮均值：K3.1 ≈264K/turn；K2.8 ≈145K/turn（-45%）。
+- 注：两阶段任务密度不同（K3.1 阶段含大量历史探索），口径仅供相对参考。
