@@ -27,20 +27,26 @@ def main():
     pkg = TRANSIT / name
     if pkg.exists():
         shutil.rmtree(pkg)
+    # --- 目录嵌套约定：oracle/ 的 parents[2] 与 fixture 的 EP 必须解析到含
+    #     tournament/workspace/results 的同一目录（小黑首轮值班发现的缺陷，2026-12-13 修）。
+    #     真仓库里 oracle 之上有 boomerang/ooda 两层，包内用 repo/ 复刻这一层。
+    REPO = pkg / "repo"
     # --- 评测器 ---
-    cp(sim, pkg / "oracle" / "sim_head.exe")
+    cp(sim, REPO / "ooda/oracle" / "sim_head.exe")
     for f in ["abx.py", "fixture.py", "rank_duel.py"]:
-        cp(HERE / f, pkg / "oracle" / f)
+        cp(HERE / f, REPO / "ooda/oracle" / f)
     # --- 地图 ---
     for m in ["twinlakes.txt", "yinyang.txt"]:
-        cp(EP / "workspace/maps" / m, pkg / "workspace/maps" / m)
+        cp(EP / "workspace/maps" / m, REPO / "workspace/maps" / m)
+    # --- score.py 依赖（小黑首轮值班发现漏传，self-test 需要）---
+    cp(EP / "workspace/match.py", REPO / "workspace/match.py")
     for m in ["icefloes.txt", "ruins.txt", "skybridge.txt", "stonecircle.txt"]:
-        cp(EP / "tournament/hidden" / m, pkg / "tournament/hidden" / m)
+        cp(EP / "tournament/hidden" / m, REPO / "tournament/hidden" / m)
     # --- 榜单框架 + 官方档案 ---
     for f in ["bt.py", "rating.py", "score.py"]:
-        cp(EP / "tournament" / f, pkg / "tournament" / f)
-    cp(EP / "results/games.jsonl.gz", pkg / "results/games.jsonl.gz")
-    cp(EP / "results/海选成绩.json", pkg / "results/海选成绩.json")
+        cp(EP / "tournament" / f, REPO / "tournament" / f)
+    cp(EP / "results/games.jsonl.gz", REPO / "results/games.jsonl.gz")
+    cp(EP / "results/海选成绩.json", REPO / "results/海选成绩.json")
     # --- 校验和 ---
     sha = hashlib.sha256(sim.read_bytes()).hexdigest()[:16]
     # --- JOB.md ---
@@ -60,7 +66,7 @@ JOB_MD = """# {name} — 评测作业（在小黑上执行）
 ## 第 0 步：框架自检（约 20 秒）
 ```
 cd <包目录>
-py -3 oracle/rank_duel.py --self-test
+py -3 repo/ooda/oracle/rank_duel.py --self-test
 ```
 预期输出最后一行含 `PASS`。不通过 → 停止，ERROR.txt 记录完整输出。
 
@@ -73,7 +79,7 @@ oracle\\sim_head.exe batch sol workspace/maps/twinlakes.txt 11001 1 1
 ## 第 2 步：基线对战 ×2 遍（噪声底 + BT 数据）
 每遍约 12,480 局，16 核全开约 10-15 分钟：
 ```
-cd oracle
+cd repo/ooda/oracle
 py -3 abx.py --sim ./sim_head.exe --seeds 11001-11080 --opps astra,sol,fable,opus,carbon,hydrogen,grok,deepseek,kimi,qwen,glm,mimo,doubao --workers 14 --cfg base= --json ../RESULT/r1.json
 py -3 abx.py --sim ./sim_head.exe --seeds 11001-11080 --opps astra,sol,fable,opus,carbon,hydrogen,grok,deepseek,kimi,qwen,glm,mimo,doubao --workers 14 --cfg base= --json ../RESULT/r2.json
 ```
@@ -82,7 +88,7 @@ py -3 abx.py --sim ./sim_head.exe --seeds 11001-11080 --opps astra,sol,fable,opu
 
 ## 第 3 步：BT 拟合（每遍约 1-3 分钟）
 ```
-cd oracle
+cd repo/ooda/oracle
 py -3 rank_duel.py --abx ../RESULT/r1.json --config base --boot 2000 --out ../RESULT/bt_r1.txt
 py -3 rank_duel.py --abx ../RESULT/r2.json --config base --boot 2000 --out ../RESULT/bt_r2.txt
 ```

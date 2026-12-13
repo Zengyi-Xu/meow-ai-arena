@@ -21,3 +21,9 @@
 ## 已完成（摘要）
 - 2026-12-13：死开关盘点×2 + 删除 patch×3（batch1+2/3/4）+ RECALL/BLOCK patch + astra 破绽清单
   + 代码整体评审 6.5/10 + 对辩×2（几何上限判据）+ LESSONS.md 初版
+
+## 常驻项 6：小黑收件初检（RECEIPT 协议）
+触发：temp_transit/jobs/*/RESULT/ 出现 VERIFIED.txt 或 ERROR.txt 或 ESCALATION.txt 有新内容。
+动作：读该作业 RESULT/ 全部产物，写 RESULT/RECEIPT.md（≤15 行）：
+  文件清单与大小、bt 两遍数值与差（噪声底）、machine.txt 要点、异常标记。
+红线：只报告不判断——"数值是否合理/是否采信"是主代理（K2.8）的终审，禁止 Qwen 下结论。
