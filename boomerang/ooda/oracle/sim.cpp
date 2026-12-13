@@ -220,6 +220,8 @@ struct BotAgent : Agent {
             b.P.herd2 = int(envl("OODA_HERD2", b.P.herd2));
             b.P.passive_rec = int(envl("OODA_PASSIVE_REC", b.P.passive_rec));
             b.P.throw_hold = int(envl("OODA_THROW_HOLD", b.P.throw_hold));
+            b.P.m1 = int(envl("OODA_M1", b.P.m1));
+            b.P.m2 = int(envl("OODA_M2", b.P.m2));
             b.P.ap_fix = int(envl("OODA_AP_FIX", b.P.ap_fix));
             b.P.safemel = int(envl("OODA_SAFEMEL", b.P.safemel));
             b.P.safemel_d = int(envl("OODA_SAFEMEL_D", b.P.safemel_d));

@@ -1,0 +1,44 @@
+{"wall_seconds": 110.41, "finish_reason": "stop", "usage": {"completion_tokens": 3700, "prompt_tokens": 616, "prompt_tokens_details": {"cached_tokens": 13}, "total_tokens": 4316}, "out": "results\\adc3-throwhygiene\\round2.json"}
+## 1. 攻击脆弱点
+
+**M1(a) 窗口不够，且对 DASH 应判否。** 4 步延迟 + DASH 全程 8 步 → 观察 t+4 时它只剩 4 步 committed，镖 t+3/4 才到，窗口≈0 甚至负；且 DASH 若不可打断，命中也不停它。结论：M1(a) 不能"4 步内仍有效就放行"，必须要求 `committed_until ≥ t + flight + 1`（镖到后它仍 committed ≥1 步，无法立即反应）。这样 DASH 在 t+4 观察时基本被滤掉，只放行 RECALL/硬直等长 commit。**风险**：若 RECALL/硬直出现率 <10%，M1(a) 形同虚设，需先测通过率。
+
+**M1(b) 必须加"拾取时间"项，不能只看"不在手"。** 账：`pickup_remaining + reaction ≥ flight+1` 才是好窗口。镖远（D_GROUND 远处）→ 拾取 travel+k+r≥4 → 我们镖先到，安全；镖近（adjacent）→ k+r<4 → 它先反打，我们送命。"捡完立刻反打"是真风险：若我们镖 miss，M1(b) 放行的投掷反而制造暴露。判据应为 `dart_dist + pickup_k + reaction ≥ flight+1`。
+
+**M1(c) 与覆盖率门不冗余，正交。** 覆盖率门问"我们能否命中"，M1(c) 问"它能否反应镖回击"。cap = `its_dart_range + our_step×flight + margin`。远了它打不到我们 → 安全投，即使我们在我们射程边缘。两者都留；但 cap 太紧 → 投掷稀有，需调参。
+
+**M2 只查站立格不够。** (i) 镖飞行路径格塌陷：镖是抛射物通常不落地，可忽略；若机制要求镖落地则需查。(ii) 回收路径坑：若镖可弃，回收路径坑不该 block 投掷；若必须回收，M2 需查回收路径。(iii) hold=0 查当前格对，但若投后计划移动，应查目的地路径而非当前格。(iv) 查 [t,t+4) 过严：若 t+1 移走，t+2 塌陷无关。应查 [t, t+flight] 站立格 + 移动路径。
+
+## 2. 最终判定逻辑（伪代码）
+
+```
+def can_throw(t, our_state, astra_obs, dart, terrain):
+    flight = dart_flight_steps(our_state)          # 3-4
+    # M1 惩罚能力门
+    m1a = astra_obs.committed_until >= t + flight + 1
+    m1b = (dart.state in {D_GROUND_FAR, D_GONE}) and \
+          (dart.dist + pickup_k(astra_obs) + astra_obs.reaction >= flight + 1)
+    m1c = dist(our, astra) > astra.dart_range + our_step*flight + margin
+    m1 = m1a or m1b or m1c
+    # M2 地形门
+    m2 = all(not terrain.collapses(tile, t') for t' in [t, t+flight]) \
+         and (not terrain.collapses(our_tile, t) if hold==0 else path_ok(dest))
+    return m1 and m2
+```
+
+**例外清单（两门都不过但仍应投）：**
+- 它正逼近近战、不投即死 → 生存优先，投。
+- 镖即将被 astra 回收（D_GONE  imminent）→ 用或失，投。
+- 我们脚下格 t+1 即塌 → 现在投或一起死，投。
+- 评分上 E[投] > E[移动/hold] 即使带惩罚风险 → 投（用 EV 兜底，门只是先验过滤）。
+
+## 3. 预承诺判据（先写后跑）
+
+- **规模**：train 500 局调门参；held-out 500 局（≈300 次出手）从未参与调参。300 出手是检测 ~5pp 死亡变化的最低样本。
+- **升线**：held-out `Δkill/throw ≥ +3pp`（95%CI 下界>0）**或** `Δexposure-death ≤ -5pp` 且 kill 不降 >2pp。
+- **否决线**：`Δkill/throw ≤ -3pp` **或** `Δexposure-death ≥ +5pp`。
+- 两门分别消融（M1 only / M2 only / both），防止单门搭便车。
+
+## 4. 主流程没想到的问题
+
+**门是快照，风险是时间重叠。** M1(a) 放行后，astra commit 在 t+5 结束，我们镖 t+4 到，我们仍在 recovery——astra 恢复后 t+5 杀我们。死亡峰值 t+4/t+5 正是这个重叠。M1(a) 的 `committed_until ≥ t+flight+1` 不只是"窗口够"，而是"镖到后它仍无法立即反应"——否则 M1(a) 制造的投掷全部在 commit 结束瞬间被反杀，等于把 27% 暴露死亡率原样搬进新策略。

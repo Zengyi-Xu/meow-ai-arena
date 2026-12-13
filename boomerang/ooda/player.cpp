@@ -224,6 +224,8 @@ struct Params {
     int herd2 = 0;             // 逼位梯度权重：移动打分项，"让对手更封闭"的走法加分（tie-break 级；v1 已否决）
     int passive_rec = 0;       // >0：adaptPassive 单向锁的时间衰减（锁后多少步自动重试出手）；0=旧单向锁
     int throw_hold = 0;        // G10：投掷候选出手后的横移尾巴步数（0=旧行为站定；Codex 终审建议扫 4/6）
+    int m1 = 0;                // ADC-3 M1 惩罚能力门：投掷需 astra 无法在我们镖到达后立刻反应（对辩终审规格）
+    int m2 = 0;                // ADC-3 M2 地形门：投掷承诺期 [t, t+flight] 站立格不塌
     int ap_fix = 0;            // G8：1=踢硬直事件计数+对手死亡事件解锁 adaptPassive（0=旧死代码路径）
     int safemel = 0;           // G7：1=safety 补"近距对手冲上来近战"假设（防召回/蓄势期被踢；Codex 复现过送死局）
     int safemel_d = 3500;      // G7：触发距离门（扫 2200=真踢程威胁）
@@ -347,6 +349,8 @@ struct Core {
         long long w_range = 0;     // inWindow 但距离超过射程+1500
         long long try_ = 0;        // 真正进入 consider 的扔镖候选数
         long long rej_cover = 0;   // 覆盖率 < 门槛
+        long long rej_m1 = 0;      // ADC-3 M1 惩罚能力门拒绝
+        long long rej_m2 = 0;      // ADC-3 M2 地形门拒绝
         long long rej_safe = 0;    // 安全度 < 最安全走法（hv 门）
         long long rej_soft = 0;    // 软风险超限
         long long rej_bud = 0;     // 预算用完
@@ -372,12 +376,12 @@ struct Core {
                          "STATS t=%lld seat=%d md=%d open=%lld win=%lld pass=%lld aim=%lld model=%lld wall=%lld "
                          "rng=%lld try=%lld rcov=%lld rsafe=%lld rsoft=%lld rbud=%lld acc=%lld "
                          "blk=%lld/%lld bskip=%lld diedblk=%lld stun=%lld slash=%lld thr=%lld "
-                         "work=%lld bud=%lld steps=%lld rco=%lld rcs=%lld rcc=%lld\n",
+                         "work=%lld bud=%lld steps=%lld rco=%lld rcs=%lld rcc=%lld m1=%lld m2=%lld\n",
                          t, seat, md, open, win, w_passive, w_aim, w_model, w_wall, w_range, try_,
                          rej_cover, rej_safe, rej_soft, rej_bud, acc_throw, blk_acc, blk_try, blk_skip,
                          died_after_blk, stun_steps, slash_steps, throw_steps,
                          nsteps ? work_sum / nsteps : 0, nsteps ? bud_sum / nsteps : 0, nsteps,
-                         recall_opp, recall_static, recall_commit);
+                         recall_opp, recall_static, recall_commit, rej_m1, rej_m2);
             static const char* mn[4] = {"path", "dir", "stand", "dash"};
             static const char* an[3] = {"melee", "dashml", "throw"};
             for (int k = 0; k < 4; ++k)
@@ -1890,6 +1894,27 @@ struct Core {
                         // 踢击漏斗：反方对辩后的基率义务——280/280 全灭，看它们死在哪个带
                         if (a.act == A_MELEE && c < need) ++DS.kick_band[imin(c, 49) / 10];
                         return;
+                    }
+                    // M1 惩罚能力门（ADC-3 对辩终审）：镖到达后它仍 committed≥1 步 / 捡镖账来不及 / 距离超反应镖程
+                    if (P.m1 && a.act == A_THROW) {
+                        const int flight = 2 + int(d / 1800);
+                        bool m1a = false;
+                        if (commitNow && o.p[who].vis)
+                            m1a = int(o.p[who].timer) - int(cf.delay) >= flight + 1;
+                        bool m1b = false;
+                        if (nowDart[who] == D_GONE) m1b = true;          // 它无镖：必须先去捡
+                        else if (noDartNow && nowDart[who] == D_GROUND) {
+                            const i64 dd = ilen(o.d[who].x - o.p[who].x, o.d[who].y - o.p[who].y);
+                            m1b = (dd / 250 + cf.delay) >= flight + 1;    // 拾取行程+反应 ≥ 镖程+1
+                        }
+                        const bool m1c = P.free_throw_d > 0 && d > P.free_throw_d;
+                        if (!(m1a || m1b || m1c)) { ++DS.rej_m1; return; }
+                    }
+                    // M2 承诺期地形门（ADC-3）：[t, t+flight] 站立格不塌（v1 按 hold=0 站定查当前格）
+                    if (P.m2 && a.act == A_THROW) {
+                        const int flight = 2 + int(d / 1800);
+                        for (int k = 0; k <= flight; ++k)
+                            if (cell_at_step(cf, G.M(), Me.x, Me.y, o.t + k) == C_PIT) { ++DS.rej_m2; return; }
                     }
                     int sf = 0;
                     const int hv = safety(pl, foes, true, nullptr, &sf);
