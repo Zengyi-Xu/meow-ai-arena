@@ -530,3 +530,36 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
 - K2.8 阶段（02:44~05:41，约 3 小时）：71M total（490 turns，全部 kimi-for-coding）。
 - 单轮均值：K3.1 ≈264K/turn；K2.8 ≈145K/turn（-45%）。
 - 注：两阶段任务密度不同（K3.1 阶段含大量历史探索），口径仅供相对参考。
+
+# ============ 2026-12-13 六小时窗口终版总结（K2.8 02:44~08:44）============
+
+## 1. 本窗口完成事项与验收
+- **Phase 1 决策脊柱**（4 提交，全部 24 局 sol 镜像逐字节零漂移）：
+  c5b4c359c INTERCEPT→候选 / cf7ed1799 RECALL→阶梯 / 0e9e28d05 BLOCK→阶梯 / 16a62b8e9 冲刺斩并入 consider()。
+  旧优先级 BLOCK>RECALL>THROW>INTERCEPT>MOVE 完整保留；RECALL 关键论证：safety 值域 [0,curH+1]，
+  eligible⟺rv=curH+1，>= 比较复刻无条件抢占（Qwen4 发现，已核实）。
+- **Phase 0b 死代码清除**（4 提交，Qwen4 patch ×4，零漂移 ×4）：~35 项开关、净 -350 行，
+  commit_kick+mel_w 主干已拔。player.cpp 从 2235 行降至 ~2050 行。
+- **Phase 2 观测**：ROI per-rung 计数器 + CBAND 覆盖率拒绝分布带 + A/B 负载污染方法学记录。
+- **Phase 4 探针 ×2**（均默认关、零漂移、kill-switch 内置）：
+  HERD（目标替换，.55→.525 vs astra，池化-2pt，否决）/ HERD2（打分梯度，剂量依赖单调负，否决）。
+- **诊断**：vs astra 零主动性（86% hopeless 档）；DEATHTRACE 仅 FFA 生效的勘误 + 首例回放分析。
+- **扫描 ×2**：COVER 35/45/55（全负，阈值非杠杆）、TCLose 1500/2200（全负，破绽#8 全局化否决）。
+
+## 2. Token 效率（wire.jsonl usage.record，02:44 切分）
+- K3.1 阶段（11-25~12-13 02:44）：2454M total = k3.1-pro 2016M（7636 turns）+ kimi-for-coding 438M（1464 turns）。
+- K2.8 阶段（02:44~05:41 约 3h）：71M total（490 turns），单轮均值 145K vs K3.1 的 264K（-45%）。
+- Qwen4-35B 本地（GPU 侧，本窗口 7 任务）：~363K tokens（prompt 273K + completion 90K）；
+  会话累计 13 任务 465K。CPU 侧 evotune 5 轮扫描 ≈ 6000 局对战，零 token。
+
+## 3. 交接清单
+- OODA 主线：Phase 1 剩"步4 veto→扣分"（首个行为改变步，须 A/B）；Phase 2 路由层未开始；
+  Phase 4 方向已修正为"窗口创造"——HERD 路线整体否决，转向假动作诱导（astra 破绽 #2）/
+  接近踢击主动性/block→punish 转换率。
+- A/B 纪律：配对须空载（GPU 空闲）；±2pt 结论存疑；evotune 单参数扫描 26s/评估，protocol 已固化
+  （evotune_cover/tclose/herd/herd2.py 模板 + 分项 per-opponent patch 在 evotune_herd.py）。
+- 探针状态：HERD/HERD2 留档默认 0；astra 12 条破绽清单在 queue/astra-habits3.out（#8/#10 已否，
+  #1/#2/#4/#6 未验）。
+- 后台任务：无运行中。Strata 服务（127.0.0.1:8086）待命。
+- 工具：oracle/_fixhunks.py（Qwen diff hunk 计数修复）、_tokreport.py（token 统计）。
+- 基线：24 局 zero-drift 基线轨迹（zero-drift/base_*.txt，旧二进制 sim_commitkick.exe）勿删。
