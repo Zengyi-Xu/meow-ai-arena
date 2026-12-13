@@ -165,8 +165,6 @@ struct BotAgent : Agent {
         dart::current_info() = &gi;
         dart::call_init(b, gi, 0);
         if constexpr (std::is_same_v<B, ooda::Bot>) {
-            b.P.aim_lead = int(envl("OODA_AIM_LEAD", b.P.aim_lead));
-            b.P.pre_fix = int(envl("OODA_PRE_FIX", b.P.pre_fix));
             b.P.ndir = int(envl("OODA_NDIR", b.P.ndir));
             b.P.cover = int(envl("OODA_COVER", b.P.cover));
             b.P.punish = envl("OODA_PUNISH", b.P.punish ? 1 : 0) != 0;
@@ -186,7 +184,6 @@ struct BotAgent : Agent {
             b.P.block_thr = int(envl("OODA_BLOCK_THR", b.P.block_thr));
             b.P.push = int(envl("OODA_PUSH", b.P.push));
             b.P.pref = int(envl("OODA_PREF", b.P.pref));
-            b.P.dashml_armed = int(envl("OODA_DASHML", b.P.dashml_armed));
             b.P.dashml_unarmed = int(envl("OODA_DASHML_UNARMED", b.P.dashml_unarmed));
             // ---- extended knobs (added for the Astra tuning run) ----
             b.P.react0 = int(envl("OODA_REACT0", b.P.react0));
@@ -197,12 +194,8 @@ struct BotAgent : Agent {
             b.P.pref_ffa = int(envl("OODA_PREF_FFA", b.P.pref_ffa));
             b.P.ffa_react0 = int(envl("OODA_FFA_REACT0", b.P.ffa_react0));
             b.P.ffa_dashdodge = int(envl("OODA_FFA_DASHDODGE", b.P.ffa_dashdodge));
-            b.P.ffa_throw_safe = int(envl("OODA_FFA_THROW_SAFE", b.P.ffa_throw_safe));
-            b.P.ffa_soft_tol = int(envl("OODA_FFA_SOFT_TOL", b.P.ffa_soft_tol));
-            b.P.ffa_throw_far = int(envl("OODA_FFA_THROW_FAR", b.P.ffa_throw_far));
             b.P.ffa_melee = int(envl("OODA_FFA_MELEE", b.P.ffa_melee));
             b.P.ffa_dashml = int(envl("OODA_FFA_DASHML", b.P.ffa_dashml));
-            b.P.ffa_dashml_unarmed = int(envl("OODA_FFA_DASHML_UNARMED", b.P.ffa_dashml_unarmed));
             b.P.ffa_maxfoes = int(envl("OODA_FFA_MAXFOES", b.P.ffa_maxfoes));
             b.P.ffa_push = int(envl("OODA_FFA_PUSH", b.P.ffa_push));
             b.P.ffa_floors = int(envl("OODA_FFA_FLOORS", b.P.ffa_floors));
@@ -214,13 +207,9 @@ struct BotAgent : Agent {
             b.P.ffa_endgame = int(envl("OODA_FFA_ENDGAME", b.P.ffa_endgame));
             b.P.ffa_e1w = int(envl("OODA_FFA_E1W", b.P.ffa_e1w));
             b.P.counter_dodge_lag = int(envl("OODA_DODGE_LAG", b.P.counter_dodge_lag));
-            b.P.actual_dodge = int(envl("OODA_ACTUAL_DODGE", b.P.actual_dodge));
             b.P.dash_threat = int(envl("OODA_DASH_THREAT", b.P.dash_threat));
             b.P.ffa_dodge_lag = int(envl("OODA_FFA_DODGE_LAG", b.P.ffa_dodge_lag));
             b.P.ffa_counter_hard = int(envl("OODA_FFA_COUNTER_HARD", b.P.ffa_counter_hard));
-            b.P.ffa_cover_unarmed = int(envl("OODA_FFA_COVER_UNARMED", b.P.ffa_cover_unarmed));
-            b.P.ffa_commit_lag = int(envl("OODA_FFA_COMMIT_LAG", b.P.ffa_commit_lag));
-            b.P.ffa_commit_aim = int(envl("OODA_FFA_COMMIT_AIM", b.P.ffa_commit_aim));
             b.P.ffa_safe_farm = int(envl("OODA_FFA_SAFE_FARM", b.P.ffa_safe_farm));
             b.P.ffa_safe_farm_range = int(envl("OODA_FFA_SAFE_FARM_RANGE", b.P.ffa_safe_farm_range));
             b.P.ffa_safe_farm_d3 = int(envl("OODA_FFA_SAFE_FARM_D3", b.P.ffa_safe_farm_d3));
@@ -241,18 +230,13 @@ struct BotAgent : Agent {
             b.P.vfix = int(envl("OODA_VFIX", b.P.vfix));
             b.P.pitkick = int(envl("OODA_PITKICK", b.P.pitkick));
             b.P.pitkick_d = int(envl("OODA_PITKICK_D", b.P.pitkick_d));
-            b.P.cover_close = int(envl("OODA_COVER_CLOSE", b.P.cover_close));
-            b.P.cover_close_d = int(envl("OODA_COVER_CLOSE_D", b.P.cover_close_d));
             b.P.blind_zig_period = int(envl("OODA_BLIND_PERIOD", b.P.blind_zig_period));
-            b.P.ghost_no_throw = envl("OODA_GHOST_NO_THROW", b.P.ghost_no_throw ? 1 : 0) != 0;
             b.P.evade_zig_far = int(envl("OODA_EVADE_FAR", b.P.evade_zig_far));
             b.P.throw_err = int(envl("OODA_THROW_ERR", b.P.throw_err));
             b.P.throw_model = int(envl("OODA_THROW_MODEL", b.P.throw_model));
             b.P.throw_p = envd("OODA_THROW_P", b.P.throw_p);
             b.P.throw_close = int(envl("OODA_THROW_CLOSE", b.P.throw_close));
             b.P.throw_cb_max = int(envl("OODA_THROW_CB", b.P.throw_cb_max));
-            b.P.close_d = int(envl("OODA_CLOSE_D", b.P.close_d));
-            b.P.close_c = int(envl("OODA_CLOSE_C", b.P.close_c));
             b.P.mel_far = int(envl("OODA_MEL_FAR", b.P.mel_far));
             b.P.commit_kick = int(envl("OODA_COMMIT_KICK", b.P.commit_kick));
             b.P.near_dart = int(envl("OODA_NEAR_DART", b.P.near_dart));
@@ -266,7 +250,6 @@ struct BotAgent : Agent {
             b.P.team_pct = int(envl("OODA_TEAM_PCT", b.P.team_pct));
             b.P.softw = int(envl("OODA_SOFTW", b.P.softw));
             b.P.kickstun = envl("OODA_KICKSTUN", b.P.kickstun ? 1 : 0) != 0;
-            b.P.kickstun_any = envl("OODA_KICKSTUN_ANY", b.P.kickstun_any ? 1 : 0) != 0;
             b.P.nokick = envl("OODA_NOKICK", b.P.nokick ? 1 : 0) != 0;
             b.P.lateatk = envl("OODA_LATEATK", b.P.lateatk ? 1 : 0) != 0;
             b.P.intercept = envl("OODA_INTERCEPT", b.P.intercept ? 1 : 0) != 0;

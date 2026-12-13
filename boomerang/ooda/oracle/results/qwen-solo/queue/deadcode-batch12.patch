@@ -1,0 +1,244 @@
+
+--- a/player.cpp
++++ b/player.cpp
+@@ -148,9 +148,5 @@
+     int pitkick = OODA_PITKICK_DEFAULT;
+     int pitkick_d = 2600;  // 空手对手在这个距离内才当成"能踢到我"
+-    // v7：近距出手门槛。贴身（<2.5 米）镖 2~3 步就到，对面几乎躲不掉，可以用更低的覆盖率门槛；
+-    // 否则只能等硬直窗口。cover_close=0 关（旧行为固定用 cover）。
+-    int cover_close = 0;
+-    int cover_close_d = 2500;
+     int cover_ffa = 35;    // 四人局：抢人头更值钱，门槛低一点
+     bool counter = true;   // 躲闪时考虑对手在任意时刻朝我扔
+     bool steer = true;     // 带着回程镖拐弯
+@@ -171,9 +167,5 @@
+     int dash_floor_d = 4200;
+     int dash_floor_w = 0;  // 每压进 1 毫米扣多少分（0 = 关）
+-    // E2'：冲刺近战（DASH_ML）是从 1.5~3 米突进 3 米、结束后还有 2 步收势。对手有镖时，
+-    // 我们冲到脸上那一瞬他正好恢复自由，等于把命送上去（实测 7/31 场死亡发生在 DASH_ML 后 10 步内）。
+-    // 1 = 对手有镖且到我们落地时能出手，就不冲刺近战；2 = 对手有镖就不冲（更保守）。
+-    int dashml_armed = 0;
+     // v5（候选）：对手空手且能动（S_FREE/S_DASH）时不冲刺近战——冲刺锁死 8 步，正撞他踢。
+     // 2400 局配对 +1.92pt（p=0.043），但 G1 反向，属弱候选。
+     int dashml_unarmed = 1;
+@@ -184,16 +176,10 @@
+     int blind_zig = 20000;  // 看不见对手时的横移加分（v5 晋级：两组独立种子 600 局配对 +3.8/+3.3pt，yinyang 图上收益最大）
+     int blind_zig_period = 4;
+-    bool ghost_no_throw = false;  // 对"没看见的对手"不扔镖（扔了也只是暴露自己）
+     // E3：对手有镖且在 5.5 米内时，按 3 步周期左右换向横移。他的观察延迟 4 步，
+     // 任何"按 4 步前的速度线性外推"的提前量都会被打乱（回放反事实：从出手那步开始全速横移，20 次死亡能躲 19 次）。
+     int evade_zig = 0;         // 横移方向的加分（0 = 关）
+     int evade_zig_period = 3;  // 每几步换向（要 <= 4）
+     int evade_zig_far = 5500;  // 对手在这个距离内才横移
+-    // E5：对手的瞄准不是"完美拦截"，而是"看到的是 4 步前的我们 + 提前量 0~3 步"（Q3：k=0 36 次、1 14、2 10、3 21）。
+-    // -1 = 旧模型（完美拦截，所有躲法在推演里都一样死 → 走位只剩"对齐目标"，所以总是走直线）。
+-    // >=0 = 按 0..aim_lead 的提前量轮流假设（k 随出手时机轮换，不增加推演量）。
+-    int aim_lead = -1;
+-    int pre_fix = 0;       // 1 = 额外提前一拍；旧 throw_pre-1 已与实际出镖/飞行时间轴一致
+     int est_gate = 0;     // 教师预测位置只在"对手最近抖动大"时使用（0=总是用）
+     int dash_pen = 25000;      // 走位时"冲刺有冷却、锁死 8 步"的固定扣分（越大越少冲刺；300 局：25000 比 2500 高 +2.7 点，Astra 24.2%→30.0%）
+     bool team = true;      // 照顾队友
+@@ -212,16 +193,13 @@
+     int recall_far = 6500; // 拿着镖的对手在这么近时不开始召回
+-    int recall_mode = 0;   // 1 = 硬直对手不再静态阻止召回；2 = 所有召回只由安全推演把关
+     bool nokick = false;   // 空手时不去踢拿着镖、没在硬直的对手（被踢落坑新规则下关掉：踢中能打断出手、硬直 12 步，推演判断安全就踢；对旧版 1v1 228:154）
+     bool nokick_multi = true;  // 四人局、4v4 用的 nokick（多人局里冲上去踢有镖的人，会被第三个人收拾）
+-    bool kickstun_any = false;  // 空手踢：镖不在地上（飞着、召回中）时也把踢中算成功
+     bool lateatk = true;   // 对手镖不在手里（飞着、地上）时，也假设他一拿回镖就朝我扔
+     int counter_far = 4000; // 对手离我不到 RANGE + 这么远时，才推演"他朝我完美预判扔镖"
+     int counter_far_multi = 1000;  // 四人局、4v4 用的（省推演量）
+     // 反扔假设里"我什么时候开始躲"：1 = 老假设（对手一出手我就躲 —— 等于我们的观察延迟不存在）。
+     // DEATHTRACE 证据（64 局 arena，25 例死亡）：16/25 例死亡前搜索认为安全（sv=curH+1），因为模型以为
+     // "看到镖再躲总能躲开"；而实际飞行 1–5 步 < 观察延迟 4 步。dodge_lag = throw_pre + delay ≈ 6 才是现实。
+     int counter_dodge_lag = 1;
+-    int actual_dodge = 0;  // 1 = 绑定实际出手和真实观察延迟；其他值保留旧逻辑
+     int dash_threat = OODA_DASH_THREAT_DEFAULT; // 1 = 在安全评估中加入“横向冲刺换位后再投镖”的软风险
+     // 四人局专用：>0 时用这个躲闪时机（0 = 沿用 counter_dodge_lag）
+     int ffa_dodge_lag = OODA_FFA_LAG_DEFAULT;
+@@ -229,15 +206,5 @@
+     // 四人局专用：1 = "近距离朝我扔的镖"在躲闪来不及时算硬死亡（不只是软风险）
+     int ffa_counter_hard = OODA_FFA_HARD_DEFAULT;
+-    // 四人局专用：对手"手里没镖（不能格挡、也不能立刻反击）"时，扔镖覆盖率门槛降到这个值（0 = 沿用 cover_ffa）。
+-    // 依据（arena 回放，全部 bot 合计）：对"没镖"的目标，4m 命中 25%、5m 22%；对"有镖"的目标 4m 只剩 14%
+-    // （会被挡/反击）。而官方混合场里我们击杀 0.69 vs Astra 1.15，差距几乎全在"打弱队的出手量"。
+-    int ffa_cover_unarmed = 0;
+-    // v9 候选（回放校准驱动）：目标处于硬直/出手状态时，模型假设它"行动结束+1 步就开始躲"，
+-    // 但真实对手也有观察延迟（4 步）和自己的决策延迟。回放实测：我们对 committed 目标 2–3m 命中 62–67%，
+-    // 覆盖率模型却只给 ~31%，于是"打不还手的窗口"全被门槛挡住。ffa_commit_lag = 给它的反应额外加几步。
+-    int ffa_commit_lag = 0;
+-    // 对 committed 目标不做速度提前量（默认 0 = 保持原行为）
+-    int ffa_commit_aim = 0;
+     // v9 候选"安全刷分"（默认 0=关）：满足条件时把空手目标窗口放宽到 ffa_safe_farm_range，
+     // 并且用 ffa_safe_farm_cover 作为该窗口的覆盖率门槛。条件：无镖且自由、不朝我冲、第三人在 d3 外。
+     int ffa_safe_farm = 0;
+@@ -255,13 +222,9 @@
+     int ffa_react0 = 2;        // 四人局也用 1v1 的 react0 对手模型（对手提前半步开始躲）：+0.19（1920 局，t=3.9）
+     int ffa_dashdodge = 3;     // 四人局 coverage 里也算“对手看镖后横向冲刺闪避”（1v1 v5 的主收益，四人局同样有效）
+-    int ffa_throw_safe = 0;    // 四人局扔镖时，允许比最安全走法多冒几步死亡风险（0 = 原来的严格门槛；放宽无益）
+-    int ffa_soft_tol = 0;      // 四人局扔镖时，允许软风险（完美预判反扔）多几种（放宽无益）
+-    int ffa_throw_far = 0;     // 四人局：对手有镖时也在这么远扔（0 = 关；实测中远距离乱扔明显掉分 -0.19/-0.58）
+     int ffa_melee = 2;         // 四人局近战：0 = 只格挡、不主动近战；1 = 只在对手硬直时惩罚性近战；2 = 原行为
+                                // 实测 0/1 都明显更差（-0.33/-0.24）：四人局里该近战惩罚还是要近战
+     int ffa_dashml = 0;        // 四人局冲刺接近战：关！冲刺锁死 8 步、一头扎进三个人的火力网。
+                                // 关掉后 1920 局 +0.35（t=5.2），是单项最大的结构收益（顺带腾出推演量给扔镖）
+-    int ffa_dashml_unarmed = 0; // 四人局：对手空手能动时是否把“冲刺接近战”当危险（1 = 和 1v1 一样禁掉）
+     int ffa_maxfoes = 3;       // 安全度里按最坏情况考虑几个对手
+     int ffa_push = -1;         // 四人局“往前压”的风险权重（-1 = 用 push）
+     int ffa_floors = 0;        // >0：四人局里离所有对手至少这么远（软约束，按每毫米扣分；实测收益被击杀损失抵消）
+@@ -670,11 +633,11 @@
+                         if (op.tx && op.lead >= 0) {
+                             // 现实模型：瞄"出手后第 lead 步"我在哪（lead 0~3），不是完美拦截
+-                            const i64 pre = cf.throw_pre - 1 + P.pre_fix;
++                            const i64 pre = cf.throw_pre - 1;
+                             const size_t at2 = size_t(imin(i64(op.tx->size()) - 1, s + pre + op.lead));
+                             px = (*op.tx)[at2];
+                             py = (*op.ty)[at2];
+                         } else if (op.tx) {
+-                            const i64 pre = cf.throw_pre - 1 + P.pre_fix;
++                            const i64 pre = cf.throw_pre - 1;
+                             for (int kk = 1; kk < 40; ++kk) {
+                                 const size_t at = size_t(imin(i64(op.tx->size()) - 1, s + pre + kk));
+                                 px = (*op.tx)[at];
+@@ -798,11 +761,11 @@
+                         q.dodge_at = imax(free_at, at + clag);  // 旧模型的预防性躲闪；real_dodge=1 时改由实际出手可见时刻驱动
+-                        q.real_dodge = (P.actual_dodge == 1);
++                        q.real_dodge = false;
+                         Opp op;
+                         op.who = who;
+                         op.react = 0;
+                         op.ex = op.ey = 0;
+                         op.atk = at;
+-                        op.lead = (P.aim_lead >= 0) ? ((at / 2) % (P.aim_lead + 1)) : -1;  // 提前量假设随出手时机轮换
++                        op.lead = -1;  // 提前量假设随出手时机轮换
+                         op.tx = &tx;
+                         op.ty = &ty;
+                         const Res r = roll(q, op, H);
+@@ -828,14 +791,14 @@
+                             q.dodge_at = imax(free_at, at + clag);
+-                            q.real_dodge = (P.actual_dodge == 1);
++                            q.real_dodge = false;
+                             Opp op;
+                             op.who = who;
+                             op.react = 0;
+                             op.run = 8;
+                             op.ex = cosd(la + side * 9000);
+                             op.ey = sind(la + side * 9000);
+                             op.atk = at;
+-                            op.lead = (P.aim_lead >= 0) ? 0 : -1;
++                            op.lead = -1;
+                             op.dash = true;
+                             op.tx = &tx;
+                             op.ty = &ty;
+                             const Res r = roll(q, op, H);
+@@ -912,5 +875,5 @@
+         if (gi && gi->cfg.mode != M_DUEL && !(gi->cfg.mode == M_FFA && P.ffa_react0 > 0)) react = N + 1 + N;  // 四人局默认保持旧模型；ffa_react0>0 时沿用上面的档位
+-        if (committed(E) && E.st != S_RECALL) react = imax(react, int(E.timer) + 1 + P.ffa_commit_lag);
++        if (committed(E) && E.st != S_RECALL) react = imax(react, int(E.timer) + 1);
+         int hit = 0, tot = 0;
+         long long empty_sum = 0;
+         mate_risk = false;
+@@ -1707,7 +1670,6 @@
+                 if (recall_commit_only) ++DS.recall_commit;
+             }
+         }
+-        if ((P.recall_mode == 1 && recall_commit_only) || P.recall_mode == 2) recall_danger = false;
+         // RECALL 候选：不再独占早退出口，记录后交由 think() 尾部决策阶梯处理。
+         bool recall_ok = false;
+         Action recall_act;
+@@ -1974,5 +1936,5 @@
+                 const bool foeArmedNow = nowDart[who] == D_HAND;
+-                const bool foeCanKick = (cf.mode == M_DUEL || (cf.mode == M_FFA && P.ffa_dashml_unarmed)) && !foeArmedNow &&
++                const bool foeCanKick = cf.mode == M_DUEL && !foeArmedNow &&
+                                         (nowST[who] == S_FREE || nowST[who] == S_DASH);
+                 int dbg_c = -1;      // OODA_WHY：这个目标最好的覆盖率
+                 bool dbg_mr = false;
+@@ -2020,11 +1982,8 @@
+                     int sf = 0;
+                     const int hv = safety(pl, foes, true, nullptr, &sf);
+-                    const bool close = d < P.close_d && c >= P.close_c;  // 贴得很近、命中率高：先下手为强，不管"被反扔"的风险
+-                    // 四人局：扔镖允许比最安全走法多冒 ffa_throw_safe 步死亡风险、多 ffa_soft_tol 种软风险
+-                    const bool ffa_throw = cf.mode == M_FFA && a.act == A_THROW;
+-                    const int hv_need = imin(move_sv, curH + 1) - (ffa_throw ? P.ffa_throw_safe : 0);
+-                    const int soft_need = move_soft + 1 + (ffa_throw ? P.ffa_soft_tol : 0);
+-                    if (hv < hv_need || (sf > soft_need && !close)) {  // 出手不能比"不出手、挑最安全的走法"明显更危险
++                    const int hv_need = imin(move_sv, curH + 1);
++                    const int soft_need = move_soft + 1;
++                    if (hv < hv_need || sf > soft_need) {  // 出手不能比"不出手、挑最安全的走法"明显更危险
+                         if (a.act == A_THROW) { if (hv < hv_need) ++DS.rej_safe; else ++DS.rej_soft; }
+                         return;
+                     }
+@@ -2044,9 +2002,8 @@
+                     a.ax = ex + E.vx * (ihave ? cf.slash_pre - 1 : cf.kick_pre - 1) - Me.x;
+                     a.ay = ey + E.vy * (ihave ? cf.slash_pre - 1 : cf.kick_pre - 1) - Me.y;
+-                    consider(a, 40, !ihave && P.kickstun && (md.st == D_GROUND || P.kickstun_any));  // 空手踢：踢中后去捡镖补刀
++                    consider(a, 40, !ihave && P.kickstun && (md.st == D_GROUND));  // 空手踢：踢中后去捡镖补刀
+                 }
+                 // 冲刺突进：朝他（预计的位置）冲刺，冲完立刻砍 / 踢（DASH_SLASH=1 时也试冲到一半就接近战）
+-                const bool dml_deny = (P.dashml_unarmed && foeCanKick) || (P.dashml_armed && foe_armed(who) &&
+-                                      (P.dashml_armed >= 2 || E.st == S_FREE || E.timer <= dpre(cf) + cf.dash_t + 2));
++                const bool dml_deny = P.dashml_unarmed && foeCanKick;
+                 const bool dml_ok = cf.mode != M_FFA || ffa_eg || (P.ffa_dashml == 1) || (P.ffa_dashml >= 2 && commitNow);
+                 const bool dash_chain_wanted = free && dml_ok && !nokick && !dml_deny && P.dash && Me.cd == 0 &&
+@@ -2076,5 +2034,5 @@
+                             bool mr = false;
+-                            const int c = coverage(pl, who, mr, !ihave && P.kickstun && (md.st == D_GROUND || P.kickstun_any));
++                            const int c = coverage(pl, who, mr, !ihave && P.kickstun && (md.st == D_GROUND));
+                             if (!(mr && P.team) && c >= 45 && c > bestc) {
+                                 int sf = 0;
+                                 const int hv = safety(pl, foes, true, nullptr, &sf);
+@@ -2092,5 +2050,4 @@
+                 const bool punish0 = P.punish && commitNow && nowST[who] != S_RECALL;
+-                bool inWindow = punish0 || dNow <= P.throw_close || (noDartNow && dNow <= P.throw_cb_max) ||
+-                                      (cf.mode == M_FFA && P.ffa_throw_far > 0 && dNow <= P.ffa_throw_far);
++                bool inWindow = punish0 || dNow <= P.throw_close || (noDartNow && dNow <= P.throw_cb_max);
+                 const bool free_case = !inWindow && P.free_throw_d > 0 && dNow <= P.free_throw_d;
+                 inWindow = inWindow || free_case;
+@@ -2130,19 +2087,13 @@
+                 if (throw_go) {
+                     const bool punish = punish0;
+                     i64 lx = ex, ly = ey;
+-                    // v9 候选：目标正在硬直/出手（committed）时，别按"他现在的速度"做提前量——
+-                    // 被踢滑行/挥砍收势的速度不是他会继续走的方向。回放校准：我们对 committed 目标
+-                    // 2–3m 命中 62–67%，但覆盖率模型只给 ~31%（门槛 35）→ 白扔不出去。
+-                    const bool tgt_committed = committed(E) && E.st != S_RECALL;
+-                    if (!(P.ffa_commit_aim > 0 && tgt_committed)) {
+-                        for (int k = 1; k <= 30; ++k) {
+-                            const i64 ts = cf.throw_pre - 1 + k + P.pre_fix;
+-                            const i64 px = ex + E.vx * ts, py = ey + E.vy * ts;
+-                            if (ilen(px - Me.x, py - Me.y) <= flown(k)) {
+-                                lx = px;
+-                                ly = py;
+-                                break;
+-                            }
++                    for (int k = 1; k <= 30; ++k) {
++                        const i64 ts = cf.throw_pre - 1 + k;
++                        const i64 px = ex + E.vx * ts, py = ey + E.vy * ts;
++                        if (ilen(px - Me.x, py - Me.y) <= flown(k)) {
++                            lx = px;
++                            ly = py;
++                            break;
+                         }
+                     }
+                     bool used_teacher = false;
+@@ -2155,9 +2102,5 @@
+                         }
+                     }
+-                    if (P.pre_fix && used_teacher) {
+-                        lx += E.vx;
+-                        ly += E.vy;
+-                    }
+                     // 教师给的是"现在/一步后"的位置；对会跑的对手，镖要飞 T 步才到，必须再加 T*速度 的提前量
+                     if (P.free_lead > 0 && free_case && used_teacher) {
+                         int T = 1;
+@@ -2174,9 +2117,8 @@
+                         why = punish ? "THROW_PUNISH" : (noDartNow ? "THROW_UNARMED" : (free_case ? "THROW_FREE" : "THROW_CLOSE"));
+-                        const int close_need = (P.cover_close > 0 && dNow <= P.cover_close_d) ? P.cover_close : cover_now;
++                        const int close_need = cover_now;
+                         const int need_now = punish ? 35
+                                              : (free_case ? P.cover_free
+-                                             : (safe_farm ? imin(cover_now, P.ffa_safe_farm_cover)
+-                                                          : (noDartNow && P.ffa_cover_unarmed > 0 ? imin(cover_now, P.ffa_cover_unarmed) : close_need)));
++                                             : (safe_farm ? imin(cover_now, P.ffa_safe_farm_cover) : close_need));
+                         consider(a, need_now, false, free_case && P.free_recovery > 0);
+                     }
+                     if (why_on()) {

@@ -442,3 +442,9 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
 - 规则（写入纪律）：配对 A/B 必须在 GPU/大负载空闲时跑；±2pt 以内的结论一律存疑，
   需重复验证。此前 evotune/commit_kick 的否决结论幅度 -7~-8pt 远大于污染量级，维持有效。
 - 另：Phase 2 ROI 计数器已加入 DStats+fin()+dump（RUNG 行），24 局零漂移验证通过。
+
+## 2026-12-13 Phase 2 首次 ROI 画像（RUNG 计数器产出确认）
+- vs astra twinlakes t≈300：blk=3 thr=0 mv=298 —— 对 astra 几乎不出手，全程移动+偶尔格挡。
+- vs opus：thr=1；vs fable/sol/carbon：thr=0（t≤300 窗口内）。后续正式画像用 batch 模式全局长。
+- 排除的假象：hourglass 11001 seat1 = 双方出生即双坠坑平局（steps=1, winner -1），
+  与我方决策无关；该图部分种子天然高平局率，评测分母要注意。
