@@ -218,6 +218,7 @@ struct BotAgent : Agent {
             b.P.throw_cb_max = int(envl("OODA_THROW_CB", b.P.throw_cb_max));
             b.P.herd = int(envl("OODA_HERD", b.P.herd));
             b.P.herd2 = int(envl("OODA_HERD2", b.P.herd2));
+            b.P.passive_rec = int(envl("OODA_PASSIVE_REC", b.P.passive_rec));
             b.P.near_dart = int(envl("OODA_NEAR_DART", b.P.near_dart));
             b.P.recall_far = int(envl("OODA_RECALL_FAR", b.P.recall_far));
             b.P.use_teacher = int(envl("OODA_TEACHER", b.P.use_teacher));

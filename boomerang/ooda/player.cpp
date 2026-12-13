@@ -222,6 +222,7 @@ struct Params {
     int throw_cb_max = 3500;   // 对手没镖（不能格挡）时，最远在这么远才扔。配合 react0=2 时 3500 比 2500 稳（600 局配对两组同向 +3.0/+1.2pt）
     int herd = 0;              // 1 = 逼位绕行：双方持镖对峙时，选对手背后更封闭的一侧绕（详见 orbit 分支）
     int herd2 = 0;             // 逼位梯度权重：移动打分项，"让对手更封闭"的走法加分（tie-break 级；v1 已否决）
+    int passive_rec = 0;       // >0：adaptPassive 单向锁的时间衰减（锁后多少步自动重试出手）；0=旧单向锁
     int softw = 15000;     // 躲闪时"对手完美预判扔镖、我看到也来不及"的每种时机扣多少分
     int push = 3000;      // 离对手比射程远、都有镖时，"被完美预判反扔的风险"每种扣多少分（越小越敢往前压；15000 = 第二版的保守）
     // v4（晋级）：扔镖"覆盖率"评分里，对手从第几步开始躲。
@@ -319,6 +320,8 @@ struct Core {
     i64 lastThrowT = -1000;
     bool adaptPassive = false;
     int prevMyDartSt = 0;   // 我现在手里有镖
+    int prevMeSt = 0;       // passive_rec 模式：上一帧自身状态（踢硬直只计一次）
+    int lastLockT = -100000;  // 上次触发 adaptPassive 锁的时刻
     bool blocker[MAXP] = {}; // 这一局里看到过他挥砍、而且身边有别人的镖在飞（会格挡的对手）
     int pen_of(int k) const { return blocker[k] ? P.blkpen2 : P.blkpen; }
     mutable long long work = 0;  // 这一步已经推演了多少个 Game::step（用来按固定工作量收手，结果和机器快慢无关）
@@ -1054,7 +1057,7 @@ struct Core {
             }
             return Action();
         }
-        if (o.t == 0) { nThrow = nPunish = nThrowKill = 0; lastThrowT = -1000; adaptPassive = false; prevMyDartSt = 0; }
+        if (o.t == 0) { nThrow = nPunish = nThrowKill = 0; lastThrowT = -1000; adaptPassive = false; prevMyDartSt = 0; prevMeSt = 0; lastLockT = -100000; }
         dbg_sv = 0;
         for (int k = 0; k < o.n; ++k)
             if (o.p[k].vis) {
@@ -1080,7 +1083,9 @@ struct Core {
             }
         // 局内学习：上一次扔镖后 30 步内被踢 / 自己的镖被挡落 / 打死人
         if (o.t - lastThrowT <= 30) {
-            if (Me.st == S_STUN) ++nPunish;
+            // Qwen4 评审 R1：S_STUN 持续期间每步都 +1，一次 12 步踢硬直 = nPunish+12，
+            // 瞬时触发单向锁。新模式（passive_rec>0）只在硬直进入时计一次。
+            if (Me.st == S_STUN && (P.passive_rec <= 0 || prevMeSt != S_STUN)) ++nPunish;
             if (prevMyDartSt != D_GROUND && o.d[me].st == D_GROUND) {
                 // 镖突然落地：大概率被挡了（撞墙也会落地，但挡镖是主要来源）
                 ++nPunish;
@@ -1088,7 +1093,15 @@ struct Core {
             for (int k = 0; k < o.n; ++k)
                 if (k != me && !o.p[k].alive && o.p[k].killer == me && o.p[k].cause == K_DART) ++nThrowKill;
         }
-        if (nThrow >= 3 && nPunish >= 2 && nPunish * 2 >= nThrow && nThrowKill == 0) adaptPassive = true;
+        prevMeSt = int(Me.st);
+        if (P.passive_rec > 0) {
+            // 新模式：单向锁加时间衰减——锁 passive_rec 步后自动重试出手。
+            if (adaptPassive && o.t - lastLockT > P.passive_rec) adaptPassive = false;
+        }
+        if (nThrow >= 3 && nPunish >= 2 && nPunish * 2 >= nThrow && nThrowKill == 0) {
+            if (!adaptPassive) lastLockT = o.t;
+            adaptPassive = true;
+        }
         prevMyDartSt = int(o.d[me].st);
 
         // —— 推演起点
