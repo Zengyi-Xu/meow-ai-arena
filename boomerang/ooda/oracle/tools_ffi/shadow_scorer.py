@@ -64,7 +64,9 @@ def main():
                 key = (c["act"], c.get("who"), c.get("d"))
                 e = ticks[gt].setdefault(key, {"st": set(), "c": None})
                 e["st"].add(c["st"])
-                if e["c"] is None or c["st"] == 0:
+                # 修复：优先使用 stage 2 记录（已评估），stage 0 记录仅作为反事实候选
+                # 原逻辑：stage 0 覆盖 stage 2，导致 hv=-1 的占位符覆盖有效值
+                if e["c"] is None or (c["st"] == 2 and e["c"]["st"] != 2):
                     e["c"] = c
                     allc.append(c)
             elif line.startswith("SHD "):
@@ -98,7 +100,7 @@ def main():
     keys = keys + ["margin"]
     stats = {}
     for k in keys:
-        vs = [feats_m(c, None)[k] for c in allc] if k != "margin" else              [ (c["hv"] - 0) if c["act"] != 0 else 0.0 for c in allc ]
+        vs = [feats_m(c, None)[k] for c in allc]
         mu = sum(vs) / len(vs)
         sd = (sum((v - mu) ** 2 for v in vs) / len(vs)) ** 0.5
         stats[k] = (mu, sd)
