@@ -1,0 +1,27 @@
+{"wall_seconds": 213.82, "finish_reason": "stop", "usage": {"completion_tokens": 9614, "prompt_tokens": 42690, "prompt_tokens_details": {"cached_tokens": 13}, "total_tokens": 52304}, "out": "results\\qwen-solo\\queue\\code-review.json"}
+## 1. 质量总评：**6.5/10**
+think() 单函数 966 行、Params 80+ 字段、mode 分支散落数十处，可维护性差；正确性上有若干"静默降级"门；性能可控但预算先到先得。一句话：被统计脚手架救活的高耦合搜索器。
+
+## 2. 三个最强设计
+- **coverage()/safety() 走真实 Game::step**（790-854、675-787）：地形、格挡、冲刺闪避、镖速衰减全进模型，等价于对对手策略取最坏下界，比解析弹道抗地图。
+- **观察延迟显式化**（1094-1106、1152-1177）：base 回溯 + past[] 重放，出手窗口按 nowST/nowDart 判（1770-1773）而非 N 步前旧状态。多数对手没这层。
+- **work/bud 固定工作量预算 + DS/DEATHTRACE 闭环**（324-325、1026、329-384、386-421）：预算与机器快慢解耦，rej_cov_band/rung_* 能定位"参数不在因果路径上"。v4/v5 能晋级靠的就是它。
+
+## 3. 三个最大风险（按静默输局排序）
+
+**R1 adaptPassive 是单向锁（1090）。** nThrow≥3 && nPunish≥2 即整局不再出手，只有 o.t==0 复位；而 nPunish 把"镖撞墙落地"也算罚（1083-1086，注释自认），把第三方踢出的硬直也算罚（1082）。一次倒霉连击 = 后半局永久旁观，DS 里没有 adaptPassive 持续步数，天梯上完全看不见。
+
+**R2 BLOCK 资格门绑 ihave（1323），have_now 同样绑 ihave（1293→728/758）。** 扔镖到捡镖之间（throw+recall 全程）不能挡任何人的镖——FFA 里正是第三方补刀窗口。叠加定价：V 上限 30000，FFA 每个 3.5m 内第三人 −8000（1387-1390），三人局 V≈14000 < block_thr=25000，只剩"站着必死"才挡；ffa_block 默认 −1 又没开严格档，FFA 的 BLOCK rung 近乎死代码。查 RUNG 统计即可证实。
+
+**R3 recall_win 吞掉 INTERCEPT 与 MELEE（1758/1956/1963/2000）。** recall 胜出时 cand_sv=recall_sv=curH+1，而 safety() 上界就是 curH+1，`bestv > cand_sv` 永假 → 拦截分支在此路径是死代码。且 recall_win 只跟 move_sv 比、不参与 bestA 的击杀：站着召回安全时，一个 coverage≥40 的踢击会被 RECALL 抢掉（12 步站桩换白送靶子）。
+
+**另两处（会咬人）：**
+- **预算饿死**：coverage() 单次 ≈ (nreact+1+n_off)×(curH+8) ≈ 13×26 ≈ 340 step；7 瞄准 × 3 目标 = 21 次 consider，1v1 bud=7000，第一个目标吃光后其余全进 rej_bud。work>bud 是入口硬门、无按候选预留，最后一条可超支 ~340；MOVE 段 60% 截断（1604）后攻击只剩 40%。建议攻击段预留 50%，并按 foe 轮转而非顺序。
+- **漂移**：pred_err[MAXP] 未初始化（245，只初始化了 pred_t，996-998），est_gate=0 时 `pred_err > 0` 头几帧读垃圾 → 教师门非确定。counter_dodge_lag 默认仍是 1（183），与你自己的 DEATHTRACE 结论（≈6）矛盾，只有 FFA 走 ffa_dodge_lag——1v1 那 16/25 例"搜索以为安全"的死亡就是这么来的。throw_err/throw_model 默认 0，model_hit_prob（931-985）在生产里是死代码。cover 走宏、cover_ffa=35 是字面量（130/145），宏漂移只改 1v1。
+
+## 4. 与顶尖对手的架构差距
+- **缺 Belief 层**：base/nowX/nowST/nowDart/est() 全摊在 think()，est_now 有 5 种互斥语义（1139-1151），teacher 只在 1v1 生效（1014/1128/1910）。应抽 Belief{pos,vel,st,dart,不确定度}，safety/coverage/aim 共同消费。
+- **缺统一价值函数**：THROW 走 coverage+safety 双门，INTERCEPT 只走 safety（1992），MELEE 走 coverage(need=40)，三者不可比，只能靠阶梯顺序硬排。应是单一标量 Value = 击杀期望 − 死亡风险 − 机会成本，同池排序。
+- **缺对手策略抽象**：Opp 的 react/run/atk/lead/dash/blk/mel 是手写假设，roll() 里 563-625 已长成 if 链。应抽 Policy 接口 + 策略库，roll() 只执行。
+- **缺预算调度器**：现在是全局计数器 + 各处硬门，没有"按期望价值分配推演量"。应先解析粗筛 top-k 再精算。
+- **缺参数集序列化/回放钩子**：结论全靠 arena 配对，代码里无法固定一组 Params 复现某局。

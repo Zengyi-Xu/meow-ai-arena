@@ -576,3 +576,18 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
   3. **预承诺判据**：0-9% 桶实测 ≥15% 且 AUC≥0.65 → 改练校准（尾部 isotonic+逃逸几何特征）；
      AUC<0.60 或该桶 ≥25% → 弃打分门改 rollout 几何门；中间带 → 只练尾部特征。
 - 下一步实现：OODA_FORCE_THROW 影子回放（强制投出+记录预测分桶+实测结果，按对手分桶+基础躲闪率）。
+
+## 2026-12-13 Qwen4 整体代码评审（6.5/10）+ 逐项核实
+- 评分：6.5/10，"被统计脚手架救活的高耦合搜索器"。认可三强：引擎接地推演、观察延迟显式化、
+  work/bud 预算+观测闭环。
+- R1 adaptPassive 单向锁：属实。nThrow≥3&&nPunish≥2&&零击杀→整局锁出手；nPunish 含镖撞墙
+  和第三方踢。进攻上限的静默钳制候选。→ A/B（加衰减退出）。
+- R2 BLOCK 绑 ihave：规则约束（RULES.md 5.4：手里有镖→挥砍，没镖→踢），非 bug。
+  但其 FFA 定价观察（V  rarely 过阈值）成立，留作 FFA 调参项。
+- R3 recall_win 吞 INTERCEPT：属实，零漂移化石（旧"RECALL 无条件抢占"语义的副产品）。
+  INTERCEPT 在 recall 路径成死代码；战略上"站桩召回时该能反打"→ 行为改变，须 A/B。
+- 新 bug：pred_err 未初始化（245 声明/997 只初始化 pred_t）→ 修复。
+- 高价值机会：counter_dodge_lag=1 与自家 DEATHTRACE 证据（≈6）矛盾 → 立即扫描。
+- 预算饿死（Qwen）：coverage 单次 ~340 step，21 次 consider 先到先得，后段 rej_bud；
+  → 攻击段预留 50% + 按 foe 轮转为候选改进。
+- 架构五缺：Belief 层、统一价值函数、对手策略接口、预算调度器、参数序列化。

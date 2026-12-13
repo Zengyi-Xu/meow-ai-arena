@@ -995,6 +995,7 @@ struct Core {
         if (!inited) {
             for (int k = 0; k < MAXP; ++k) seen_t[k] = -1000;
             for (int k = 0; k < MAXP; ++k) pred_t[k] = -1000;
+            for (int k = 0; k < MAXP; ++k) pred_err[k] = 0;  // Qwen4 评审 R-bug：原未初始化，首帧 EMA 读垃圾
             for (int k = 0; k < 64; ++k) tfeat_t[k] = -1;
             const int md = int(cf.mode);
             sym = seat_sym(md, me);
