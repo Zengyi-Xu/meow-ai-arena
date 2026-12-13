@@ -40,6 +40,7 @@ def main():
         cp(EP / "workspace/maps" / m, REPO / "workspace/maps" / m)
     # --- score.py 依赖（小黑首轮值班发现漏传，self-test 需要）---
     cp(EP / "workspace/match.py", REPO / "workspace/match.py")
+    cp(EP / "workspace/build.py", REPO / "workspace/build.py")  # 小黑 bt25k 第二轮发现 match.py 依赖 build.py（同病）
     for m in ["icefloes.txt", "ruins.txt", "skybridge.txt", "stonecircle.txt"]:
         cp(EP / "tournament/hidden" / m, REPO / "tournament/hidden" / m)
     # --- 榜单框架 + 官方档案 ---

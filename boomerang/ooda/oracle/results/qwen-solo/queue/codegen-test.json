@@ -1,0 +1,43 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```python\n#!/usr/bin/env python3\n# tools_ffi/summarize_deaths.py\n#\n# Summarize an FFA death trace log (stderr redirect file).\n#\n# Usage:\n#   python3 tools_ffi/summarize_deaths.py <logfile>\n#\n# Pure standard library, read-only, tolerant of malformed lines.\n\nimport sys\nfrom collections import Counter\n\nCAUSE_NAMES = {0: \"unknown\", 1: \"dart\", 2: \"slash\", 3: \"pit\"}\n\n\ndef parse_kv(text):\n    \"\"\"Parse 'k=v k=v ...' into a dict of str->str. Returns {} on failure.\"\"\"\n    out = {}\n    for tok in text.split():\n        if \"=\" not in tok:\n            continue\n        k, _, v = tok.partition(\"=\")\n        if not k:\n            continue\n        out[k] = v\n    return out\n\n\ndef to_int(value):\n    try:\n        return int(value)\n    except (TypeError, ValueError):\n        return None\n\n\ndef main(argv):\n    if len(argv) != 2:\n        sys.stderr.write(\"usage: summarize_deaths.py <logfile>\\n\")\n        return 2\n\n    path = argv[1]\n    try:\n        with open(path, \"r\", encoding=\"utf-8\", errors=\"replace\") as fh:\n            lines = fh.readlines()\n    except OSError as exc:\n        sys.stderr.write(\"error: cannot read %s: %s\\n\" % (path, exc))\n        return 1\n\n    total_dth = 0\n    malformed = 0\n    cause_counts = Counter()\n    killer_homicide = 0\n    killer_suicide = 0\n    times = []\n    sv_seen = 0\n    sv_full = 0\n    mydart_counts = Counter()\n\n    last_sv = None\n\n    for raw in lines:\n        line = raw.strip()\n        if not line:\n            continue\n\n        if line.startswith(\"DTH\"):\n            fields = parse_kv(line[3:])\n            if not fields:\n                malformed += 1\n                continue\n\n            total_dth += 1\n\n            cause = to_int(fields.get(\"cause\"))\n            cause_counts[cause if cause is not None else \"malformed\"] += 1\n\n            killer = to_int(fields.get(\"killer\"))\n            if killer is None:\n                malformed += 1\n            elif killer >= 0:\n                killer_homicide += 1\n            else:\n                killer_suicide += 1\n\n            t = to_int(fields.get(\"t\"))\n            if t is not None:\n                times.append(t)\n\n            mydart = to_int(fields.get(\"mydart\"))\n            mydart_counts[mydart if mydart is not None else \"malformed\"] += 1\n\n            if last_sv is None:\n                sv_seen += 0  # no DT seen yet for this DTH\n            else:\n                sv_seen += 1\n                if last_sv == 15:\n                    sv_full += 1\n            last_sv = None\n            continue\n\n        if line.startswith(\"DT\"):\n            fields = parse_kv(line[2:])\n            sv = to_int(fields.get(\"sv\"))\n            if sv is None:\n                malformed += 1\n            else:\n                last_sv = sv\n            continue\n\n        malformed += 1\n\n    # ---- output ----\n    print(\"DTH total: %d (malformed lines skipped: %d)\" % (total_dth, malformed))\n\n    if total_dth:\n        cause_parts = []\n        for cause in sorted(cause_counts, key=lambda c: (isinstance(c, str), c)):\n            n = cause_counts[cause]\n            if isinstance(cause, int):\n                label = \"%d=%s\" % (cause, CAUSE_NAMES.get(cause, \"?\"))\n            else:\n                label = \"malformed\"\n            cause_parts.append(\"%s:%d(%.1f%%)\" % (label, n, 100.0 * n / total_dth))\n        print(\"cause: \" + \" \".join(cause_parts))\n    else:\n        print(\"cause: (no data)\")\n\n    print(\"killer: homicide(>=0)=%d suicide/env(<0)=%d\" % (killer_homicide, killer_suicide))\n\n    if times:\n        print(\"death t: min=%d max=%d mean=%.2f\" % (min(times), max(times), sum(times) / len(times)))\n    else:\n        print(\"death t: (no data)\")\n\n    if sv_seen:\n        print(\"last DT sv==15: %d/%d (%.1f%%)\" % (sv_full, sv_seen, 100.0 * sv_full / sv_seen))\n    else:\n        print(\"last DT sv==15: (no preceding DT)\")\n\n    if mydart_counts:\n        dart_parts = []\n        for val in sorted(mydart_counts, key=lambda v: (isinstance(v, str), v)):\n            dart_parts.append(\"%s:%d\" % (val, mydart_counts[val]))\n        print(\"mydart: \" + \" \".join(dart_parts))\n    else:\n        print(\"mydart: (no data)\")\n\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))\n```",
+        "reasoning_content": "Write the script.\n\nParse DTH lines with key=value pairs. Track last DT sv per DTH block. Count malformed lines.\n\nOutput 6 lines.\n\nLet me write it.\n\nFields: t, seat, cause, killer, dead_t, x, y, mydart.\n\nDT lines: t, act, why, sv, work, alive, then | f0 d=... st=... dart=...\n\nsv is in DT line. Need last DT before DTH.\n\nWrite code.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797160401,
+  "id": "chatcmpl-5",
+  "model": "Qwen4-35B-A3B-UD-Q3_K_XL",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 0,
+    "predicted_ms": 20694.7489,
+    "predicted_n": 1301,
+    "predicted_per_second": 62.866189209959444,
+    "predicted_per_token_ms": 15.906801614142966,
+    "prompt_ms": 3314.9304,
+    "prompt_n": 376,
+    "prompt_per_second": 113.42621250811177,
+    "prompt_per_token_ms": 8.81630425531915
+  },
+  "usage": {
+    "completion_tokens": 1301,
+    "prompt_tokens": 376,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1677
+  },
+  "wall_seconds": 110.55,
+  "delegation": {
+    "prompt_file": "results/qwen-solo/queue/codegen-test-prompt.md",
+    "context": [],
+    "reasoning": "low",
+    "role": "independent_review_not_acceptance"
+  }
+}

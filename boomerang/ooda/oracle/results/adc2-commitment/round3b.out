@@ -1,0 +1,35 @@
+{"wall_seconds": 147.45, "finish_reason": "length", "usage": {"completion_tokens": 9000, "prompt_tokens": 560, "prompt_tokens_details": {"cached_tokens": 556}, "total_tokens": 9560}, "out": "results\\adc2-commitment\\round3b.json"}
+# 终审计划（P1 探针 → D′ 立项）
+
+## 1 P1 触发器探针
+日志（DARTLOG=1 引擎侧门控，每 tick 一行 JSON，键固定）：
+`tick,seed,ep,ver | o_pos,o_vel,o_face,o_act,o_act_t,o_cd,o_hp | a_true_st,a_true_pos,a_true_vel,a_true_face,a_act_t,a_committed,a_cool,a_hp | a_obs_st,a_obs_pos | dist,los,home_d,slash_d | ev(bait_id,bait_type,dart_spawn,dart_hit,dash_start_true)`
+关键：P1 记 astra **真值**（绕过 DELAY=4），R 直接 = dash_start_true − bait_tick；D′ 验证期必须屏蔽真值字段、只用 a_obs_*，否则是自欺。
+样本/分层：5 层 × 150 bait + 150 匹配对照 tick；分层 = 距离带(<1500/1500–3000/>3000) × 我方动作(逼近/横移/throw_pre/假dash取消/翻滚) × astra 状态(idle/pursue/收势) × LOS × home 内外。n=150/层 → 95%CI 半宽 ±0.06；约 20 tick/事件 → ~30k tick。
+判定"触发器存在"（须全中）：
+- lift = p1−p0 ≥ 0.15 且 RR ≥ 2.5，Fisher p<0.01；
+- 潜伏期集中：≥70% 的 dash_start 落在 bait 后 R∈[1,6]（均匀基线期望 <40%）；
+- 剂量反应：bait 特征（距 SR+550 的接近度）与触发率 Spearman ρ≥0.4 或趋势 p<0.05；
+- 特异性：对照条件触发率 ≤ p0+0.05；可复现：≥2 seed 同号同量级。
+任一不满足 → 判无触发器。
+
+## 2 Bait 原则
+- 只喂状态特征、不喂位置危险：在 SR+850（=slash_reach+550+300 余量）外缘做切入-退出，单次停留 ≤3 tick。
+- 诱饵优先级：throw_pre 蓄势 > 假 dash（进前摇即取消）> 跨 home 边界。
+- 硬包线：dist < SR+700 连续 2 tick → abort；astra 进 S_SLASH 或我方翻滚 CD 未就绪 → 该 trial 作废（不入分母）。
+- 每次 bait 只改一个特征，否则 lift 不可归因。
+
+## 3 时间对齐
+记 t0=bait，P=throw_pre，F=⌈d/1000⌉，R~(μ_R,σ_R)，窗 W=[t0+R, t0+R+8]，目标偏移 c=4（窗中心）。
+- 主式：**t_bait = t_throw + P + F − (DELAY + μ_R + c)**；合法前提 slack = 4+μ_R+c−P−F ≥ 0（先投后诱）。
+- 预瞄点：**A = p_a(t0) + 750·(DELAY+μ_R+c−2)·û**，û = normalize(o_pos(t0) − p_a(t0))，模长截到 3000。
+- 容错核心 = 共线拦截：dash 锁定向我、750 < 1000，同射线时相对接近 250/步，命中点沿 3000 线段滑动，±1 tick 只改相遇位置不改命中 → 只需 σ_tot = √(σ_R²+σ_F²+σ_our²) ≤ 3。
+- 压 σ：(a) 只在 d∈[2000,3000] 带内 bait → F≡3，σ_F=0；(b) 弹药允许则 t_throw 与 t_throw+1 双发错开覆盖 ±1；(c) μ_R 取 P1 实测中位数而非均值，抗长尾。
+- 出窗（|err|>4）记 miss 但单列"出窗率"；出窗率 >25% → σ_R 过大，回 P1 补测，不硬调参。
+
+## 4 决策树
+- 无触发器 → 不立项 D′；转 P2：只打 astra 自身 committed 态（攻击收势/换弹）的预瞄，弃 bait 路线。
+- 有触发器但方向不可预测（朝我 <70%）→ 不立项共线版；仅当 ≥70% 朝我或朝固定锚点才立项。
+- 有触发器 + 方向可预测 + σ_R ≤ 1 → 立项 D′。
+D′ A/B（先写后跑）：H1 = D′ 臂 committed 窗内命中率 ≥35%，对照臂（现反应式投掷）≤10%；n≥200/臂，按 seed/ep 配对，Fisher p<0.01。
+否决线（任一即杀）：D′ 每 100 tick 掉血 > 对照+20%；S_SLASH 进入 ≥1 次/500 tick；n=200 

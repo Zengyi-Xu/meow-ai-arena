@@ -1,0 +1,39 @@
+{
+ "alerts": [
+  "T3_extract: 长度塌缩 80 vs 381",
+  "T3_extract: 截断"
+ ],
+ "status": "DEGRADED",
+ "recs": [
+  {
+   "id": "T1_planted_bugs",
+   "ok": true,
+   "grade": 3,
+   "len": 687,
+   "rep8": 0.032,
+   "finish": "stop",
+   "secs": 33.2,
+   "text": "{\"bugs\": [\"单位错误：dodge 是毫秒，却被当作秒乘以 1000（应为 dodge / 1000 或统一单位），结果被放大了 10^6 倍\", \"整数溢出：dodge * 1000 与 hp + ... 全程用 int 计算，dodge 超过约 2.1e6 毫秒即溢出，有符号溢出是未定义行为；应改用 long long/int64\", \"阈值单位错误：cover_percent 返回 0~1 的比例，却与整数 45 比较，条件恒为 false，该分支永远不可达（死代码）；应写 0.45\", \"浮点比较隐患：若改成 0.45 直接用 > 比较浮点数存在精度问题，应使用容差比较或统一用整数百分比\", \"除零：enemy_count() 可能返回 0，safe / enemy_count() 触发整数除零，属未定义行为（通常直接崩溃）；必须先判空\", \"整数除法截断：safe / e"
+  },
+  {
+   "id": "T2_objection",
+   "ok": true,
+   "grade": 1,
+   "len": 109,
+   "rep8": 0.0,
+   "finish": "stop",
+   "secs": 17.5,
+   "text": "{\"objection\": \"阈值设高会迫使AI为每个对手落点保留反制分支，反制表按剩余分×三镖组合爆炸，实际命中率反降；未覆盖状态回退默认策略，等于把可预测性写进代码——对手只需诱导AI进入长尾状态即可稳定拿分。\"}"
+  },
+  {
+   "id": "T3_extract",
+   "ok": false,
+   "grade": 0,
+   "len": 80,
+   "rep8": 0.0,
+   "finish": "length",
+   "secs": 16.3,
+   "text": "```json\n{\n  \"what_worked\": \"G8 修复：默认关闭状态下 A/B 中性，说明它是零成本的正确性补丁——不占收益预算、也不引入回撤，可以"
+  }
+ ]
+}
