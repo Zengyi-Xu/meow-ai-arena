@@ -1,0 +1,49 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## 审查结果\n\n### A. 可证明的实现错误\n\n未发现可由给定证据确认的硬错误。\n\n---\n\n### B. 功能缺口或偏差\n\n**1. `P.ffa_commit_aim` 开关：跳过提前量后无替代瞄准路径**\n\n- **位置：** `player.cpp:2056-2060`\n- **问题：** 当 `P.ffa_commit_aim > 0` 且目标处于 committed 状态时，整个提前量循环（2057-2060）被跳过。注释（2052-2054）明确指出现有模型对 committed 目标覆盖率严重低估（~31% vs 实测 62-67%），意图是修正瞄准。但跳过循环后，`throw_go` 的赋值逻辑在给定片段之外——若循环是设置 `throw_go = true` 的唯一路径，则此开关反而让 AI 对 committed 目标**完全不出手**，与注释描述的意图相反。\n- **最小反例：** 设 `OODA_FFA_COMMIT_AIM=1`，在 FFA 中等待对手进入 `S_SLASHED` 状态，观察日志中 `DS.w_*` 计数器是否暴涨且 `DS.try_` 无增长。\n- **置信度：** 待验证假设（需要 `throw_go` 赋值的完整上下文）。\n\n**2. `coverage()` 中 `react0=1` 的语义歧义**\n\n- **位置：** `player.cpp:872`\n- **问题：** `react0 == 1` 时 `react = 0`，意味着对手在出手的**同一帧**就开始躲闪。但 `roll()` 中 `op.react` 控制的是\"第几步开始施加 `ex/ey` 速度\"。若 `react = 0` 且 `i = -1`（站立场景），`ex = ey = 0`，对手站着不动——此时 `react = 0` 与 `react = N+1+N` 对站立场景无区别。只有 `i >= 0`（跑动场景）时才有差异。这不是 bug，但 `react0 = 1` 的注释/命名暗示\"极快反应\"，实际只在对手跑动时生效，站立对手完全无效。若调参者据此认为\"1 = 最快反应\"而忽略跑动场景，会得到误导性结论。\n- **最小反例：** 设 `OODA_REACT0=1`，对手站着不动，对比 `react0=0` 和 `react0=1` 的 coverage 输出——应完全一致。\n- **置信度：** 源码事实（`i=-1` 时 `ex/ey` 未赋值，默认 0）。",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797109997,
+  "id": "chatcmpl-19",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 13,
+    "predicted_ms": 11298.382800000001,
+    "predicted_n": 608,
+    "predicted_per_second": 53.813011185990256,
+    "predicted_per_token_ms": 18.582866447368424,
+    "prompt_ms": 7948.394,
+    "prompt_n": 5669,
+    "prompt_per_second": 713.2258415976862,
+    "prompt_per_token_ms": 1.4020804374669253
+  },
+  "usage": {
+    "completion_tokens": 608,
+    "prompt_tokens": 5682,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    },
+    "total_tokens": 6290
+  },
+  "wall_seconds": 19.32,
+  "delegation": {
+    "prompt_file": "qwen_review_checklist.md",
+    "context": [
+      "../player.cpp:480:490",
+      "../player.cpp:675:695",
+      "../player.cpp:865:970",
+      "../player.cpp:1875:1920",
+      "../player.cpp:2040:2060",
+      "sim.cpp:232:242"
+    ],
+    "reasoning": "off",
+    "role": "independent_review_not_acceptance"
+  }
+}

@@ -1,3 +1,10 @@
+#define OODA_VFIX_DEFAULT 2
+#define OODA_PITKICK_DEFAULT 150000
+#define OODA_COVER_DEFAULT 50
+#define OODA_FREE_D_DEFAULT 5000
+#define OODA_COVER_FREE_DEFAULT 50
+#define OODA_FREE_LEAD_DEFAULT 0
+#define OODA_FREE_RECOVERY_DEFAULT 2
 // player.cpp —— OODA 回旋镖 bot（meow-ai-arena 第 11 集）
 //
 // 每步 0.05 秒跑一轮 Boyd OODA 循环：
@@ -13,6 +20,33 @@
 
 #include "dart.hpp"
 // 实验用的编译期默认值（正常构建 = 1/0 = 现有行为；只给"arena 里没法传环境变量"的对照实验改）
+#ifndef OODA_COVER_DEFAULT
+#define OODA_COVER_DEFAULT 60
+#endif
+#ifndef OODA_VFIX_DEFAULT
+#define OODA_VFIX_DEFAULT 0
+#endif
+#ifndef OODA_PITKICK_DEFAULT
+#define OODA_PITKICK_DEFAULT 0
+#endif
+#ifndef OODA_EST_NOW_DEFAULT
+#define OODA_EST_NOW_DEFAULT 0
+#endif
+#ifndef OODA_DASH_THREAT_DEFAULT
+#define OODA_DASH_THREAT_DEFAULT 0
+#endif
+#ifndef OODA_FREE_D_DEFAULT
+#define OODA_FREE_D_DEFAULT 0
+#endif
+#ifndef OODA_COVER_FREE_DEFAULT
+#define OODA_COVER_FREE_DEFAULT 38
+#endif
+#ifndef OODA_FREE_RECOVERY_DEFAULT
+#define OODA_FREE_RECOVERY_DEFAULT 0
+#endif
+#ifndef OODA_FREE_LEAD_DEFAULT
+#define OODA_FREE_LEAD_DEFAULT 0
+#endif
 #ifndef OODA_FFA_LAG_DEFAULT
 #define OODA_FFA_LAG_DEFAULT 0
 #endif
@@ -93,12 +127,36 @@ struct Params {
     int ndir = 12;         // 移动方向数
     int nreact = 8;        // 对手反应的方向数（另加站着）
     int naim = 7;          // 瞄准个数
-    int cover = 60;        // 扔镖要求的覆盖率（百分比，1v1）
+    int cover = OODA_COVER_DEFAULT; // 扔镖要求的覆盖率（百分比，1v1）
+    // v7（结构实验）：对手行为模型"自然延续"权重（0=关，旧行为）。
+    // Astra 源码实测：quality = .44*自然延续 + .29*早反应 + .27*反应躲闪，阈值 0.38；
+    // 旧 coverage 是"9 个方向+4 个冲刺躲闪"的等权最坏情况，等于假设对手一定最优躲闪 → 出手极少。
+    // natw>0 时 coverage = (natw*自然延续命中 + (100-natw)*旧 coverage)/100。
+    int natw = 0;
+    int free_throw_d = OODA_FREE_D_DEFAULT;  // >0：对"自由、手里有镖"的对手也开扔镖窗口（<= 这个距离）。0=旧行为（只有硬直/贴身/空手）
+    int cover_free = OODA_COVER_FREE_DEFAULT;   // free_throw_d>0 时，自由对手的出手门槛（百分比）
+    int free_recovery = OODA_FREE_RECOVERY_DEFAULT; // free_case 中每个推演空手步扣多少覆盖分（0=不计武器经济）
+    int free_lead = OODA_FREE_LEAD_DEFAULT;     // >0：自由对手出手时，瞄准点加"镖飞到你身上"这段的提前量（旧版瞄准等于瞄"现在"，对移动目标必空）
+    int jit = 0;           // 走位随机化幅度（0=关）：同安全度走法之间的 tie-break，打乱对手按速度外推的预判
+    // v7 修复：引擎的移动输入是"方向"（|M|>=1000 才全速），把观察到的速度 vx（mm/步，<=250）直接当
+    // 方向喂进去，推演里的对手只走 1/4 速度。旧代码在 3 处这么做：
+    //   1) 把 base 回放到"现在"（nowX/nowY，用于出手窗口的 dNow）；2) roll() 里对手"保持速度"；
+    //   3) safety() 里"保持速度"那条假设。
+    // vfix=0 旧行为；1=只修 1)；2=全修。
+    int vfix = OODA_VFIX_DEFAULT;
+    // v7：被人踢进坑/塌陷区的风险。踢中会滑行 12 步约 2.8 米，只看最后停哪：停点在坑上就出局。
+    // pitkick = 每条走法"2 步后位置若被空手对手踢飞、落点不可站"的扣分（0=关）。
+    int pitkick = OODA_PITKICK_DEFAULT;
+    int pitkick_d = 2600;  // 空手对手在这个距离内才当成"能踢到我"
+    // v7：近距出手门槛。贴身（<2.5 米）镖 2~3 步就到，对面几乎躲不掉，可以用更低的覆盖率门槛；
+    // 否则只能等硬直窗口。cover_close=0 关（旧行为固定用 cover）。
+    int cover_close = 0;
+    int cover_close_d = 2500;
     int cover_ffa = 35;    // 四人局：抢人头更值钱，门槛低一点
     bool counter = true;   // 躲闪时考虑对手在任意时刻朝我扔
     bool steer = true;     // 带着回程镖拐弯
     bool punish = true;    // 抓硬直
-    bool dash = true;      // 会冲刺
+    bool dash = true;      // 会冲刺      // 会冲刺
     bool predict = true;   // 用"DELAY 步以前的世界 + 我做过的动作"推演；false = 把观察当成现在
     int pref = 4800;       // 都有镖时想保持的距离（实测 4.5~5.5 米比 3.5 米更能躲开强队的 4 米镖）
     int pref_ffa = 5200;   // 四人局站远一点，少挨第三方冷镖
@@ -136,6 +194,7 @@ struct Params {
     // -1 = 旧模型（完美拦截，所有躲法在推演里都一样死 → 走位只剩"对齐目标"，所以总是走直线）。
     // >=0 = 按 0..aim_lead 的提前量轮流假设（k 随出手时机轮换，不增加推演量）。
     int aim_lead = -1;
+    int pre_fix = 0;       // 1 = 额外提前一拍；旧 throw_pre-1 已与实际出镖/飞行时间轴一致
     int est_gate = 0;     // 教师预测位置只在"对手最近抖动大"时使用（0=总是用）
     int dash_pen = 25000;      // 走位时"冲刺有冷却、锁死 8 步"的固定扣分（越大越少冲刺；300 局：25000 比 2500 高 +2.7 点，Astra 24.2%→30.0%）
     bool team = true;      // 照顾队友
@@ -143,6 +202,7 @@ struct Params {
     bool block = true;     // 规则开了格挡时会挡
     int block_thr = 25000; // 站着不死时，格挡定价 V 到这个分才挡（调低 = 更愿意挡）
     long long budget = 7000;  // 每步大约最多推演多少个 Game::step（超过就不再看新的候选；4v4 实测单步最多约 8 毫秒）
+    int commit_kick = 0;   // 1 = 格挡也用真实近战链检查承诺后的踢击/落坑风险（Qwen 实验开关，默认关）
     bool intercept = true; // 躲不开时朝飞来的镖扔镖，把它撞下来（镖撞镖，第三版）
     bool passive = false;  // 只为了拦镖才扔（从不主动扔镖；对照用的"消极打法"）
     bool kickstun = true;  // 踢：把"踢中、对手进入被踢硬直"也算成功（之后捡镖补刀）
@@ -152,6 +212,7 @@ struct Params {
     int mel_far = 6000;    // 对手在这么近时才考虑近身威胁
     int near_dart = 3000;  // 地上的镖离主人这么近，算他马上又有镖
     int recall_far = 6500; // 拿着镖的对手在这么近时不开始召回
+    int recall_mode = 0;   // 1 = 硬直对手不再静态阻止召回；2 = 所有召回只由安全推演把关
     bool nokick = false;   // 空手时不去踢拿着镖、没在硬直的对手（被踢落坑新规则下关掉：踢中能打断出手、硬直 12 步，推演判断安全就踢；对旧版 1v1 228:154）
     bool nokick_multi = true;  // 四人局、4v4 用的 nokick（多人局里冲上去踢有镖的人，会被第三个人收拾）
     bool kickstun_any = false;  // 空手踢：镖不在地上（飞着、召回中）时也把踢中算成功
@@ -162,6 +223,8 @@ struct Params {
     // DEATHTRACE 证据（64 局 arena，25 例死亡）：16/25 例死亡前搜索认为安全（sv=curH+1），因为模型以为
     // "看到镖再躲总能躲开"；而实际飞行 1–5 步 < 观察延迟 4 步。dodge_lag = throw_pre + delay ≈ 6 才是现实。
     int counter_dodge_lag = 1;
+    int actual_dodge = 0;  // 1 = 绑定实际出手和真实观察延迟；其他值保留旧逻辑
+    int dash_threat = OODA_DASH_THREAT_DEFAULT; // 1 = 在安全评估中加入“横向冲刺换位后再投镖”的软风险
     // 四人局专用：>0 时用这个躲闪时机（0 = 沿用 counter_dodge_lag）
     int ffa_dodge_lag = OODA_FFA_LAG_DEFAULT;
     // 四人局专用：1 = "近距离朝我扔的镖"在躲闪来不及时算硬死亡（不只是软风险）
@@ -222,6 +285,7 @@ struct Params {
     int blkpen = 0;       // 对手能站着挡下这一镖时，覆盖率打几折（百分比扣减）
     bool selfblk = true;   // 躲闪推演里把"原地等着格挡"也当成一种躲法
     int use_teacher = 1;  // 1 = 用教师模型预测对手 5 步后的位置来瞄
+    int est_now = OODA_EST_NOW_DEFAULT; // 1=回溯走位+瞄准；2=回溯走位；3=回溯瞄准；4=回溯:教师=3:1的走位估计
     int throw_err = 0;      // 对手"外推误差"（毫米，指数平均）超过这个就不扔；0 = 关（本轮实验：250/120）
     // 统计学习：命中率模型（850 镖回放，5 个对手，按局分组交叉验证 AUC 0.80）。
     // 特征：距离、对手速度、最近转向、最近 8 帧航向变化、40 帧平均航向变化/速度、对手状态、镖状态。
@@ -295,6 +359,20 @@ struct Core {
     static i64 sind(i64 a) { return Game::isin_face(a); }
     static bool armed_soon(i64 st) { return st == D_HAND || st == D_BACK || st == D_CALL || st == D_RISE; }
     static bool committed(const Player& q) { return q.st != S_FREE && q.st != S_DEAD; }
+    // 把"(vx,vy) mm/步"换算成引擎的移动输入方向（|M|/1000 * run_v = 实际速度），vfix=0 时原样返回（旧行为）
+    void vel_in(i64 vx, i64 vy, i64& ox, i64& oy) const {
+        if (!P.vfix) { ox = vx; oy = vy; return; }
+        const i64 rv = imax(i64(1), gi ? gi->cfg.run_v : i64(250));
+        const i64 s = 1000 / rv;  // 250 -> 4
+        ox = vx * s;
+        oy = vy * s;
+    }
+    static u64 mix64(u64 h) {
+        h ^= h >> 33; h *= 0xff51afd7ed558ccdULL;
+        h ^= h >> 33; h *= 0xc4ceb9fe1a85ec53ULL;
+        h ^= h >> 33; return h;
+    }
+    u64 jseed = 0;  // 本局走位随机种子（由出生点决定，局内固定、双方不可预知）
     static bool dbg_on(i64 t) {
         static const char* e = std::getenv("PRO_DEBUG");
         return e && std::atoll(e) == t;
@@ -342,6 +420,9 @@ struct Core {
         long long acc_throw = 0;   // 采纳的扔镖
         long long blk_try = 0, blk_acc = 0, blk_skip = 0;
         long long work_sum = 0, bud_sum = 0, nsteps = 0;
+        long long recall_opp = 0, recall_static = 0, recall_commit = 0;
+        long long mv_gen[4] = {}, mv_eval[4] = {}, mv_bud[4] = {}, mv_bad[4] = {};
+        long long atk_gen[3] = {}, atk_eval[3] = {}, atk_bud[3] = {}, atk_other[3] = {};
         long long stun_steps = 0, slash_steps = 0, throw_steps = 0;
         long long last_blk_t = -1000;
         long long died_after_blk = 0;
@@ -352,11 +433,20 @@ struct Core {
                          "STATS t=%lld seat=%d md=%d open=%lld win=%lld pass=%lld aim=%lld model=%lld wall=%lld "
                          "rng=%lld try=%lld rcov=%lld rsafe=%lld rsoft=%lld rbud=%lld acc=%lld "
                          "blk=%lld/%lld bskip=%lld diedblk=%lld stun=%lld slash=%lld thr=%lld "
-                         "work=%lld bud=%lld steps=%lld\n",
+                         "work=%lld bud=%lld steps=%lld rco=%lld rcs=%lld rcc=%lld\n",
                          t, seat, md, open, win, w_passive, w_aim, w_model, w_wall, w_range, try_,
                          rej_cover, rej_safe, rej_soft, rej_bud, acc_throw, blk_acc, blk_try, blk_skip,
                          died_after_blk, stun_steps, slash_steps, throw_steps,
-                         nsteps ? work_sum / nsteps : 0, nsteps ? bud_sum / nsteps : 0, nsteps);
+                         nsteps ? work_sum / nsteps : 0, nsteps ? bud_sum / nsteps : 0, nsteps,
+                         recall_opp, recall_static, recall_commit);
+            static const char* mn[4] = {"path", "dir", "stand", "dash"};
+            static const char* an[3] = {"melee", "dashml", "throw"};
+            for (int k = 0; k < 4; ++k)
+                std::fprintf(stderr, "COV t=%lld seat=%d md=%d kind=%s gen=%lld eval=%lld bud=%lld bad=%lld\n",
+                             t, seat, md, mn[k], mv_gen[k], mv_eval[k], mv_bud[k], mv_bad[k]);
+            for (int k = 0; k < 3; ++k)
+                std::fprintf(stderr, "COV t=%lld seat=%d md=%d kind=%s gen=%lld eval=%lld bud=%lld other=%lld\n",
+                             t, seat, md, an[k], atk_gen[k], atk_eval[k], atk_bud[k], atk_other[k]);
         }
     };
     mutable DStats DS;
@@ -413,7 +503,7 @@ struct Core {
     }
     i64 flown(int k) const { return flown_tab[imin(63, imax(0, k))]; }
 
-    struct Res { int my_death = -1; int foe_death = -1; int foe_stun = -1; bool mate_hit = false; bool invalid = false; };
+    struct Res { int my_death = -1; int foe_death = -1; int foe_stun = -1; int empty_steps = 0; bool mate_hit = false; bool invalid = false; };
     struct Plan {
         Action first;          // 现在这一步
         i64 mx = 0, my = 0;    // 之后的移动
@@ -422,7 +512,8 @@ struct Core {
         i64 dodge = 0;
         int then_at = -1;      // 冲刺突进：从现在起第几步朝目标 then_who（推演里他当时的位置）近战
         int then_who = -1;
-        bool blk = false;      // 从 dodge_at 起原地等着，镖飞进挥砍范围就挥砍格挡
+        bool blk = false;      // 普通计划在 dodge_at 后格挡；real_dodge 计划等到实际出手可见后格挡
+        bool real_dodge = false;
         int cs_who = -1;       // 从 dodge_at 起，这个人进了挥砍范围就先砍他
     };
     struct Opp {
@@ -469,7 +560,7 @@ struct Core {
         return false;
     }
 
-    Action my_act(const Plan& pl, int s) const {  // s = 推演起点起的步数
+    Action my_act(const Plan& pl, int s, int seen_dodge = -1) const {  // s = 推演起点起的步数
         if (s < N) return past[s];
         const int q = s - N;
         Action a;
@@ -479,7 +570,15 @@ struct Core {
             a.mx = pl.mx;
             a.my = pl.my;
         }
-        if (pl.dodge_at >= 0 && q >= pl.dodge_at) {
+        if (pl.real_dodge) {
+            if (seen_dodge >= 0 && s >= seen_dodge) {
+                a = Action();
+                if (!pl.blk) {
+                    a.mx = cosd(pl.dodge);
+                    a.my = sind(pl.dodge);
+                }
+            }
+        } else if (pl.dodge_at >= 0 && q >= pl.dodge_at) {
             a = Action();
             if (!pl.blk) {
                 a.mx = cosd(pl.dodge);
@@ -494,6 +593,7 @@ struct Core {
         Action acts[MAXP];
         Res r;
         bool fired = false;  // 推演里的对手已经按假设扔过镖
+        int seen_dodge = -1;
         bool dashed = false; // 推演里的对手已经按假设冲刺闪避过
         bool mate_alive[MAXP];
         for (int k = 0; k < g.n; ++k) mate_alive[k] = g.p[k].alive && k != me && g.p[k].team == g.p[me].team;
@@ -505,7 +605,7 @@ struct Core {
                 const Player& Q = g.p[k];
                 if (!Q.alive) continue;
                 if (k == me) {
-                    a = my_act(pl, s);
+                    a = my_act(pl, s, seen_dodge);
                     if (pl.then_at >= 0 && s - N == pl.then_at && pl.then_who >= 0 && (g.p[me].st == S_FREE || (cf.dash_slash && g.p[me].st == S_DASH))) {
                         const Player& T = g.p[pl.then_who];
                         a = Action();
@@ -513,7 +613,8 @@ struct Core {
                         a.ax = T.x + T.vx - g.p[me].x;
                         a.ay = T.y + T.vy - g.p[me].y;
                     }
-                    if (pl.blk && cf.block && s - N >= pl.dodge_at && g.p[me].st == S_FREE && g.d[me].st == D_HAND) block_act(g, me, -1, a);
+                    const bool dodge_now = pl.real_dodge ? (seen_dodge >= 0 && s >= seen_dodge) : (s - N >= pl.dodge_at);
+                    if (pl.blk && cf.block && dodge_now && g.p[me].st == S_FREE && g.d[me].st == D_HAND) block_act(g, me, -1, a);
                     if (pl.cs_who >= 0 && s - N >= pl.dodge_at && g.p[me].st == S_FREE && g.p[pl.cs_who].alive) {
                         const Player& T = g.p[pl.cs_who];
                         const i64 reach = g.d[me].st == D_HAND ? cf.slash_reach : cf.kick_reach;
@@ -551,8 +652,8 @@ struct Core {
                 }
                 if (k == op.who) {
                     if (s < op.react) {
-                        a.mx = Q.vx;
-                        a.my = Q.vy;
+                        if (P.vfix >= 2) { i64 ax, ay; vel_in(Q.vx, Q.vy, ax, ay); a.mx = ax; a.my = ay; }
+                        else { a.mx = Q.vx; a.my = Q.vy; }
                     } else if (s < op.react + op.run) {
                         a.mx = op.ex;
                         a.my = op.ey;
@@ -565,15 +666,16 @@ struct Core {
                     }
                     if (op.atk >= 0 && s >= op.atk && !fired && (P.lateatk || s == op.atk) && Q.st == S_FREE && g.d[k].st == D_HAND) {
                         fired = true;
+                        seen_dodge = s + 1 + int(cf.delay);
                         i64 px = g.p[me].x, py = g.p[me].y;
                         if (op.tx && op.lead >= 0) {
                             // 现实模型：瞄"出手后第 lead 步"我在哪（lead 0~3），不是完美拦截
-                            const i64 pre = cf.throw_pre - 1;
+                            const i64 pre = cf.throw_pre - 1 + P.pre_fix;
                             const size_t at2 = size_t(imin(i64(op.tx->size()) - 1, s + pre + op.lead));
                             px = (*op.tx)[at2];
                             py = (*op.ty)[at2];
                         } else if (op.tx) {
-                            const i64 pre = cf.throw_pre - 1;
+                            const i64 pre = cf.throw_pre - 1 + P.pre_fix;
                             for (int kk = 1; kk < 40; ++kk) {
                                 const size_t at = size_t(imin(i64(op.tx->size()) - 1, s + pre + kk));
                                 px = (*op.tx)[at];
@@ -588,11 +690,17 @@ struct Core {
                     }
                     continue;
                 }
-                a.mx = Q.vx;
-                a.my = Q.vy;
+                if (P.vfix >= 2) { i64 ax, ay; vel_in(Q.vx, Q.vy, ax, ay); a.mx = ax; a.my = ay; }
+                else { a.mx = Q.vx; a.my = Q.vy; }
+            }
+            if (op.dash && std::getenv("OODA_HYP_TRACE")) {
+                std::fprintf(stderr, "HYP s=%d who=%d st=%lld timer=%lld cd=%lld act=%lld\n",
+                             s, op.who, (long long)g.p[op.who].st, (long long)g.p[op.who].timer,
+                             (long long)g.p[op.who].cd, (long long)acts[op.who].act);
             }
             g.step(acts);
             ++work;
+            if (s >= N && g.p[me].alive && g.d[me].st != D_HAND) ++r.empty_steps;
             if (!g.p[me].alive && r.my_death < 0) {
                 if (s < N) {  // 这个假设和"我现在还活着"矛盾：作废
                     r.invalid = true;
@@ -663,6 +771,11 @@ struct Core {
                     const i64 a = iatan2(Me.y - E.y, Me.x - E.x) + i * 9000;
                     op.ex = cosd(a);
                     op.ey = sind(a);
+                } else if (P.vfix >= 2) {
+                    i64 ax, ay;
+                    vel_in(E.vx, E.vy, ax, ay);
+                    op.ex = ax;
+                    op.ey = ay;
                 } else {
                     op.ex = E.vx;
                     op.ey = E.vy;
@@ -684,7 +797,8 @@ struct Core {
                         Plan q = pl;
                         q.dodge = dd == 0 ? la + 9000 : dd == 1 ? la - 9000 : la;
                         q.blk = dd == 3;
-                        q.dodge_at = imax(free_at, at + clag);  // 我要等到出手后 throw_pre+延迟 步才能在观察里看到镖
+                        q.dodge_at = imax(free_at, at + clag);  // 旧模型的预防性躲闪；real_dodge=1 时改由实际出手可见时刻驱动
+                        q.real_dodge = (P.actual_dodge == 1);
                         Opp op;
                         op.who = who;
                         op.react = 0;
@@ -704,9 +818,39 @@ struct Core {
                         if (c_hard) worst = imin(worst, bestd);  // 躲闪来不及 → 当硬死亡（四人局开关）
                     }
                 }
+                if (P.dash_threat == 1 && soft && cf.mode == M_DUEL && E.cd == 0) {
+                    const int at = imax(1, int(E.timer) + 1);
+                    for (int side : {-1, 1}) {
+                        int bestd = -1;
+                        const int ndd = (P.selfblk && cf.block && have_now) ? 4 : 3;
+                        for (int dd = 0; dd < ndd; ++dd) {
+                            Plan q = pl;
+                            q.dodge = dd == 0 ? la + 9000 : dd == 1 ? la - 9000 : la;
+                            q.blk = dd == 3;
+                            q.dodge_at = imax(free_at, at + clag);
+                            q.real_dodge = (P.actual_dodge == 1);
+                            Opp op;
+                            op.who = who;
+                            op.react = 0;
+                            op.run = 8;
+                            op.ex = cosd(la + side * 9000);
+                            op.ey = sind(la + side * 9000);
+                            op.atk = at;
+                            op.lead = (P.aim_lead >= 0) ? 0 : -1;
+                            op.dash = true;
+                            op.tx = &tx;
+                            op.ty = &ty;
+                            const Res r = roll(q, op, H);
+                            if (r.invalid) { bestd = H + 1; break; }
+                            bestd = imax(bestd, r.my_death < 0 ? H + 1 : r.my_death);
+                            if (bestd > H) break;
+                        }
+                        if (bestd <= H && soft) ++*soft;
+                    }
+                }
             }
             // 近身威胁：他（从推演起点或 N 步后起）直接冲上来砍 / 踢（能冲刺就冲刺接近战），我看到后跑开或先砍他
-            if (use_counter && P.mel_w > 0 && E.alive && E.st != S_STUN && ilen(E.x - Me.x, E.y - Me.y) < P.mel_far) {
+            if ((use_counter && P.mel_w > 0 || P.commit_kick == 1) && E.alive && E.st != S_STUN && ilen(E.x - Me.x, E.y - Me.y) < P.mel_far) {
                 if (!have_traj) {
                     traj(pl, H + 40, tx, ty, free_at);
                     have_traj = true;
@@ -735,6 +879,22 @@ struct Core {
                         if (bestd > H) break;
                     }
                     if (bestd <= H && soft) *soft += P.mel_w;
+                    if (P.commit_kick == 1 && pl.first.act == A_MELEE) {
+                        // commit_kick：格挡/近战承诺不可撤回，评估 pl 自身在该进攻时机下的死亡，
+                        // 不能被"换个躲闪方向能活"的 imax 聚合掩盖（否则格挡候选仍会通过否决）。
+                        // 只作用于近战承诺候选：对全部候选开会把常见近身局面过度判死（A/B -8.1pt）。
+                        Plan q = pl;
+                        q.dodge_at = imax(free_at, at + 1);
+                        Opp op;
+                        op.who = who;
+                        op.react = 0;
+                        op.ex = E.vx;
+                        op.ey = E.vy;
+                        op.run = at;
+                        op.mel = at;
+                        const Res r = roll(q, op, H);
+                        if (!r.invalid && r.my_death >= 0) worst = imin(worst, r.my_death);
+                    }
                 }
             }
         }
@@ -742,7 +902,7 @@ struct Core {
     }
 
     // 出手的覆盖率：对手看到后（DELAY+1 步后，或硬直结束后）往 nreact 个方向跑或站着，有几成会被打死
-    int coverage(const Plan& pl, int who, bool& mate_risk, bool stun_ok = false) const {
+    int coverage(const Plan& pl, int who, bool& mate_risk, bool stun_ok = false, int* empty = nullptr) const {
         const Player& E = base.p[who];
         // v4：扔镖评分里对手"开始躲"的时刻。旧模型等他看到（N+1+N 步后）；实测强队会提前闪，
         // 折中档（一半延迟）对 Astra 稳定 +9pt（两组独立种子 600 局配对）。
@@ -754,6 +914,7 @@ struct Core {
         if (gi && gi->cfg.mode != M_DUEL && !(gi->cfg.mode == M_FFA && P.ffa_react0 > 0)) react = N + 1 + N;  // 四人局默认保持旧模型；ffa_react0>0 时沿用上面的档位
         if (committed(E) && E.st != S_RECALL) react = imax(react, int(E.timer) + 1 + P.ffa_commit_lag);
         int hit = 0, tot = 0;
+        long long empty_sum = 0;
         mate_risk = false;
         for (int i = -1; i < P.nreact; ++i) {
             Opp op;
@@ -767,6 +928,7 @@ struct Core {
             }
             const Res r = roll(pl, op, curH + 8);
             ++tot;
+            if (!r.invalid) empty_sum += r.empty_steps;
             if ((r.foe_death >= 0 || (stun_ok && r.foe_stun >= 0)) && r.my_death < 0) ++hit;
             if (r.mate_hit) mate_risk = true;
         }
@@ -795,6 +957,7 @@ struct Core {
                     op.ey = E.vy;
                     const Res r = roll(pl, op, curH + 8);
                     ++tot;
+                    if (!r.invalid) empty_sum += r.empty_steps;
                     if ((r.foe_death >= 0 || (stun_ok && r.foe_stun >= 0)) && r.my_death < 0) ++hit;
                     if (r.mate_hit) mate_risk = true;
                 }
@@ -817,11 +980,23 @@ struct Core {
                 op.ey = sind(da);
                 const Res r = roll(pl, op, curH + 8);
                 ++tot;
+                if (!r.invalid) empty_sum += r.empty_steps;
                 if ((r.foe_death >= 0 || (stun_ok && r.foe_stun >= 0)) && r.my_death < 0) ++hit;
                 if (r.mate_hit) mate_risk = true;
             }
         }
+        if (empty) *empty = tot ? int(empty_sum / tot) : 0;
         int c = hit * 100 / tot;
+        // v7：自然延续假设——对手按当前速度继续走（不躲）。Astra 的实测模型里这条占 0.44 权重，
+        // 是它出手量的主来源。旧 coverage 里每个方向都是"全速最优躲闪"，对自由对手几乎不可能命中。
+        if (P.natw > 0 && pl.first.act == A_THROW) {
+            Opp op;
+            op.who = who;
+            op.react = curH + 8;  // 整个视野都保持当前速度
+            const Res r = roll(pl, op, curH + 8);
+            const int nat = ((r.foe_death >= 0 || (stun_ok && r.foe_stun >= 0)) && r.my_death < 0) ? 100 : 0;
+            c = (P.natw * nat + (100 - P.natw) * c) / 100;
+        }
         // 对手站着等、镖飞近了挥砍格挡：挡得住就打折扣
         if (c > 0 && pen_of(who) > 0 && gi->cfg.block && pl.first.act == A_THROW && base.d[who].st == D_HAND) {
             Opp op;
@@ -1022,6 +1197,12 @@ struct Core {
 
     Action think(const Obs& o) {
         const GameInfo& G = *gi;
+        if (P.jit > 0 && jseed == 0) {
+            u64 h = 0x9E3779B97F4A7C15ULL;
+            for (int k = 0; k < G.n; ++k) h = mix64(h ^ (u64(G.spx[k]) * 0x9E3779B1ULL) ^ (u64(G.spy[k]) * 0x85EBCA6BULL));
+            h = mix64(h ^ u64(G.seat) * 0x2545F4914F6CDD1DULL);
+            jseed = h | 1;
+        }
         const Config& cf = G.cfg;
         curH = (cf.mode == M_FFA && P.ffa_H > 0) ? P.ffa_H : int(P.H);  // 四人局可用单独的推演步数
         const Player& Me = o.me();
@@ -1115,15 +1296,23 @@ struct Core {
                 tchOk = true;
             }
         }
-        // 对手现在大概在哪：教师预测优先，退回"按速度往前推 N 步"
+        // 对手现在大概在哪：可按整份世界回溯，或由教师预测/按旧速度外推
+        i64 nowX[MAXP] = {}, nowY[MAXP] = {}, nowST[MAXP] = {}, nowDart[MAXP] = {};
         auto est = [&](int k, i64& x, i64& y) {
+            if (P.est_now == 4) {
+                const i64 ox = tchOk && k == 1 - me ? tchX : base.p[k].x + base.p[k].vx * N;
+                const i64 oy = tchOk && k == 1 - me ? tchY : base.p[k].y + base.p[k].vy * N;
+                x = (3 * nowX[k] + ox) / 4;
+                y = (3 * nowY[k] + oy) / 4;
+                return;
+            }
+            if (P.est_now == 1 || P.est_now == 2) { x = nowX[k]; y = nowY[k]; return; }
             if (tchOk && k == 1 - me) { x = tchX; y = tchY; return; }
             x = base.p[k].x + base.p[k].vx * N;
             y = base.p[k].y + base.p[k].vy * N;
         };
         // 把 base（N 步前）按"我真实做过的动作 + 对手保持速度"推到现在，得到对手此刻的状态：
         // 出手时机要按"现在"判断，而不是按 4 步前的旧状态（旧状态里他在硬直，现在早就恢复了）。
-        i64 nowX[MAXP] = {}, nowY[MAXP] = {}, nowST[MAXP] = {}, nowDart[MAXP] = {};
         {
             Game gn = base;
             Action acts[MAXP];
@@ -1132,7 +1321,12 @@ struct Core {
                     acts[k] = Action();
                     if (!gn.p[k].alive) continue;
                     if (k == me) acts[k] = past[s];
-                    else { acts[k].mx = gn.p[k].vx; acts[k].my = gn.p[k].vy; }
+                    else {
+                        i64 ax, ay;
+                        vel_in(gn.p[k].vx, gn.p[k].vy, ax, ay);
+                        acts[k].mx = ax;
+                        acts[k].my = ay;
+                    }
                 }
                 gn.step(acts);
                 ++work;
@@ -1142,6 +1336,30 @@ struct Core {
                 nowY[k] = gn.p[k].y;
                 nowST[k] = gn.p[k].st;
                 nowDart[k] = gn.d[k].st;
+            }
+            static const bool belief_on = [] {
+                const char* e = std::getenv("OODA_BELIEF");
+                return e && *e && std::atoll(e) != 0;
+            }();
+            if (belief_on && o.n == 2) {
+                const int k = 1 - me;
+                i64 ex = 0, ey = 0;
+                est(k, ex, ey);
+                std::fprintf(stderr,
+                             "BELIEF t=%lld seat=%d who=%d vis=%d base_x=%lld base_y=%lld est_x=%lld est_y=%lld now_x=%lld now_y=%lld self_x=%lld self_y=%lld true_self_x=%lld true_self_y=%lld now_st=%lld now_timer=%lld now_cd=%lld now_dst=%lld now_dx=%lld now_dy=%lld now_dvx=%lld now_dvy=%lld now_dage=%lld teacher=%d\n",
+                             (long long)o.t, me, k, int(o.p[k].vis), (long long)base.p[k].x,
+                             (long long)base.p[k].y, (long long)ex, (long long)ey, (long long)nowX[k],
+                             (long long)nowY[k], (long long)gn.p[me].x, (long long)gn.p[me].y,
+                             (long long)Me.x, (long long)Me.y, (long long)gn.p[k].st,
+                             (long long)gn.p[k].timer, (long long)gn.p[k].cd, (long long)gn.d[k].st,
+                             (long long)gn.d[k].x, (long long)gn.d[k].y, (long long)gn.d[k].vx,
+                             (long long)gn.d[k].vy, (long long)gn.d[k].age, int(tchOk));
+                std::fprintf(stderr,
+                             "FORECAST t=%lld seat=%d who=%d vis=%d ex=%lld ey=%lld nx=%lld ny=%lld evx=%lld evy=%lld nvx=%lld nvy=%lld pre=%lld\n",
+                             (long long)o.t, me, k, int(o.p[k].vis), (long long)ex, (long long)ey,
+                             (long long)nowX[k], (long long)nowY[k], (long long)base.p[k].vx,
+                             (long long)base.p[k].vy, (long long)gn.p[k].vx, (long long)gn.p[k].vy,
+                             (long long)cf.throw_pre);
             }
         }
         // 他手里有镖，或者马上能拿到（镖在飞回去、或落在他身边）
@@ -1293,7 +1511,12 @@ struct Core {
                         acts[k] = Action();
                         if (!g.p[k].alive) continue;
                         if (k == me) acts[k] = s < N ? past[s] : Action();
-                        else { acts[k].mx = g.p[k].vx; acts[k].my = g.p[k].vy; }
+                        else {
+                            i64 ax, ay;
+                            vel_in(g.p[k].vx, g.p[k].vy, ax, ay);
+                            acts[k].mx = ax;
+                            acts[k].my = ay;
+                        }
                     }
                     g.step(acts);
                     ++work;
@@ -1463,11 +1686,23 @@ struct Core {
         // —— 3. 召回
         // 有拿着镖（或镖正飞回去）的对手离得不远：不开始召回（站 12 步是活靶子）
         bool recall_danger = false;
+        bool recall_commit_only = true;
         for (int who : foes) {
             i64 ex, ey;
             est(who, ex, ey);
-            if (foe_armed(who) && ilen(ex - Me.x, ey - Me.y) < P.recall_far) recall_danger = true;
+            if (foe_armed(who) && ilen(ex - Me.x, ey - Me.y) < P.recall_far) {
+                recall_danger = true;
+                if (nowST[who] == S_FREE || nowST[who] == S_DASH) recall_commit_only = false;
+            }
         }
+        if (stats_on() && free && md.st == D_GROUND && want_recall) {
+            ++DS.recall_opp;
+            if (recall_danger) {
+                ++DS.recall_static;
+                if (recall_commit_only) ++DS.recall_commit;
+            }
+        }
+        if ((P.recall_mode == 1 && recall_commit_only) || P.recall_mode == 2) recall_danger = false;
         if (cf.recall && (Me.st == S_RECALL || (free && md.st == D_GROUND && want_recall && !recall_danger))) {
             Plan pl;
             pl.first.act = A_RECALL;
@@ -1505,8 +1740,35 @@ struct Core {
         i64 bests = -(1LL << 60);
         Action pick;
         int move_sv = 0, move_soft = 0;
-        for (const C& c : cs) {
-            if (work > bud * 6 / 10 && bests > -(1LL << 60)) break;  // 走法最多用六成工作量
+        // v7：附近有没有"空手、能动"的对手（他能踢我，踢中就滑 2.8 米，落坑就死）
+        int kickFoe = -1;
+        i64 kickDist = (1LL << 60);
+        if (P.pitkick > 0) {
+            for (int k : foes) {
+                if (!base.p[k].alive) continue;
+                if (nowDart[k] == D_HAND) continue;                       // 他有镖：用砍的，另算
+                if (!(nowST[k] == S_FREE || nowST[k] == S_DASH)) continue;  // 硬直/蓄势中踢不出来
+                const i64 dd = ilen(nowX[k] - Me.x, nowY[k] - Me.y);
+                if (dd < P.pitkick_d && dd < kickDist) { kickFoe = k; kickDist = dd; }
+            }
+        }
+        if (stats_on())
+            for (size_t gi = 0; gi < cs.size(); ++gi) {
+                const int gk = cs[gi].dash ? 3 : (gi == 0 ? 0 : (gi == size_t(P.ndir + 1) ? 2 : 1));
+                ++DS.mv_gen[gk];
+            }
+        for (size_t ci = 0; ci < cs.size(); ++ci) {
+            const C& c = cs[ci];
+            const int ck = c.dash ? 3 : (ci == 0 ? 0 : (ci == size_t(P.ndir + 1) ? 2 : 1));
+            if (work > bud * 6 / 10 && bests > -(1LL << 60)) {
+                if (stats_on())
+                    for (size_t cj = ci; cj < cs.size(); ++cj) {
+                        const C& rest = cs[cj];
+                        const int rk = rest.dash ? 3 : (cj == 0 ? 0 : (cj == size_t(P.ndir + 1) ? 2 : 1));
+                        ++DS.mv_bud[rk];
+                    }
+                break;
+            }
             Plan pl;
             if (c.dash) {
                 pl.first.act = A_DASH;
@@ -1517,7 +1779,10 @@ struct Core {
                 // 落点要站得住（冲刺不判落坑，但停下来那一刻要在地上）
                 i64 ux, uy;
                 scale_to(c.mx, c.my, dash_len, ux, uy);
-                if (!standable(G, Me.x + ux, Me.y + uy, o.t + dpre(cf) + cf.dash_t + 4)) continue;
+                if (!standable(G, Me.x + ux, Me.y + uy, o.t + dpre(cf) + cf.dash_t + 4)) {
+                    if (stats_on()) ++DS.mv_bad[ck];
+                    continue;
+                }
             } else {
                 pl.first.mx = c.mx;
                 pl.first.my = c.my;
@@ -1527,6 +1792,7 @@ struct Core {
             pl.hold = 8;
             bool mh = false;
             int sf = 0;
+            if (stats_on()) ++DS.mv_eval[ck];
             const int sv = safety(pl, foes, true, &mh, &sf);
             i64 sc = i64(sv) * 100000 - i64(sf) * soft_w;
             if (mh && P.team && dart_flying(md.st)) sc -= 250000;
@@ -1622,6 +1888,30 @@ struct Core {
                 const i64 px = Me.x + c.mx * 1500 / L1, py = Me.y + c.my * 1500 / L1;
                 if (!standable(G, px, py, o.t + 20)) sc -= 1500;
             }
+            // v7：被踢进坑风险——按这条走法 2 步后的位置，若被空手对手朝"他→我"方向踢，
+            // 滑 12 步 ~2.8 米后的停点（= 我的位置 + 2.8 米 * 单位(我-他)）不可站，就重罚。
+            if (P.pitkick > 0 && kickFoe >= 0) {
+                i64 px = Me.x, py = Me.y;
+                if (c.dash) {
+                    i64 ux, uy;
+                    scale_to(c.mx, c.my, dash_len, ux, uy);
+                    px += ux; py += uy;
+                } else if (c.mx || c.my) {
+                    i64 ux, uy;
+                    scale_to(c.mx, c.my, cf.run_v * 2, ux, uy);
+                    px += ux; py += uy;
+                }
+                const i64 rx = px - nowX[kickFoe], ry = py - nowY[kickFoe];
+                const i64 rl = ilen(rx, ry);
+                if (rl > 0) {
+                    const i64 lx = px + rx * 2800 / rl, ly = py + ry * 2800 / rl;
+                    if (!standable(G, lx, ly, o.t + 14)) sc -= P.pitkick;
+                }
+            }
+            if (P.jit > 0) {
+                const u64 h = mix64(jseed ^ (u64(o.t) << 24) ^ (u64(c.mx) * 0x9E3779B1ULL) ^ (u64(c.my) * 0x85EBCA6BULL));
+                sc += i64(h % u64(2 * P.jit + 1)) - P.jit;
+            }
             if (dbg_on(o.t)) std::fprintf(stderr, "t %lld me %d cand mx %lld my %lld dash %d sv %d sc %lld\n", o.t, me, c.mx, c.my, int(c.dash), sv, sc);
             if (sc > bests) {
                 bests = sc;
@@ -1658,19 +1948,37 @@ struct Core {
                                         (nowST[who] == S_FREE || nowST[who] == S_DASH);
                 int dbg_c = -1;      // OODA_WHY：这个目标最好的覆盖率
                 bool dbg_mr = false;
-                auto consider = [&](const Action& a, int need, bool stun_ok = false) {
+                auto consider = [&](const Action& a, int need, bool stun_ok = false, bool recovery_penalty = false) {
+                    const int ak = a.act == A_THROW ? 2 : 0;
+                    if (stats_on()) ++DS.atk_gen[ak];
                     if (a.act == A_THROW) ++DS.try_;
-                    if (nokick && a.act == A_MELEE) return;
-                    if (work > bud) { if (a.act == A_THROW) ++DS.rej_bud; return; }
-                    if (P.team && !mates.empty()) {  // 镖的去程线上、挥砍范围里有队友：不出手
-                        if (a.act == A_THROW && mate_near_line(a.ax, a.ay, cf.range, cf.body_r + cf.dart_r + 900)) return;
-                        if (a.act == A_MELEE && mate_near_line(a.ax, a.ay, cf.slash_reach, 1300)) return;
+                    if (nokick && a.act == A_MELEE) {
+                        if (stats_on()) ++DS.atk_other[ak];
+                        return;
                     }
+                    if (work > bud) {
+                        if (a.act == A_THROW) ++DS.rej_bud;
+                        if (stats_on()) ++DS.atk_bud[ak];
+                        return;
+                    }
+                    if (P.team && !mates.empty()) {  // 镖的去程线上、挥砍范围里有队友：不出手
+                        if (a.act == A_THROW && mate_near_line(a.ax, a.ay, cf.range, cf.body_r + cf.dart_r + 900)) {
+                            if (stats_on()) ++DS.atk_other[ak];
+                            return;
+                        }
+                        if (a.act == A_MELEE && mate_near_line(a.ax, a.ay, cf.slash_reach, 1300)) {
+                            if (stats_on()) ++DS.atk_other[ak];
+                            return;
+                        }
+                    }
+                    if (stats_on()) ++DS.atk_eval[ak];
                     Plan pl;
                     pl.first = a;
                     pl.hold = 0;
                     bool mr = false;
-                    const int c = coverage(pl, who, mr, stun_ok);
+                    int empty = 0;
+                    int c = coverage(pl, who, mr, stun_ok, &empty);
+                    if (recovery_penalty) c = imax(0, c - empty * P.free_recovery);
                     if (a.act == A_THROW && c > dbg_c) {
                         dbg_c = c;
                         dbg_mr = mr;
@@ -1712,7 +2020,10 @@ struct Core {
                 const bool dml_deny = (P.dashml_unarmed && foeCanKick) || (P.dashml_armed && foe_armed(who) &&
                                       (P.dashml_armed >= 2 || E.st == S_FREE || E.timer <= dpre(cf) + cf.dash_t + 2));
                 const bool dml_ok = cf.mode != M_FFA || ffa_eg || (P.ffa_dashml == 1) || (P.ffa_dashml >= 2 && commitNow);
-                if (free && dml_ok && !nokick && !dml_deny && work <= bud && P.dash && Me.cd == 0 && d > 1500 && d < cf.dash_v * cf.dash_t + 1800 && !wall_between(G.M(), Me.x, Me.y, ex, ey)) {
+                const bool dash_chain_wanted = free && dml_ok && !nokick && !dml_deny && P.dash && Me.cd == 0 &&
+                                               d > 1500 && d < cf.dash_v * cf.dash_t + 1800 && !wall_between(G.M(), Me.x, Me.y, ex, ey);
+                if (dash_chain_wanted && work > bud && stats_on()) { ++DS.atk_gen[1]; ++DS.atk_bud[1]; }
+                if (dash_chain_wanted && work <= bud) {
                     const i64 lead = dpre(cf) + cf.dash_t;
                     Action a;
                     a.act = A_DASH;
@@ -1722,7 +2033,13 @@ struct Core {
                     scale_to(a.ax, a.ay, cf.dash_v * cf.dash_t + 300, ux, uy);
                     if (standable(G, Me.x + ux, Me.y + uy, o.t + dpre(cf) + cf.dash_t + 2)) {
                         const int tend = int(dpre(cf) + cf.dash_t + cf.dash_post);
-                        for (int ta = cf.dash_slash ? int(imax(1, dpre(cf))) : tend; ta <= tend && work <= bud; ++ta) {
+                        for (int ta = cf.dash_slash ? int(imax(1, dpre(cf))) : tend; ta <= tend; ++ta) {
+                            if (stats_on()) ++DS.atk_gen[1];
+                            if (work > bud) {
+                                if (stats_on()) ++DS.atk_bud[1];
+                                break;
+                            }
+                            if (stats_on()) ++DS.atk_eval[1];
                             Plan pl;
                             pl.first = a;
                             pl.hold = 0;
@@ -1745,8 +2062,10 @@ struct Core {
                 // 对手在召回（12 步站定，动不了）：这是白送的靶子。以前把 RECALL 排除在外，
                 // 结果挡下他的镖、他站桩召回时，我们一次都没扔过（108 局里挡后 30 步击杀 = 0）。
                 const bool punish0 = P.punish && commitNow && nowST[who] != S_RECALL;
-                const bool inWindow = punish0 || dNow <= P.throw_close || (noDartNow && dNow <= P.throw_cb_max) ||
+                bool inWindow = punish0 || dNow <= P.throw_close || (noDartNow && dNow <= P.throw_cb_max) ||
                                       (cf.mode == M_FFA && P.ffa_throw_far > 0 && dNow <= P.ffa_throw_far);
+                const bool free_case = !inWindow && P.free_throw_d > 0 && dNow <= P.free_throw_d;
+                inWindow = inWindow || free_case;
                 // 简单自适应：他最近好不好打？（外推误差小 = 好打；硬直/召回里动不了 = 好打）
                 const bool aimable = P.throw_err <= 0 || pred_err[who] <= P.throw_err ||
                                      nowST[who] == S_STUN || nowST[who] == S_RECALL;
@@ -1787,7 +2106,7 @@ struct Core {
                     const bool tgt_committed = committed(E) && E.st != S_RECALL;
                     if (!(P.ffa_commit_aim > 0 && tgt_committed)) {
                         for (int k = 1; k <= 30; ++k) {
-                            const i64 ts = cf.throw_pre - 1 + k;
+                            const i64 ts = cf.throw_pre - 1 + k + P.pre_fix;
                             const i64 px = ex + E.vx * ts, py = ey + E.vy * ts;
                             if (ilen(px - Me.x, py - Me.y) <= flown(k)) {
                                 lx = px;
@@ -1796,13 +2115,26 @@ struct Core {
                             }
                         }
                     }
-                    if (P.use_teacher && int(cf.mode) == 0 && o.n == 2 && who == 1 - me && o.p[who].vis) {
+                    bool used_teacher = false;
+                    if ((P.est_now == 0 || P.est_now == 2 || P.est_now == 4) && P.use_teacher && int(cf.mode) == 0 && o.n == 2 && who == 1 - me && o.p[who].vis) {
                         double out[10];
                         if (teacher_predict(o, out)) {
                             const int kk = dNow > 3000 ? 5 : 4;
                             lx = o.p[who].x + i64(out[2 * (kk - 1)] * 250.0);
                             ly = o.p[who].y + i64(out[2 * (kk - 1) + 1] * 250.0);
+                            used_teacher = true;
                         }
+                    }
+                    if (P.pre_fix && used_teacher) {
+                        lx += E.vx;
+                        ly += E.vy;
+                    }
+                    // 教师给的是"现在/一步后"的位置；对会跑的对手，镖要飞 T 步才到，必须再加 T*速度 的提前量
+                    if (P.free_lead > 0 && free_case && used_teacher) {
+                        int T = 1;
+                        while (T < 40 && flown(T) < dNow) ++T;
+                        lx += E.vx * T;
+                        ly += E.vy * T;
                     }
                     const i64 ba = iatan2(ly - Me.y, lx - Me.x);
                     static const int offs[9] = {0, 400, -400, 900, -900, 1500, -1500, 2200, -2200};
@@ -1811,11 +2143,13 @@ struct Core {
                         a.act = A_THROW;
                         a.ax = cosd(ba + offs[i]);
                         a.ay = sind(ba + offs[i]);
-                        why = punish ? "THROW_PUNISH" : (noDartNow ? "THROW_UNARMED" : "THROW_CLOSE");
+                        why = punish ? "THROW_PUNISH" : (noDartNow ? "THROW_UNARMED" : (free_case ? "THROW_FREE" : "THROW_CLOSE"));
+                        const int close_need = (P.cover_close > 0 && dNow <= P.cover_close_d) ? P.cover_close : cover_now;
                         const int need_now = punish ? 35
+                                             : (free_case ? P.cover_free
                                              : (safe_farm ? imin(cover_now, P.ffa_safe_farm_cover)
-                                                          : (noDartNow && P.ffa_cover_unarmed > 0 ? imin(cover_now, P.ffa_cover_unarmed) : cover_now));
-                        consider(a, need_now);
+                                                          : (noDartNow && P.ffa_cover_unarmed > 0 ? imin(cover_now, P.ffa_cover_unarmed) : close_need)));
+                        consider(a, need_now, false, free_case && P.free_recovery > 0);
                     }
                     if (why_on()) {
                     std::fprintf(stderr,

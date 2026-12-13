@@ -1,0 +1,24 @@
+../results/duel-20261212/dodge_probe.cpp:5:5: error: redefinition of 'int main()'
+    5 | int main() {
+      |     ^~~~
+In file included from ../results/duel-20261212/../../player.cpp:14,
+                 from ../results/duel-20261212/dodge_probe.cpp:1:
+../../workspace/dart.hpp:2307:9: note: 'int main()' previously defined here
+ 2307 |     int main() { return dart::run_bot<BotType>(); }
+      |         ^~~~
+../results/duel-20261212/../../player.cpp:2048:1: note: in expansion of macro 'DART_MAIN'
+ 2048 | DART_MAIN(Bot)
+      | ^~~~~~~~~
+../results/duel-20261212/dodge_probe.cpp: In function 'int main()':
+../results/duel-20261212/dodge_probe.cpp:6:5: error: 'ooda' has not been declared
+    6 |     ooda::Core core;
+      |     ^~~~
+../results/duel-20261212/dodge_probe.cpp:7:5: error: 'core' was not declared in this scope
+    7 |     core.N = 4;
+      |     ^~~~
+../results/duel-20261212/dodge_probe.cpp:8:5: error: 'ooda' has not been declared
+    8 |     ooda::Core::Plan plan;
+      |     ^~~~
+../results/duel-20261212/dodge_probe.cpp:9:5: error: 'plan' was not declared in this scope
+    9 |     plan.hold = 8;
+      |     ^~~~

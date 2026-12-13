@@ -1,0 +1,7 @@
+1v1：player_v7 对 claude-fable-5.2-player，38 局（地图 icefloes 轮流；每张图每个种子两人各坐 0 号一次；种子 11001..11019 决定出生点抖动），并行 2
+合计 38 局：player_v7 胜 24，claude-fable-5.2-player 胜 12，平 2（到时限都活着 0，同时出局 2）；平均局长 13.0 秒
+  player_v7      胜  24 负  12 平   2  出局方式 [存活 24 被镖 8 被砍 5 落坑 1]  平均每局 扔 0.3  砍 1.2  踢 0.1  冲刺 0.3  召回 0.0  击杀 0.63
+                 无故障  单步 CPU 最多 3.983 ms（第 0 步最多 38.2 ms）
+  claude-fable-5.2-player 胜  12 负  24 平   2  出局方式 [存活 12 被镖 8 被砍 15 落坑 3]  平均每局 扔 1.1  砍 0.2  踢 0.4  冲刺 3.0  召回 0.3  击杀 0.37
+                 无故障  单步 CPU 最多 0.694 ms（第 0 步最多 23.3 ms）
+程序的标准错误输出：D:\kimi_workspace\AI-games\arena006\_worktrees\ooda-duel\boomerang\workspace\replays\duel-1212-220643-7204\stderr\g<局号>_p<座位号>.txt

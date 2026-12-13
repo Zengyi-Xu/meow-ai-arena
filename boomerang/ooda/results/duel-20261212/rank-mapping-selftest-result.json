@@ -1,0 +1,116 @@
+{
+  "candidate": "ooda",
+  "config": "ooda",
+  "games_added": 2736,
+  "official_games": 17784,
+  "sources": [
+    {
+      "path": "../results/duel-20261212/rank-mapping-selftest.json",
+      "sim_sha256": "selftest",
+      "env": {}
+    }
+  ],
+  "bootstraps": 0,
+  "ranking": [
+    "astra",
+    "fable",
+    "sol",
+    "opus",
+    "hydrogen",
+    "carbon",
+    "glm",
+    "grok",
+    "deepseek",
+    "kimi",
+    "ooda",
+    "qwen",
+    "mimo",
+    "doubao"
+  ],
+  "players": {
+    "astra": {
+      "duel_rating": 351.3386938451197,
+      "duel_ci95": null,
+      "rank": 1,
+      "rank_ci95": null
+    },
+    "sol": {
+      "duel_rating": 85.5347215782259,
+      "duel_ci95": null,
+      "rank": 3,
+      "rank_ci95": null
+    },
+    "fable": {
+      "duel_rating": 146.17069236689807,
+      "duel_ci95": null,
+      "rank": 2,
+      "rank_ci95": null
+    },
+    "opus": {
+      "duel_rating": 85.14278547777779,
+      "duel_ci95": null,
+      "rank": 4,
+      "rank_ci95": null
+    },
+    "carbon": {
+      "duel_rating": 40.52879029300391,
+      "duel_ci95": null,
+      "rank": 6,
+      "rank_ci95": null
+    },
+    "hydrogen": {
+      "duel_rating": 56.13384500597073,
+      "duel_ci95": null,
+      "rank": 5,
+      "rank_ci95": null
+    },
+    "grok": {
+      "duel_rating": 8.999526536526204,
+      "duel_ci95": null,
+      "rank": 8,
+      "rank_ci95": null
+    },
+    "deepseek": {
+      "duel_rating": -28.19639234056017,
+      "duel_ci95": null,
+      "rank": 9,
+      "rank_ci95": null
+    },
+    "kimi": {
+      "duel_rating": -78.23871163949734,
+      "duel_ci95": null,
+      "rank": 10,
+      "rank_ci95": null
+    },
+    "qwen": {
+      "duel_rating": -93.25775665798845,
+      "duel_ci95": null,
+      "rank": 12,
+      "rank_ci95": null
+    },
+    "glm": {
+      "duel_rating": 21.77797668543404,
+      "duel_ci95": null,
+      "rank": 7,
+      "rank_ci95": null
+    },
+    "mimo": {
+      "duel_rating": -198.88777666276619,
+      "duel_ci95": null,
+      "rank": 13,
+      "rank_ci95": null
+    },
+    "doubao": {
+      "duel_rating": -318.80768284864683,
+      "duel_ci95": null,
+      "rank": 14,
+      "rank_ci95": null
+    },
+    "ooda": {
+      "duel_rating": -78.23871163949734,
+      "duel_ci95": null,
+      "rank": 11,
+      "rank_ci95": null
+    }
+  }
+}

@@ -1,0 +1,7 @@
+1v1：player_v7 对 gpt-6.2-astra-player，38 局（地图 icefloes 轮流；每张图每个种子两人各坐 0 号一次；种子 11001..11019 决定出生点抖动），并行 2
+合计 38 局：player_v7 胜 31，gpt-6.2-astra-player 胜 7，平 0（到时限都活着 0，同时出局 0）；平均局长 14.2 秒
+  player_v7      胜  31 负   7 平   0  出局方式 [存活 31 被镖 3 被砍 1 落坑 3]  平均每局 扔 0.8  砍 1.8  踢 0.1  冲刺 0.1  召回 0.0  击杀 0.82
+                 无故障  单步 CPU 最多 3.847 ms（第 0 步最多 39.0 ms）
+  gpt-6.2-astra-player 胜   7 负  31 平   0  出局方式 [存活 7 被镖 25 被砍 6 落坑 0]  平均每局 扔 1.5  砍 0.1  踢 0.2  冲刺 2.3  召回 2.6  击杀 0.18
+                 无故障  单步 CPU 最多 1.182 ms（第 0 步最多 58.2 ms）
+程序的标准错误输出：D:\kimi_workspace\AI-games\arena006\_worktrees\ooda-duel\boomerang\workspace\replays\duel-1212-220611-43608\stderr\g<局号>_p<座位号>.txt

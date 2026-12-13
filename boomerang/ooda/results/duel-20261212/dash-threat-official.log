@@ -1,0 +1,12 @@
+# 1140 games/config x 3 configs = 3420 runs
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.3%   54.6% |   57.9    80.0    64.9    66.2 
+dash           68.8%   55.3% |   62.1    76.8    67.1    69.3 
+blenddash      70.3%   47.6% |   66.4    78.5    64.7    71.5 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  dash         delta  +1.0pt  base_only 156 cfg_only 167  p=0.5780
+  blenddash    delta  +0.4pt  base_only 219 cfg_only 223  p=0.8866
+
+wrote ../results/duel-20261212/dash-threat-official.json

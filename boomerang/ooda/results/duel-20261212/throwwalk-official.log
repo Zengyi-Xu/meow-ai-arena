@@ -1,0 +1,10 @@
+# 1140 games/config x 2 configs = 2280 runs
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.3%   54.6% |   57.9    80.0    64.9    66.2 
+throwwalk      66.0%   55.5% |   55.0    77.4    64.5    67.1 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  throwwalk    delta  -1.1pt  base_only  90 cfg_only  77  p=0.3531
+
+wrote ../results/duel-20261212/throwwalk-official.json

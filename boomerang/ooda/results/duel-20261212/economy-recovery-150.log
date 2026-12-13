@@ -1,0 +1,19 @@
+base       ALL     n= 50 score= 58.0 deaths=0.42 empty=  18.7 throw=0.92 recall=0.40
+base       astra   n= 10 score= 30.0 deaths=0.70 empty=  16.6 throw=0.80 recall=0.30
+base       fable   n= 10 score= 80.0 deaths=0.20 empty=   9.6 throw=0.50 recall=0.00
+base       opus    n= 10 score= 90.0 deaths=0.10 empty=  31.6 throw=1.50 recall=0.90
+base       sol     n= 10 score= 50.0 deaths=0.50 empty=   4.7 throw=0.70 recall=0.10
+base       carbon  n= 10 score= 40.0 deaths=0.60 empty=  31.0 throw=1.10 recall=0.70
+free       ALL     n= 50 score= 54.0 deaths=0.46 empty=  36.1 throw=1.24 recall=0.78
+free       astra   n= 10 score= 40.0 deaths=0.60 empty=  50.8 throw=1.30 recall=1.10
+free       fable   n= 10 score= 50.0 deaths=0.50 empty=  40.2 throw=1.10 recall=1.10
+free       opus    n= 10 score= 70.0 deaths=0.30 empty=  38.4 throw=1.30 recall=0.80
+free       sol     n= 10 score= 70.0 deaths=0.30 empty=   9.5 throw=1.10 recall=0.10
+free       carbon  n= 10 score= 40.0 deaths=0.60 empty=  41.7 throw=1.40 recall=0.80
+recover    ALL     n= 50 score= 60.0 deaths=0.40 empty=  20.3 throw=0.98 recall=0.38
+recover    astra   n= 10 score= 30.0 deaths=0.70 empty=  17.0 throw=0.90 recall=0.30
+recover    fable   n= 10 score= 80.0 deaths=0.20 empty=   6.4 throw=0.50 recall=0.00
+recover    opus    n= 10 score= 90.0 deaths=0.10 empty=  29.9 throw=1.20 recall=0.60
+recover    sol     n= 10 score= 50.0 deaths=0.50 empty=   4.7 throw=0.70 recall=0.10
+recover    carbon  n= 10 score= 50.0 deaths=0.50 empty=  43.5 throw=1.60 recall=0.90
+wrote ../results/duel-20261212/economy-recovery-150.json

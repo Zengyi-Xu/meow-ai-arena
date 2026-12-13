@@ -1,0 +1,26 @@
+# 2964 games/config x 2 configs = 5928 runs
+# grouped progress 20/312
+# grouped progress 40/312
+# grouped progress 60/312
+# grouped progress 80/312
+# grouped progress 100/312
+# grouped progress 120/312
+# grouped progress 140/312
+# grouped progress 160/312
+# grouped progress 180/312
+# grouped progress 200/312
+# grouped progress 220/312
+# grouped progress 240/312
+# grouped progress 260/312
+# grouped progress 280/312
+# grouped progress 300/312
+# grouped progress 312/312
+
+config         field   astra |   fable    opus     sol  carbon hydroge    grok     glm deepsee    kimi    qwen    mimo  doubao
+v7             75.1%   54.2% |   57.9    80.0    64.9    66.7    71.3    88.6    60.7    78.5    74.3    70.2    96.3    91.9 
+recover        76.4%   54.6% |   61.0    80.7    66.7    65.8    74.6    89.9    61.2    78.3    74.8    75.7    96.3    91.9 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  recover      delta  +1.3pt  base_only  35 cfg_only  75  p=0.0002
+
+wrote ../results/duel-20261212/recover-full-roster.json

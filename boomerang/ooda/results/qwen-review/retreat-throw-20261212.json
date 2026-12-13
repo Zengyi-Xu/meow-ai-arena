@@ -1,0 +1,45 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# 审查报告\n\n## A. 可证明的实现错误\n\n### 错误 1：`foeArmedNow` 语义反转\n\n- **位置：** `player.cpp:1889`\n- **问题：** `nowDart[who] == D_HAND` 表示对手**空手**（镖在手中），但变量命名为 `foeArmedNow`（\"对手武装\"）。紧接着 1890 行用 `!foeArmedNow` 作为\"对手空手\"的条件来判定 `foeCanKick`，逻辑恰好**反了**：\n  - 对手空手时 `foeArmedNow = true`，`!foeArmedNow = false` → `foeCanKick = false`（本应为 true）\n  - 对手持镖时 `foeArmedNow = false`，`!foeArmedNow = true` → `foeCanKick` 可能为 true（本应为 false）\n- **最小反例：** 对手空手、处于 S_FREE 状态，`foeCanKick` 应为 true 却得到 false；反之对手持镖时反而被判为可踢。用 `OODA_DASH` 开关 + 空手对手跑一局，观察 `foeCanKick` 相关分支是否始终不触发。\n- **置信度：** 源码事实（`D_HAND` 在 dart 枚举中通常表示\"镖在手中/空手\"，与 `foe_armed` 函数在 1888 行的用法互逆可交叉验证）。\n\n---\n\n## B. 功能缺口或偏差\n\n### 缺口 1：`nokick` 仅拦截 `A_MELEE`，未拦截 `A_KICK`\n\n- **位置：** `player.cpp:1898`\n- **问题：** `nokick` 开关的设计意图是\"空手时不上去踢/近战\"，但 `consider` 内只检查 `a.act == A_MELEE`。若候选生成器会产出 `A_KICK` 类型的 Action，该动作会绕过 `nokick` 守卫直接参与评估。\n- **验证方式：** 在 `consider` 入口打印所有 `a.act` 值，确认是否存在 `A_KICK`；若存在且 `nokick=true` 时仍被评估，则守卫失效。\n- **置信度：** 待验证假设（需确认候选生成器是否会产出 `A_KICK`）。\n\n### 缺口 2：`throw_walk` 的 `pl.hold = 8` 为硬编码魔数\n\n- **位置：** `player.cpp:1927`\n- **问题：** 投掷时 `pl.hold = 8` 写死，不随 `throw_walk` 模式（1 vs 2）或距离变化。若引擎帧率、镖速或地图尺寸变化，8 帧的\"走一步再投\"可能不够或过多，导致投掷时实际位置与 `coverage` 预测位置不一致，使覆盖率计算失效。\n- **置信度：** 待验证假设（需确认引擎中 8 帧对应的实际位移是否始终覆盖一个有效投掷距离）。",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797109061,
+  "id": "chatcmpl-13",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 13,
+    "predicted_ms": 12757.031500000001,
+    "predicted_n": 698,
+    "predicted_per_second": 54.714923295439064,
+    "predicted_per_token_ms": 18.2765494269341,
+    "prompt_ms": 4093.8437,
+    "prompt_n": 2140,
+    "prompt_per_second": 522.7361269312748,
+    "prompt_per_token_ms": 1.9130110747663551
+  },
+  "usage": {
+    "completion_tokens": 698,
+    "prompt_tokens": 2153,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    },
+    "total_tokens": 2851
+  },
+  "wall_seconds": 16.89,
+  "delegation": {
+    "prompt_file": "qwen_review_checklist.md",
+    "context": [
+      "../player.cpp:1885:1935",
+      "sim.cpp:265:278"
+    ],
+    "reasoning": "off",
+    "role": "independent_review_not_acceptance"
+  }
+}

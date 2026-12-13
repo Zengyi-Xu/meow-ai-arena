@@ -1,0 +1,61 @@
+{
+ "jobs": 48,
+ "seeds": "11001-11002",
+ "opps": [
+  "astra",
+  "opus"
+ ],
+ "configs": [
+  {
+   "name": "v7",
+   "env": {
+    "OODA_VFIX": "2",
+    "OODA_PITKICK": "150000",
+    "OODA_COVER": "50"
+   }
+  },
+  {
+   "name": "estnow",
+   "env": {
+    "OODA_VFIX": "2",
+    "OODA_PITKICK": "150000",
+    "OODA_COVER": "50",
+    "OODA_EST_NOW": "1"
+   }
+  }
+ ],
+ "summary": {
+  "v7": {
+   "astra": {
+    "w": 10,
+    "d": 0,
+    "l": 14,
+    "s": 10.0,
+    "n": 24
+   },
+   "opus": {
+    "w": 20,
+    "d": 0,
+    "l": 4,
+    "s": 20.0,
+    "n": 24
+   }
+  },
+  "estnow": {
+   "astra": {
+    "w": 8,
+    "d": 1,
+    "l": 15,
+    "s": 8.5,
+    "n": 24
+   },
+   "opus": {
+    "w": 15,
+    "d": 0,
+    "l": 9,
+    "s": 15.0,
+    "n": 24
+   }
+  }
+ }
+}

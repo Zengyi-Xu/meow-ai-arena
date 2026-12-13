@@ -1,0 +1,116 @@
+{
+ "jobs": 4,
+ "seeds": "11001",
+ "opps": [
+  "astra",
+  "opus"
+ ],
+ "sim": "D:\\kimi_workspace\\AI-games\\arena006\\_worktrees\\ooda-duel\\boomerang\\ooda\\oracle\\sim_hires.exe",
+ "sim_sha256": "bf0dc2e296ff53499a63a422d4f01cff3c5e88a7883c32571d6d6456b38d9fdb",
+ "configs": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "v7",
+   "env": {
+    "OODA_VFIX": "2",
+    "OODA_PITKICK": "150000",
+    "OODA_COVER": "50"
+   }
+  }
+ ],
+ "schedule": [
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11001,
+   "seat": 1
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 11001,
+   "seat": 0
+  },
+  {
+   "opponent": "opus",
+   "map": "twinlakes.txt",
+   "seed": 11001,
+   "seat": 1
+  }
+ ],
+ "results": {
+  "base": [
+   1,
+   1,
+   0,
+   1
+  ],
+  "v7": [
+   1,
+   0,
+   0,
+   1
+  ]
+ },
+ "paired_by_opponent": {
+  "v7": {
+   "astra": {
+    "n": 2,
+    "delta": -0.5,
+    "base_only": 1,
+    "cfg_only": 0,
+    "p": 1.0
+   },
+   "opus": {
+    "n": 2,
+    "delta": 0.0,
+    "base_only": 0,
+    "cfg_only": 0,
+    "p": 1.0
+   }
+  }
+ },
+ "summary": {
+  "base": {
+   "astra": {
+    "w": 1,
+    "d": 0,
+    "l": 1,
+    "s": 1.0,
+    "n": 2
+   },
+   "opus": {
+    "w": 2,
+    "d": 0,
+    "l": 0,
+    "s": 2.0,
+    "n": 2
+   }
+  },
+  "v7": {
+   "astra": {
+    "w": 0,
+    "d": 0,
+    "l": 2,
+    "s": 0.0,
+    "n": 2
+   },
+   "opus": {
+    "w": 2,
+    "d": 0,
+    "l": 0,
+    "s": 2.0,
+    "n": 2
+   }
+  }
+ }
+}

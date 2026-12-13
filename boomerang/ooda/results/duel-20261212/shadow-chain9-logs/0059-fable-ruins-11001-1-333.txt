@@ -1,0 +1,15 @@
+SHADOW seed=11001 t=285 seat=1 x=12400 y=4922 st=0 dst=0 fx=8018 fy=5224 fvx=250 fvy=0 fst=0 ftimer=0 fvis=1 fdst=0 bx=8018 by=5224 bst=0 bdst=0 actual=0 amx=-150 amy=328 aax=0 aay=0 teacher=1 tmx=383 tmy=924 tax=-1000 tay=-21 work=6391
+SHADOW seed=11001 t=286 seat=1 x=12400 y=5004 st=0 dst=0 fx=8018 fy=5224 fvx=0 fvy=0 fst=0 ftimer=0 fvis=1 fdst=0 bx=8018 by=5224 bst=0 bdst=0 actual=0 amx=-150 amy=746 aax=0 aay=0 teacher=1 tmx=-383 tmy=924 tax=-999 tay=40 work=6057
+SHADOW seed=11001 t=325 seat=1 x=9974 y=6272 st=0 dst=0 fx=5720 fy=5287 fvx=125 fvy=217 fst=0 ftimer=0 fvis=1 fdst=0 bx=5720 by=5287 bst=0 bdst=0 actual=0 amx=476 amy=-2355 aax=0 aay=0 teacher=1 tmx=383 tmy=-924 tax=-989 tay=146 work=5751
+FORCED seed=11001 t=327 action=0
+FORCED seed=11001 t=328 action=0
+FORCED seed=11001 t=329 action=0
+FORCED seed=11001 t=330 action=0
+SHADOW seed=11001 t=331 seat=1 x=10178 y=5185 st=0 dst=0 fx=5770 fy=5944 fvx=117 fvy=152 fst=0 ftimer=0 fvis=1 fdst=0 bx=5770 by=5944 bst=0 bdst=0 actual=0 amx=234 amy=2392 aax=0 aay=0 teacher=1 tmx=924 tmy=-383 tax=-957 tay=290 work=5763
+FORCED seed=11001 t=331 action=1
+FORCED seed=11001 t=332 action=0
+FORCED seed=11001 t=333 action=0
+FORCED seed=11001 t=334 action=0
+FORCED seed=11001 t=335 action=3
+DEATH seed=11001 t=366 seat=1 rel=1 cause=2 killer=1
+GAME seed=11001 winner=1 steps=366 mykill=1 foekill=0

@@ -1,0 +1,121 @@
+{
+  "candidate": "ooda",
+  "config": "blend",
+  "games_added": 1140,
+  "official_games": 17784,
+  "sources": [
+    {
+      "path": "../results/duel-20261212/blend-official.json",
+      "sim_sha256": "c7053d76dad819b76a7d9e4dfc373ef764d1d34f45ae92ea9579d88c4fe5b1c9",
+      "env": {
+        "OODA_VFIX": "2",
+        "OODA_PITKICK": "150000",
+        "OODA_COVER": "50",
+        "OODA_EST_NOW": "4"
+      }
+    }
+  ],
+  "bootstraps": 0,
+  "ranking": [
+    "astra",
+    "ooda",
+    "fable",
+    "sol",
+    "opus",
+    "hydrogen",
+    "carbon",
+    "glm",
+    "grok",
+    "deepseek",
+    "kimi",
+    "qwen",
+    "mimo",
+    "doubao"
+  ],
+  "players": {
+    "astra": {
+      "duel_rating": 311.4187762880406,
+      "duel_ci95": null,
+      "rank": 1,
+      "rank_ci95": null
+    },
+    "sol": {
+      "duel_rating": 68.4113726622797,
+      "duel_ci95": null,
+      "rank": 4,
+      "rank_ci95": null
+    },
+    "fable": {
+      "duel_rating": 123.87061804436311,
+      "duel_ci95": null,
+      "rank": 3,
+      "rank_ci95": null
+    },
+    "opus": {
+      "duel_rating": 59.7489287087337,
+      "duel_ci95": null,
+      "rank": 5,
+      "rank_ci95": null
+    },
+    "carbon": {
+      "duel_rating": 21.482916395044224,
+      "duel_ci95": null,
+      "rank": 7,
+      "rank_ci95": null
+    },
+    "hydrogen": {
+      "duel_rating": 32.56369531459035,
+      "duel_ci95": null,
+      "rank": 6,
+      "rank_ci95": null
+    },
+    "grok": {
+      "duel_rating": -13.91572675448821,
+      "duel_ci95": null,
+      "rank": 9,
+      "rank_ci95": null
+    },
+    "deepseek": {
+      "duel_rating": -52.05107020258517,
+      "duel_ci95": null,
+      "rank": 10,
+      "rank_ci95": null
+    },
+    "kimi": {
+      "duel_rating": -102.45622556059863,
+      "duel_ci95": null,
+      "rank": 11,
+      "rank_ci95": null
+    },
+    "qwen": {
+      "duel_rating": -116.35153187544292,
+      "duel_ci95": null,
+      "rank": 12,
+      "rank_ci95": null
+    },
+    "glm": {
+      "duel_rating": -1.55752021344972,
+      "duel_ci95": null,
+      "rank": 8,
+      "rank_ci95": null
+    },
+    "mimo": {
+      "duel_rating": -230.47876532022013,
+      "duel_ci95": null,
+      "rank": 13,
+      "rank_ci95": null
+    },
+    "doubao": {
+      "duel_rating": -348.5236131264213,
+      "duel_ci95": null,
+      "rank": 14,
+      "rank_ci95": null
+    },
+    "ooda": {
+      "duel_rating": 247.8381456401543,
+      "duel_ci95": null,
+      "rank": 2,
+      "rank_ci95": null
+    }
+  }
+}

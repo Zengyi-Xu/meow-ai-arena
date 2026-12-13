@@ -1,0 +1,20 @@
+
+BUDGET 7000, games=300
+path    generated=   49340 evaluated=   49340 budget_skip=       0 skip_rate=  0.00%
+dir     generated=  592080 evaluated=  564550 budget_skip=   27530 skip_rate=  4.65%
+stand   generated=   49340 evaluated=   26461 budget_skip=   22879 skip_rate= 46.37%
+dash    generated=  411948 evaluated=   63739 budget_skip=  300861 skip_rate= 73.03%
+melee   generated=     433 evaluated=     433 budget_skip=       0 skip_rate=  0.00%
+dashml  generated=   15701 evaluated=   15701 budget_skip=       0 skip_rate=  0.00%
+throw   generated=   10948 evaluated=   10941 budget_skip=       7 skip_rate=  0.06%
+
+BUDGET 14000, games=300
+path    generated=   48200 evaluated=   48200 budget_skip=       0 skip_rate=  0.00%
+dir     generated=  578400 evaluated=  578400 budget_skip=       0 skip_rate=  0.00%
+stand   generated=   48200 evaluated=   48200 budget_skip=       0 skip_rate=  0.00%
+dash    generated=  401148 evaluated=  245009 budget_skip=     855 skip_rate=  0.21%
+melee   generated=     481 evaluated=     481 budget_skip=       0 skip_rate=  0.00%
+dashml  generated=   14665 evaluated=   14665 budget_skip=       0 skip_rate=  0.00%
+throw   generated=    9940 evaluated=    9940 budget_skip=       0 skip_rate=  0.00%
+
+wrote ../results/duel-20261212/coverage/budget-dose-600.json

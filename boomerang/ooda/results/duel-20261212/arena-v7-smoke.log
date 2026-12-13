@@ -1,0 +1,7 @@
+1v1：player_v7 对 gpt-6.2-astra-player，2 局（地图 twinlakes 轮流；每张图每个种子两人各坐 0 号一次；种子 11001..11001 决定出生点抖动），并行 2
+合计 2 局：player_v7 胜 0，gpt-6.2-astra-player 胜 2，平 0（到时限都活着 0，同时出局 0）；平均局长 18.4 秒
+  player_v7      胜   0 负   2 平   0  出局方式 [存活 0 被镖 1 被砍 0 落坑 1]  平均每局 扔 0.0  砍 3.5  踢 0.0  冲刺 0.0  召回 0.0  击杀 0.00
+                 无故障  单步 CPU 最多 3.038 ms（第 0 步最多 23.1 ms）
+  gpt-6.2-astra-player 胜   2 负   0 平   0  出局方式 [存活 2 被镖 0 被砍 0 落坑 0]  平均每局 扔 2.5  砍 0.0  踢 1.0  冲刺 3.5  召回 4.0  击杀 1.00
+                 无故障  单步 CPU 最多 0.843 ms（第 0 步最多 24.3 ms）
+程序的标准错误输出：D:\kimi_workspace\AI-games\arena006\_worktrees\ooda-duel\boomerang\workspace\replays\duel-1212-220545-39284\stderr\g<局号>_p<座位号>.txt

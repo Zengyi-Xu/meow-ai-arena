@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "import sys, json, math\nfrom collections import defaultdict\n\ndef p95(s):\n    s = sorted(s)\n    return s[math.ceil(0.95 * len(s)) - 1] if s else 0.0\n\ndef stats(vals):\n    if not vals:\n        return {\"mean\": 0.0, \"median\": 0.0, \"p95\": 0.0, \"max\": 0.0}\n    s = sorted(vals)\n    n = len(s)\n    mid = n // 2\n    return {\n        \"mean\": sum(s) / n,\n        \"median\": (s[mid] if n % 2 else (s[mid - 1] + s[mid]) / 2),\n        \"p95\": s[math.ceil(0.95 * n) - 1],\n        \"max\": s[-1]\n    }\n\ndef dist(x1, y1, x2, y2):\n    return math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2)\n\ndef main():\n    truths = {}\n    beliefs = []\n    for line in sys.stdin:\n        line = line.strip()\n        if not line:\n            continue\n        parts = line.split()\n        if parts[0] == \"BEGIN\":\n            for p in parts[1:]:\n                if p.startswith(\"seed=\"):\n                    pass\n        elif parts[0] == \"TRUE\":\n            d = {parts[i].split(\"=\")[0]: int(parts[i].split(\"=\")[1]) for i in range(1, len(parts))}\n            key = (d[\"t\"], d[\"seat\"], d[\"who\"])\n            truths[key] = d\n        elif parts[0] == \"BELIEF\":\n            d = {parts[i].split(\"=\")[0]: int(parts[i].split(\"=\")[1]) for i in range(1, len(parts))}\n            key = (d[\"t\"], d[\"seat\"], d[\"who\"])\n            if key not in truths:\n                raise ValueError(f\"No matching TRUE for {key}\")\n            d[\"_true\"] = truths[key]\n            beliefs.append(d)\n\n    groups = {\n        \"all\": [], \"teacher_0\": [], \"teacher_1\": [],\n        \"early\": [], \"late\": []\n    }\n\n    for b in beliefs:\n        t = b[\"t\"]\n        teacher = b[\"teacher\"]\n        vis = b[\"vis\"]\n        tr = b[\"_true\"]\n\n        for g in [\"all\"]:\n            groups[g].append(b)\n        if teacher == 0:\n            groups[\"teacher_0\"].append(b)\n        else:\n            groups[\"teacher_1\"].append(b)\n        if t < 240:\n            groups[\"early\"].append(b)\n        else:\n            groups[\"late\"].append(b)\n\n    result = {}\n    for gname, gbeliefs in groups.items():\n        self_err = []\n        opp_now_err = []\n        opp_est_err = []\n        vec_x_err = []\n        vec_y_err = []\n        vis0_count = 0\n        st_correct = 0\n        st_total = 0\n        dst_correct = 0\n        dst_total = 0\n        dart_pos_err = []\n\n        for b in gbeliefs:\n            t = b[\"t\"]\n            vis = b[\"vis\"]\n            tr = b[\"_true\"]\n\n            if vis == 0:\n                vis0_count += 1\n                continue\n\n            if t >= 4:\n                se = dist(b[\"self_x\"], b[\"self_y\"], b[\"true_self_x\"], b[\"true_self_y\"])\n                self_err.append(se)\n\n            # opponent position errors (vis=1, t>=4)\n            if t >= 4:\n                now_e = dist(b[\"now_x\"], b[\"now_y\"], tr[\"x\"], tr[\"y\"])\n                est_e = dist(b[\"est_x\"], b[\"est_y\"], tr[\"x\"], tr[\"y\"])\n                opp_now_err.append(now_e)\n                opp_est_err.append(est_e)\n                vec_x_err.append(abs(b[\"now_dx\"] - tr[\"dx\"]))\n                vec_y_err.append(abs(b[\"now_dy\"] - tr[\"dy\"]))\n\n            # st/dst accuracy for vis=1\n            st_total += 1\n            if b[\"now_st\"] == tr[\"st\"]:\n                st_correct += 1\n            dst_total += 1\n            if b[\"now_dst\"] == tr[\"dst\"]:\n                dst_correct += 1\n\n            # dart position error: same st and dst in {1,2,6}\n            if b[\"now_st\"] == tr[\"st\"] and tr[\"dst\"] in (1, 2, 6):\n                dart_pos_err.append(dist(b[\"now_x\"], b[\"now_y\"], tr[\"x\"], tr[\"y\"]))\n\n        times = [b[\"t\"] for b in gbeliefs]\n        result[gname] = {\n            \"samples\": len(gbeliefs),\n            \"time_range\": [min(times), max(times)] if times else [0, 0],\n            \"self_error\": stats(self_err),\n            \"opp_now_error\": stats(opp_now_err),\n            \"opp_est_error\": stats(opp_est_err),\n            \"vec_x_error\": stats(vec_x_err),\n            \"vec_y_error\": stats(vec_y_err),\n            \"vis0_count\": vis0_count,\n            \"st_accuracy\": st_correct / st_total if st_total else 0.0,\n            \"dst_accuracy\": dst_correct / dst_total if dst_total else 0.0,\n            \"dart_pos_error\": stats(dart_pos_err)\n        }\n\n    print(json.dumps(result))\n\nif __name__ == \"__main__\":\n    main()",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797099453,
+  "id": "chatcmpl-3",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 0,
+    "predicted_ms": 29539.5131,
+    "predicted_n": 1299,
+    "predicted_per_second": 43.97499700155856,
+    "predicted_per_token_ms": 22.7401948421863,
+    "prompt_ms": 11920.2245,
+    "prompt_n": 474,
+    "prompt_per_second": 39.76435175361001,
+    "prompt_per_token_ms": 25.1481529535865
+  },
+  "usage": {
+    "completion_tokens": 1299,
+    "prompt_tokens": 474,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1773
+  },
+  "wall_seconds": 43.53
+}

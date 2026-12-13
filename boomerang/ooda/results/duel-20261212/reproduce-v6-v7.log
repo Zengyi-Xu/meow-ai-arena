@@ -1,0 +1,10 @@
+# 1140 games/config x 2 configs = 2280 runs
+
+config         field   astra |   fable    opus     sol  carbon
+base           63.2%   52.9% |   58.1    77.6    59.9    57.0 
+v7             67.9%   55.0% |   57.9    81.4    64.9    67.5 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  v7           delta  +5.1pt  base_only 140 cfg_only 198  p=0.0019
+
+wrote ../results/duel-20261212/reproduce-v6-v7.json

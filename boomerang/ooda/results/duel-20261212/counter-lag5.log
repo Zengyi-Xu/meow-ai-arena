@@ -1,0 +1,10 @@
+# 1140 games/config x 2 configs = 2280 runs
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.3%   55.0% |   57.9    80.0    64.9    66.2 
+lag5           61.7%   31.4% |   35.3    75.0    67.3    69.3 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  lag5         delta  -9.6pt  base_only 300 cfg_only 191  p=0.0000
+
+wrote ../results/duel-20261212/counter-lag5.json

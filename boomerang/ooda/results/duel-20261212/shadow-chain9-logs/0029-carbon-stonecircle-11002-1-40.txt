@@ -1,0 +1,12 @@
+FORCED seed=11002 t=34 action=3
+FORCED seed=11002 t=35 action=0
+FORCED seed=11002 t=36 action=0
+FORCED seed=11002 t=37 action=0
+FORCED seed=11002 t=38 action=0
+FORCED seed=11002 t=39 action=0
+FORCED seed=11002 t=40 action=0
+FORCED seed=11002 t=41 action=0
+SHADOW seed=11002 t=42 seat=1 x=10086 y=5626 st=0 dst=0 fx=7106 fy=6574 fvx=63 fvy=242 fst=0 ftimer=0 fvis=1 fdst=3 bx=7106 by=6574 bst=0 bdst=3 actual=0 amx=-336 amy=124 aax=0 aay=0 teacher=1 tmx=-383 tmy=924 tax=-682 tay=731 work=6444
+FORCED seed=11002 t=42 action=1
+DEATH seed=11002 t=74 seat=1 rel=1 cause=1 killer=1
+GAME seed=11002 winner=1 steps=74 mykill=1 foekill=0

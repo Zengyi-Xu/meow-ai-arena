@@ -1,0 +1,12 @@
+# 1140 games/config x 3 configs = 3420 runs
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.3%   55.0% |   57.9    79.6    64.9    66.7 
+free           67.4%   51.5% |   55.9    76.8    69.3    67.5 
+recover        68.4%   54.2% |   61.0    80.3    66.7    65.8 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  free         delta  -0.3pt  base_only  88 cfg_only  85  p=0.8792
+  recover      delta  +1.0pt  base_only  21 cfg_only  32  p=0.1690
+
+wrote ../results/duel-20261212/recovery-official.json

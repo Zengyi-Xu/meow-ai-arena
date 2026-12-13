@@ -1,0 +1,7 @@
+1v1：player_v7 对 claude-fable-5.2-player，38 局（地图 stonecircle 轮流；每张图每个种子两人各坐 0 号一次；种子 11001..11019 决定出生点抖动），并行 2
+合计 38 局：player_v7 胜 15，claude-fable-5.2-player 胜 15，平 8（到时限都活着 0，同时出局 8）；平均局长 13.8 秒
+  player_v7      胜  15 负  15 平   8  出局方式 [存活 15 被镖 15 被砍 8 落坑 0]  平均每局 扔 0.5  砍 0.7  踢 0.1  冲刺 0.6  召回 0.0  击杀 0.61
+                 无故障  单步 CPU 最多 4.882 ms（第 0 步最多 37.5 ms）
+  claude-fable-5.2-player 胜  15 负  15 平   8  出局方式 [存活 15 被镖 9 被砍 13 落坑 1]  平均每局 扔 1.1  砍 0.3  踢 0.1  冲刺 2.4  召回 0.6  击杀 0.61
+                 无故障  单步 CPU 最多 0.939 ms（第 0 步最多 36.7 ms）
+程序的标准错误输出：D:\kimi_workspace\AI-games\arena006\_worktrees\ooda-duel\boomerang\workspace\replays\duel-1212-220652-57280\stderr\g<局号>_p<座位号>.txt

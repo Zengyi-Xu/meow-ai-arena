@@ -1,0 +1,62 @@
+{
+ "base:ALL": {
+  "games": 2,
+  "score": 1.0,
+  "deaths": 0,
+  "agg": {
+   "armed_free": 673,
+   "armed_free_far": 604,
+   "throw": 3,
+   "melee": 2,
+   "recall": 0,
+   "dash": 0,
+   "foeCommit": 60,
+   "empty": 66
+  }
+ },
+ "base:fable": {
+  "games": 2,
+  "score": 1.0,
+  "deaths": 0,
+  "agg": {
+   "armed_free": 673,
+   "armed_free_far": 604,
+   "throw": 3,
+   "melee": 2,
+   "recall": 0,
+   "dash": 0,
+   "foeCommit": 60,
+   "empty": 66
+  }
+ },
+ "free:ALL": {
+  "games": 2,
+  "score": 0.5,
+  "deaths": 1,
+  "agg": {
+   "armed_free": 599,
+   "armed_free_far": 575,
+   "throw": 3,
+   "melee": 0,
+   "recall": 0,
+   "dash": 2,
+   "foeCommit": 33,
+   "empty": 77
+  }
+ },
+ "free:fable": {
+  "games": 2,
+  "score": 0.5,
+  "deaths": 1,
+  "agg": {
+   "armed_free": 599,
+   "armed_free_far": 575,
+   "throw": 3,
+   "melee": 0,
+   "recall": 0,
+   "dash": 2,
+   "foeCommit": 33,
+   "empty": 77
+  }
+ }
+}

@@ -1,0 +1,19 @@
+base       ALL     n= 50 score= 64.0 deaths=0.36 empty=  14.5 throw=0.82 recall=0.20
+base       astra   n= 10 score= 40.0 deaths=0.60 empty=  20.4 throw=0.80 recall=0.10
+base       fable   n= 10 score= 60.0 deaths=0.40 empty=   1.1 throw=0.50 recall=0.00
+base       opus    n= 10 score=100.0 deaths=0.00 empty=  18.4 throw=1.30 recall=0.10
+base       sol     n= 10 score= 50.0 deaths=0.50 empty=   4.6 throw=0.60 recall=0.00
+base       carbon  n= 10 score= 70.0 deaths=0.30 empty=  27.8 throw=0.90 recall=0.80
+free       ALL     n= 50 score= 69.0 deaths=0.32 empty=  25.0 throw=1.14 recall=0.36
+free       astra   n= 10 score= 40.0 deaths=0.60 empty=  53.9 throw=1.30 recall=0.70
+free       fable   n= 10 score= 75.0 deaths=0.30 empty=   9.1 throw=0.90 recall=0.10
+free       opus    n= 10 score=100.0 deaths=0.00 empty=  25.1 throw=1.40 recall=0.20
+free       sol     n= 10 score= 40.0 deaths=0.60 empty=   8.7 throw=1.10 recall=0.00
+free       carbon  n= 10 score= 90.0 deaths=0.10 empty=  28.3 throw=1.00 recall=0.80
+recover    ALL     n= 50 score= 70.0 deaths=0.30 empty=  16.6 throw=0.96 recall=0.24
+recover    astra   n= 10 score= 50.0 deaths=0.50 empty=  19.8 throw=0.80 recall=0.10
+recover    fable   n= 10 score= 60.0 deaths=0.40 empty=   5.3 throw=0.60 recall=0.10
+recover    opus    n= 10 score=100.0 deaths=0.00 empty=  23.3 throw=1.50 recall=0.20
+recover    sol     n= 10 score= 50.0 deaths=0.50 empty=   6.0 throw=0.80 recall=0.00
+recover    carbon  n= 10 score= 90.0 deaths=0.10 empty=  28.4 throw=1.10 recall=0.80
+wrote ../results/duel-20261212/economy-twinlakes-150.json

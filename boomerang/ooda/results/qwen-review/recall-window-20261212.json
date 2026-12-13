@@ -1,0 +1,47 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## A. 可证明的实现错误\n\n**1. 变量遮蔽：`punish` 布尔覆盖外层 `P.punish` 语义**\n\n- **位置：** `player.cpp:2042`\n- **问题：** `const bool punish = punish0;` 在内层作用域遮蔽了外层可能存在的同名变量。若后续代码（2095 行之后）在同一作用域内需要引用外层 `punish` 标志做其他判断（如日志、回退逻辑），会静默读到 `pun0` 的值。当前片段内 2087 行 `why = punish ? ...` 使用的是内层值，语义上恰好正确，但这是一个定时炸弹——任何在 2042 之后、2095 之前新增的对 `punish` 的引用都可能拿到错误含义。\n- **最小反例：** 在 2042 行之后加一行 `if (punish) log(\"outer punish check\");`，对比 `P.punish` 与 `punish0` 在 `punish_recall==0 && nowST[who]==S_RECALL` 时的值差异。\n- **置信度：** 源码事实（C++ 名称遮蔽规则）。\n\n---\n\n**2. `free_lead` 提前量单位错误：速度直接乘步数，未做单位换算**\n\n- **位置：** `player.cpp:2077-2078`\n- **问题：** `lx += E.vx * T;` 中 `E.vx` 的单位是 **mm/step**（引擎速度），`T` 是步数，乘积是 mm——这与 `lx`（mm 坐标）一致，**此处实际正确**。但 2070-2071 行 `lx += E.vx; ly += E.vy;` 在 `pre_fix && used_teacher` 时只加了 **1 步**的速度，而教师预测的 `out[]` 已经是\"第 kk 步\"的位置（`kk=4或5`），再加 1 步是否足够取决于 `pre_fix` 的语义。若 `pre_fix` 代表的是\"额外补偿步数\"而非\"1\"，则此处少乘了倍数。\n- **最小反例：** 设 `pre_fix=3`，对手速度 500 mm/step，观察 `THROW_FREE` 出手时落点与真实位置的偏差是否系统性偏小。\n- **置信度：** 待验证假设（需确认 `pre_fix` 的语义是步数还是布尔开关）。\n\n---\n\n## B. 功能缺口或偏差\n\n**1. `safe_farm` 路径绕过了 `aimable` 和 `model_ok` 的设计意图**\n\n- **位置：** `player.cpp:2028-2029`\n- **问题：** `throw_go` 要求 `(inWindow || safe_farm) && aimable && model_ok`。但 `safe_farm` 的设计意图是\"混战中低风险的远窗口刷分\"——此时 `aimable` 要求 `pred_err <= throw_err` 或对手在硬直/召回，而 `safe_farm` 条件本身已排除了硬直对手（`noDartNow` 但没排除 `S_STUN`）。实际上 `safe_farm` 目标大概率 `pred_err > throw_err`（远距、自由移动），导致 `aimable=false`，`safe_farm` 路径**几乎永远无法通过 `throw_go`**。\n- **最小反例：** 在 FFA 中设 `ffa_safe_farm>0`，日志统计 `safe_farm=true` 但 `throw_go=false` 且原因为 `!aimable` 的比例。若 >90% 则此功能名存实亡。\n- **置信度：** 待验证假设（需日志确认 `pred_err` 在远距自由目标上的典型值）。\n\n**2. `cover_close` 默认值 0 使近距低门槛逻辑完全不可达**\n\n- **位置：** `player.cpp:133` + `player.cpp:2088`\n- **问题：** `cover_close=0` 时，2088 行三元表达式走 `cover_now` 分支，`cover_close_d` 和 `cover_close` 参数永远不生效。注释说\"贴身 2.5m 内可用更低覆盖率\"，但默认配置下此功能关闭。若实验者未显式设置 `OODA_COVER_CLOSE` 环境变量（`sim.cpp` 中也未见对应 `envl` 读取），则所有实验中近距低门槛逻辑从未激活。\n- **最小反例：** 检查 `sim.cpp` 中是否有 `OODA_COVER_CLOSE` 的 `envl` 调用；若无，则即使 player 侧定义了参数也无法从外部配置。\n- **置信度：** 源码事实（`sim.cpp:165-178` 片段中未见该字段的 `envl` 读取）。",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797107968,
+  "id": "chatcmpl-8",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 13,
+    "predicted_ms": 21239.6447,
+    "predicted_n": 1107,
+    "predicted_per_second": 52.119515916384415,
+    "predicted_per_token_ms": 19.186670912375792,
+    "prompt_ms": 9865.0554,
+    "prompt_n": 4432,
+    "prompt_per_second": 449.2625555858511,
+    "prompt_per_token_ms": 2.2258699007220213
+  },
+  "usage": {
+    "completion_tokens": 1107,
+    "prompt_tokens": 4445,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    },
+    "total_tokens": 5552
+  },
+  "wall_seconds": 31.13,
+  "delegation": {
+    "prompt_file": "qwen_review_checklist.md",
+    "context": [
+      "../player.cpp:130:145",
+      "../player.cpp:1995:2095",
+      "sim.cpp:165:178",
+      "../../workspace/dart.hpp:864:882"
+    ],
+    "reasoning": "off",
+    "role": "independent_review_not_acceptance"
+  }
+}

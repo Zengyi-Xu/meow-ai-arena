@@ -1,0 +1,47 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "未发现可由给定证据确认的错误。\n\n提供的代码片段内部逻辑自洽：参数定义、环境变量加载、安全度评估及移动/召回决策路径之间未发现单位错配、时间轴矛盾或开关未接入执行路径的问题。`aim_lead = -1` 作为默认值在注释中有明确语义说明，`recall_mode` 的分支逻辑与 `recall_danger` 的覆盖关系也符合代码注释描述的控制流。",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797110873,
+  "id": "chatcmpl-23",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 13,
+    "predicted_ms": 1893.5035,
+    "predicted_n": 92,
+    "predicted_per_second": 48.58718243721229,
+    "predicted_per_token_ms": 20.581559782608696,
+    "prompt_ms": 8041.9984,
+    "prompt_n": 3709,
+    "prompt_per_second": 461.20377243546824,
+    "prompt_per_token_ms": 2.168238986249663
+  },
+  "usage": {
+    "completion_tokens": 92,
+    "prompt_tokens": 3722,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    },
+    "total_tokens": 3814
+  },
+  "wall_seconds": 9.97,
+  "delegation": {
+    "prompt_file": "qwen_review_checklist.md",
+    "context": [
+      "../player.cpp:185:202",
+      "../player.cpp:1640:1695",
+      "../player.cpp:715:770",
+      "sim.cpp:250:262"
+    ],
+    "reasoning": "off",
+    "role": "independent_review_not_acceptance"
+  }
+}

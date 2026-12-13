@@ -1,0 +1,10 @@
+# 1140 games/config x 2 configs = 2280 runs
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.5%   53.7% |   57.9    80.9    64.9    66.2 
+free5000       67.2%   51.1% |   55.9    75.9    69.3    67.5 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  free5000     delta  -0.4pt  base_only  91 cfg_only  86  p=0.7638
+
+wrote ../results/duel-20261212/free5000-official.json

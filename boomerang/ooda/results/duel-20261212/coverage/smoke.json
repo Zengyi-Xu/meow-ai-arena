@@ -1,0 +1,633 @@
+{
+ "sim": "D:\\kimi_workspace\\AI-games\\arena006\\_worktrees\\ooda-duel\\boomerang\\ooda\\oracle\\sim_cover.exe",
+ "sim_sha256": "d040c4ce00f82416eee181bd0b6997f7f4d7d440482a8d6a58a3cf5239cb68f9",
+ "seeds": [
+  11001,
+  11002
+ ],
+ "opponents": [
+  "fable"
+ ],
+ "maps": [
+  "twinlakes.txt"
+ ],
+ "environment": {
+  "OODA_VFIX": 2,
+  "OODA_PITKICK": 150000,
+  "OODA_COVER": 50
+ },
+ "budgets": {
+  "7000": {
+   "games": 4,
+   "total": {
+    "path": {
+     "gen": 1102,
+     "eval": 1102,
+     "bud": 0,
+     "bad": 0
+    },
+    "dir": {
+     "gen": 13224,
+     "eval": 12453,
+     "bud": 771,
+     "bad": 0
+    },
+    "stand": {
+     "gen": 1102,
+     "eval": 471,
+     "bud": 631,
+     "bad": 0
+    },
+    "dash": {
+     "gen": 9855,
+     "eval": 1528,
+     "bud": 7477,
+     "bad": 850
+    },
+    "melee": {
+     "gen": 1,
+     "eval": 1,
+     "bud": 0,
+     "other": 0
+    },
+    "dashml": {
+     "gen": 819,
+     "eval": 819,
+     "bud": 0,
+     "other": 0
+    },
+    "throw": {
+     "gen": 7,
+     "eval": 7,
+     "bud": 0,
+     "other": 0
+    }
+   },
+   "by_opponent": {
+    "fable": {
+     "path": {
+      "gen": 1102,
+      "eval": 1102,
+      "bud": 0,
+      "bad": 0
+     },
+     "dir": {
+      "gen": 13224,
+      "eval": 12453,
+      "bud": 771,
+      "bad": 0
+     },
+     "stand": {
+      "gen": 1102,
+      "eval": 471,
+      "bud": 631,
+      "bad": 0
+     },
+     "dash": {
+      "gen": 9855,
+      "eval": 1528,
+      "bud": 7477,
+      "bad": 850
+     },
+     "melee": {
+      "gen": 1,
+      "eval": 1,
+      "bud": 0,
+      "other": 0
+     },
+     "dashml": {
+      "gen": 819,
+      "eval": 819,
+      "bud": 0,
+      "other": 0
+     },
+     "throw": {
+      "gen": 7,
+      "eval": 7,
+      "bud": 0,
+      "other": 0
+     }
+    }
+   }
+  },
+  "14000": {
+   "games": 4,
+   "total": {
+    "path": {
+     "gen": 1103,
+     "eval": 1103,
+     "bud": 0,
+     "bad": 0
+    },
+    "dir": {
+     "gen": 13236,
+     "eval": 13236,
+     "bud": 0,
+     "bad": 0
+    },
+    "stand": {
+     "gen": 1103,
+     "eval": 1103,
+     "bud": 0,
+     "bad": 0
+    },
+    "dash": {
+     "gen": 9837,
+     "eval": 6605,
+     "bud": 10,
+     "bad": 3222
+    },
+    "melee": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    },
+    "dashml": {
+     "gen": 945,
+     "eval": 945,
+     "bud": 0,
+     "other": 0
+    },
+    "throw": {
+     "gen": 14,
+     "eval": 14,
+     "bud": 0,
+     "other": 0
+    }
+   },
+   "by_opponent": {
+    "fable": {
+     "path": {
+      "gen": 1103,
+      "eval": 1103,
+      "bud": 0,
+      "bad": 0
+     },
+     "dir": {
+      "gen": 13236,
+      "eval": 13236,
+      "bud": 0,
+      "bad": 0
+     },
+     "stand": {
+      "gen": 1103,
+      "eval": 1103,
+      "bud": 0,
+      "bad": 0
+     },
+     "dash": {
+      "gen": 9837,
+      "eval": 6605,
+      "bud": 10,
+      "bad": 3222
+     },
+     "melee": {
+      "gen": 0,
+      "eval": 0,
+      "bud": 0,
+      "other": 0
+     },
+     "dashml": {
+      "gen": 945,
+      "eval": 945,
+      "bud": 0,
+      "other": 0
+     },
+     "throw": {
+      "gen": 14,
+      "eval": 14,
+      "bud": 0,
+      "other": 0
+     }
+    }
+   }
+  }
+ },
+ "games": [
+  {
+   "seed": 11001,
+   "winner": 0,
+   "steps": 277,
+   "coverage": {
+    "path": {
+     "gen": 201,
+     "eval": 201,
+     "bud": 0,
+     "bad": 0
+    },
+    "dir": {
+     "gen": 2412,
+     "eval": 2315,
+     "bud": 97,
+     "bad": 0
+    },
+    "stand": {
+     "gen": 201,
+     "eval": 91,
+     "bud": 110,
+     "bad": 0
+    },
+    "dash": {
+     "gen": 1809,
+     "eval": 96,
+     "bud": 1617,
+     "bad": 96
+    },
+    "melee": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    },
+    "dashml": {
+     "gen": 98,
+     "eval": 98,
+     "bud": 0,
+     "other": 0
+    },
+    "throw": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    }
+   },
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seat": 0,
+   "budget": 7000
+  },
+  {
+   "seed": 11002,
+   "winner": 0,
+   "steps": 348,
+   "coverage": {
+    "path": {
+     "gen": 301,
+     "eval": 301,
+     "bud": 0,
+     "bad": 0
+    },
+    "dir": {
+     "gen": 3612,
+     "eval": 3387,
+     "bud": 225,
+     "bad": 0
+    },
+    "stand": {
+     "gen": 301,
+     "eval": 96,
+     "bud": 205,
+     "bad": 0
+    },
+    "dash": {
+     "gen": 2709,
+     "eval": 156,
+     "bud": 2478,
+     "bad": 75
+    },
+    "melee": {
+     "gen": 1,
+     "eval": 1,
+     "bud": 0,
+     "other": 0
+    },
+    "dashml": {
+     "gen": 245,
+     "eval": 245,
+     "bud": 0,
+     "other": 0
+    },
+    "throw": {
+     "gen": 7,
+     "eval": 7,
+     "bud": 0,
+     "other": 0
+    }
+   },
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seat": 0,
+   "budget": 7000
+  },
+  {
+   "seed": 11001,
+   "winner": 0,
+   "steps": 366,
+   "coverage": {
+    "path": {
+     "gen": 301,
+     "eval": 301,
+     "bud": 0,
+     "bad": 0
+    },
+    "dir": {
+     "gen": 3612,
+     "eval": 3396,
+     "bud": 216,
+     "bad": 0
+    },
+    "stand": {
+     "gen": 301,
+     "eval": 195,
+     "bud": 106,
+     "bad": 0
+    },
+    "dash": {
+     "gen": 2709,
+     "eval": 1113,
+     "bud": 1010,
+     "bad": 586
+    },
+    "melee": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    },
+    "dashml": {
+     "gen": 98,
+     "eval": 98,
+     "bud": 0,
+     "other": 0
+    },
+    "throw": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    }
+   },
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seat": 1,
+   "budget": 7000
+  },
+  {
+   "seed": 11002,
+   "winner": 0,
+   "steps": 325,
+   "coverage": {
+    "path": {
+     "gen": 299,
+     "eval": 299,
+     "bud": 0,
+     "bad": 0
+    },
+    "dir": {
+     "gen": 3588,
+     "eval": 3355,
+     "bud": 233,
+     "bad": 0
+    },
+    "stand": {
+     "gen": 299,
+     "eval": 89,
+     "bud": 210,
+     "bad": 0
+    },
+    "dash": {
+     "gen": 2628,
+     "eval": 163,
+     "bud": 2372,
+     "bad": 93
+    },
+    "melee": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    },
+    "dashml": {
+     "gen": 378,
+     "eval": 378,
+     "bud": 0,
+     "other": 0
+    },
+    "throw": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    }
+   },
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seat": 1,
+   "budget": 7000
+  },
+  {
+   "seed": 11001,
+   "winner": 0,
+   "steps": 318,
+   "coverage": {
+    "path": {
+     "gen": 301,
+     "eval": 301,
+     "bud": 0,
+     "bad": 0
+    },
+    "dir": {
+     "gen": 3612,
+     "eval": 3612,
+     "bud": 0,
+     "bad": 0
+    },
+    "stand": {
+     "gen": 301,
+     "eval": 301,
+     "bud": 0,
+     "bad": 0
+    },
+    "dash": {
+     "gen": 2709,
+     "eval": 1937,
+     "bud": 3,
+     "bad": 769
+    },
+    "melee": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    },
+    "dashml": {
+     "gen": 301,
+     "eval": 301,
+     "bud": 0,
+     "other": 0
+    },
+    "throw": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    }
+   },
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seat": 0,
+   "budget": 14000
+  },
+  {
+   "seed": 11002,
+   "winner": 0,
+   "steps": 366,
+   "coverage": {
+    "path": {
+     "gen": 301,
+     "eval": 301,
+     "bud": 0,
+     "bad": 0
+    },
+    "dir": {
+     "gen": 3612,
+     "eval": 3612,
+     "bud": 0,
+     "bad": 0
+    },
+    "stand": {
+     "gen": 301,
+     "eval": 301,
+     "bud": 0,
+     "bad": 0
+    },
+    "dash": {
+     "gen": 2709,
+     "eval": 1832,
+     "bud": 7,
+     "bad": 870
+    },
+    "melee": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    },
+    "dashml": {
+     "gen": 252,
+     "eval": 252,
+     "bud": 0,
+     "other": 0
+    },
+    "throw": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    }
+   },
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seat": 0,
+   "budget": 14000
+  },
+  {
+   "seed": 11001,
+   "winner": 0,
+   "steps": 250,
+   "coverage": {
+    "path": {
+     "gen": 201,
+     "eval": 201,
+     "bud": 0,
+     "bad": 0
+    },
+    "dir": {
+     "gen": 2412,
+     "eval": 2412,
+     "bud": 0,
+     "bad": 0
+    },
+    "stand": {
+     "gen": 201,
+     "eval": 201,
+     "bud": 0,
+     "bad": 0
+    },
+    "dash": {
+     "gen": 1809,
+     "eval": 1241,
+     "bud": 0,
+     "bad": 568
+    },
+    "melee": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    },
+    "dashml": {
+     "gen": 161,
+     "eval": 161,
+     "bud": 0,
+     "other": 0
+    },
+    "throw": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    }
+   },
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seat": 1,
+   "budget": 14000
+  },
+  {
+   "seed": 11002,
+   "winner": 0,
+   "steps": 384,
+   "coverage": {
+    "path": {
+     "gen": 300,
+     "eval": 300,
+     "bud": 0,
+     "bad": 0
+    },
+    "dir": {
+     "gen": 3600,
+     "eval": 3600,
+     "bud": 0,
+     "bad": 0
+    },
+    "stand": {
+     "gen": 300,
+     "eval": 300,
+     "bud": 0,
+     "bad": 0
+    },
+    "dash": {
+     "gen": 2610,
+     "eval": 1595,
+     "bud": 0,
+     "bad": 1015
+    },
+    "melee": {
+     "gen": 0,
+     "eval": 0,
+     "bud": 0,
+     "other": 0
+    },
+    "dashml": {
+     "gen": 231,
+     "eval": 231,
+     "bud": 0,
+     "other": 0
+    },
+    "throw": {
+     "gen": 14,
+     "eval": 14,
+     "bud": 0,
+     "other": 0
+    }
+   },
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seat": 1,
+   "budget": 14000
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# 1140 games/config x 4 configs = 4560 runs
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.3%   55.0% |   57.9    80.0    64.9    66.2 
+target         72.1%   52.2% |   64.9    77.0    72.1    74.6 
+aim            64.9%   57.2% |   54.6    79.2    61.6    64.0 
+prefix         66.0%   54.2% |   57.7    75.4    65.4    65.4 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  target       delta  +2.5pt  base_only 218 cfg_only 246  p=0.2100
+  aim          delta  -1.5pt  base_only  85 cfg_only  68  p=0.1957
+  prefix       delta  -1.3pt  base_only 124 cfg_only 109  p=0.3591
+
+wrote ../results/duel-20261212/split-prefix-official.json

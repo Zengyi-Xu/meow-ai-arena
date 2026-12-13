@@ -1,0 +1,949 @@
+t=0 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=545.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999399.7 end=(17672,6910) safe=0.0 nd=-1.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.0 end=(17539,7582) safe=0.0 nd=-1.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999198.9 end=(17515,8503) safe=0.0 nd=-1.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998899.1 end=(17074,9682) safe=0.0 nd=-1.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998599.2 end=(15922,10660) safe=0.0 nd=-1.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=545.6 end=(14386,10606) safe=400.0 nd=3331.0 risk=0.0
+t=1 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=549.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999299.6 end=(17688,7233) safe=400.0 nd=6066.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999299.1 end=(17579,7948) safe=400.0 nd=6066.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.1 end=(17569,8916) safe=400.0 nd=6066.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.5 end=(16882,9682) safe=400.0 nd=6066.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998699.1 end=(15826,10641) safe=400.0 nd=6066.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=549.0 end=(14290,10837) safe=400.0 nd=3272.0 risk=0.0
+t=2 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=551.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999299.2 end=(17592,7464) safe=400.0 nd=5816.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999198.9 end=(17714,8275) safe=400.0 nd=5816.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.5 end=(17473,9147) safe=400.0 nd=5816.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999099.6 end=(16690,9682) safe=400.0 nd=5816.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998799.4 end=(15730,10622) safe=400.0 nd=5816.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=551.0 end=(14194,11068) safe=400.0 nd=3231.0 risk=0.0
+t=3 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=560.4
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.3 end=(17746,7695) safe=400.0 nd=5567.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.8 end=(17618,8506) safe=400.0 nd=5567.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.8 end=(17023,9024) safe=400.0 nd=5567.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999099.5 end=(16594,9913) safe=400.0 nd=5567.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.1 end=(15634,10603) safe=400.0 nd=5567.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=546.2 end=(14098,11299) safe=400.0 nd=3210.0 risk=0.0
+t=4 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=560.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999299.4 end=(17634,7603) safe=400.0 nd=7199.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.4 end=(17713,8467) safe=400.0 nd=7199.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.1 end=(17050,9019) safe=400.0 nd=7199.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999099.0 end=(16594,9913) safe=400.0 nd=7199.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.1 end=(15634,10603) safe=400.0 nd=7199.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=545.8 end=(14098,11299) safe=400.0 nd=3210.0 risk=0.0
+t=5 meAlive=1 baseAlive=1 baseSt=0 nc=33 bestKind=0 bestScore=546.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999299.8 end=(17634,7603) safe=400.0 nd=7199.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.0 end=(17713,8467) safe=400.0 nd=7199.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.4 end=(17050,9019) safe=400.0 nd=7199.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999099.0 end=(16594,9913) safe=400.0 nd=7199.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998898.9 end=(15634,10603) safe=400.0 nd=7199.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=546.1 end=(14098,11299) safe=400.0 nd=3210.0 risk=0.0
+t=6 meAlive=1 baseAlive=1 baseSt=0 nc=33 bestKind=0 bestScore=-99998999.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.8 end=(17650,7926) safe=400.0 nd=7199.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.3 end=(17522,8737) safe=400.0 nd=7199.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999198.8 end=(17104,9432) safe=400.0 nd=7199.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999099.6 end=(16498,10144) safe=400.0 nd=7199.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998999.0 end=(15538,10584) safe=400.0 nd=7199.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999899.0 end=(15346,8296) safe=400.0 nd=7199.0 risk=0.0
+t=7 meAlive=1 baseAlive=1 baseSt=0 nc=34 bestKind=0 bestScore=-99998599.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999198.9 end=(17715,8157) safe=400.0 nd=7199.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999198.9 end=(17594,8963) safe=400.0 nd=7199.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.0 end=(17131,9677) safe=400.0 nd=7199.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999199.7 end=(16402,10163) safe=400.0 nd=7199.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999099.2 end=(15538,10584) safe=400.0 nd=7199.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998599.3 end=(14098,11549) safe=400.0 nd=7199.0 risk=0.0
+t=8 meAlive=1 baseAlive=1 baseSt=0 nc=34 bestKind=0 bestScore=644.2
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.7 end=(17554,8407) safe=400.0 nd=7199.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999298.9 end=(17195,9122) safe=400.0 nd=7199.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.4 end=(16654,9559) safe=400.0 nd=7199.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999299.2 end=(16210,10163) safe=400.0 nd=7199.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998999.6 end=(15442,11065) safe=400.0 nd=7199.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998699.1 end=(14098,11549) safe=400.0 nd=7199.0 risk=0.0
+t=9 meAlive=1 baseAlive=1 baseSt=0 nc=34 bestKind=3 bestScore=527.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999099.1 end=(17569,8573) safe=400.0 nd=9203.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.2 end=(17182,9388) safe=400.0 nd=9203.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.0 end=(16577,9908) safe=400.0 nd=9203.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999299.2 end=(16006,10335) safe=400.0 nd=9203.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998999.0 end=(15265,11242) safe=400.0 nd=9203.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998699.2 end=(13921,11726) safe=400.0 nd=9203.0 risk=0.0
+t=10 meAlive=1 baseAlive=1 baseSt=7 nc=23 bestKind=0 bestScore=625.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999099.3 end=(13015,8492) safe=400.0 nd=8497.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.3 end=(12727,8684) safe=400.0 nd=8497.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.5 end=(12619,8846) safe=400.0 nd=8497.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999098.9 end=(12553,9185) safe=400.0 nd=8497.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999099.7 end=(12265,9242) safe=400.0 nd=8497.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999099.1 end=(11977,9185) safe=400.0 nd=8497.0 risk=0.0
+t=11 meAlive=1 baseAlive=1 baseSt=7 nc=23 bestKind=0 bestScore=624.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.2 end=(13015,8492) safe=400.0 nd=2249.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999298.9 end=(12727,8684) safe=400.0 nd=2249.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.8 end=(12619,8846) safe=400.0 nd=2249.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999199.6 end=(12553,9185) safe=400.0 nd=2249.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999199.4 end=(12265,9242) safe=400.0 nd=2249.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999199.6 end=(11977,9185) safe=400.0 nd=2249.0 risk=0.0
+t=12 meAlive=1 baseAlive=1 baseSt=7 nc=23 bestKind=0 bestScore=625.5
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999299.2 end=(13015,8492) safe=400.0 nd=2249.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999398.9 end=(12727,8684) safe=400.0 nd=2249.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.6 end=(12619,8846) safe=400.0 nd=2249.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999299.6 end=(12553,9185) safe=400.0 nd=2249.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999299.7 end=(12265,9242) safe=400.0 nd=2249.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999299.2 end=(11977,9185) safe=400.0 nd=2249.0 risk=0.0
+t=13 meAlive=1 baseAlive=1 baseSt=7 nc=24 bestKind=0 bestScore=672.5
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999399.0 end=(13015,8492) safe=400.0 nd=2249.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999499.5 end=(12727,8684) safe=400.0 nd=2249.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.3 end=(12619,8846) safe=400.0 nd=2249.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999399.0 end=(12553,9185) safe=400.0 nd=2249.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999399.5 end=(12265,9242) safe=400.0 nd=2249.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999399.8 end=(11977,9185) safe=400.0 nd=2249.0 risk=0.0
+t=14 meAlive=1 baseAlive=1 baseSt=7 nc=24 bestKind=0 bestScore=688.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999499.0 end=(13015,8492) safe=400.0 nd=2249.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999599.8 end=(12727,8684) safe=400.0 nd=2249.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999599.5 end=(12619,8846) safe=400.0 nd=2249.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999499.3 end=(12553,9185) safe=400.0 nd=2249.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999499.6 end=(12265,9242) safe=400.0 nd=2249.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999499.3 end=(11977,9185) safe=400.0 nd=2249.0 risk=0.0
+t=15 meAlive=1 baseAlive=1 baseSt=7 nc=24 bestKind=0 bestScore=640.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999599.6 end=(13015,8492) safe=400.0 nd=2249.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999699.3 end=(12727,8684) safe=400.0 nd=2249.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999699.2 end=(12619,8846) safe=400.0 nd=2249.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999599.9 end=(12553,9185) safe=400.0 nd=2249.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999599.6 end=(12265,9242) safe=400.0 nd=2249.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999599.1 end=(11977,9185) safe=400.0 nd=2249.0 risk=0.0
+t=16 meAlive=1 baseAlive=1 baseSt=7 nc=24 bestKind=0 bestScore=641.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999699.3 end=(13015,8492) safe=400.0 nd=2249.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999799.7 end=(12727,8684) safe=400.0 nd=2249.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999799.0 end=(12619,8846) safe=400.0 nd=2249.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999699.0 end=(12553,9185) safe=400.0 nd=2249.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999699.3 end=(12265,9242) safe=400.0 nd=2249.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999699.0 end=(11977,9185) safe=400.0 nd=2249.0 risk=0.0
+t=17 meAlive=1 baseAlive=1 baseSt=0 nc=29 bestKind=0 bestScore=-99998499.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999799.7 end=(13015,8492) safe=400.0 nd=2249.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.3 end=(12727,8684) safe=400.0 nd=2249.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.3 end=(12619,8846) safe=400.0 nd=2249.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999799.7 end=(12553,9185) safe=400.0 nd=2249.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999799.9 end=(12265,9242) safe=400.0 nd=2249.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999799.6 end=(11977,9185) safe=400.0 nd=2249.0 risk=0.0
+t=18 meAlive=1 baseAlive=1 baseSt=0 nc=28 bestKind=0 bestScore=-99998599.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999799.9 end=(13015,8492) safe=400.0 nd=2249.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.4 end=(12727,8684) safe=400.0 nd=2249.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.3 end=(12619,8846) safe=400.0 nd=2249.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999799.1 end=(12553,9185) safe=400.0 nd=2249.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999799.4 end=(12265,9242) safe=400.0 nd=2249.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999799.4 end=(11977,9185) safe=400.0 nd=2249.0 risk=0.0
+t=19 meAlive=1 baseAlive=1 baseSt=0 nc=28 bestKind=0 bestScore=-99998699.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999799.5 end=(13015,8492) safe=400.0 nd=2249.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.7 end=(12727,8684) safe=400.0 nd=2249.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.5 end=(12619,8846) safe=400.0 nd=2249.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999799.4 end=(12553,9185) safe=400.0 nd=2249.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999800.0 end=(12265,9242) safe=400.0 nd=2249.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999799.8 end=(11977,9185) safe=400.0 nd=2249.0 risk=0.0
+t=20 meAlive=1 baseAlive=1 baseSt=0 nc=28 bestKind=1 bestScore=-99998739.2
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999799.8 end=(13015,8492) safe=400.0 nd=2249.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.2 end=(12727,8684) safe=400.0 nd=2249.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.2 end=(12619,8846) safe=400.0 nd=2249.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999799.6 end=(12553,9185) safe=400.0 nd=2249.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999799.3 end=(12265,9242) safe=400.0 nd=2249.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999799.8 end=(11977,9185) safe=400.0 nd=2249.0 risk=0.0
+t=21 meAlive=1 baseAlive=1 baseSt=1 nc=23 bestKind=0 bestScore=308467.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999800.0 end=(12620,8552) safe=400.0 nd=2249.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999799.2 end=(12590,8696) safe=400.0 nd=2249.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999799.1 end=(12509,8816) safe=400.0 nd=2249.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999479.4 end=(12485,9128) safe=400.0 nd=2249.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999479.6 end=(12245,9177) safe=400.0 nd=2249.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999479.0 end=(12005,9128) safe=400.0 nd=2249.0 risk=0.0
+t=22 meAlive=1 baseAlive=1 baseSt=2 nc=23 bestKind=0 bestScore=467.2
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999799.1 end=(12745,8552) safe=400.0 nd=10525.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999799.0 end=(12706,8744) safe=400.0 nd=10525.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999799.0 end=(12598,8905) safe=400.0 nd=10525.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999799.9 end=(12437,9013) safe=400.0 nd=10525.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999799.2 end=(12245,9052) safe=400.0 nd=10525.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999799.8 end=(12053,9013) safe=400.0 nd=10525.0 risk=0.0
+t=23 meAlive=1 baseAlive=1 baseSt=2 nc=23 bestKind=0 bestScore=352467.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999679.4 end=(12620,8552) safe=400.0 nd=8216.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999679.4 end=(12591,8696) safe=400.0 nd=8216.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999679.4 end=(12510,8817) safe=400.0 nd=8216.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999359.0 end=(12485,9129) safe=400.0 nd=8216.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999359.4 end=(12245,9177) safe=400.0 nd=8216.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999359.8 end=(12005,9129) safe=400.0 nd=8216.0 risk=0.0
+t=24 meAlive=1 baseAlive=1 baseSt=0 nc=23 bestKind=0 bestScore=467.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999899.5 end=(12745,8552) safe=400.0 nd=8216.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.4 end=(12707,8744) safe=400.0 nd=8216.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.6 end=(12599,8906) safe=400.0 nd=8216.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999899.2 end=(12437,9014) safe=400.0 nd=8216.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999899.2 end=(12245,9052) safe=400.0 nd=8216.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999899.1 end=(12053,9014) safe=400.0 nd=8216.0 risk=0.0
+t=25 meAlive=1 baseAlive=1 baseSt=0 nc=23 bestKind=0 bestScore=467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999899.6 end=(12745,8552) safe=400.0 nd=10525.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.6 end=(12707,8744) safe=400.0 nd=10525.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.2 end=(12599,8906) safe=400.0 nd=10525.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999899.2 end=(12437,9014) safe=400.0 nd=10525.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999899.1 end=(12245,9052) safe=400.0 nd=10525.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999899.1 end=(12053,9014) safe=400.0 nd=10525.0 risk=0.0
+t=26 meAlive=1 baseAlive=1 baseSt=0 nc=24 bestKind=0 bestScore=467.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999899.5 end=(12745,8552) safe=400.0 nd=10525.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.8 end=(12707,8744) safe=400.0 nd=10525.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.8 end=(12599,8906) safe=400.0 nd=10525.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999899.6 end=(12437,9014) safe=400.0 nd=10525.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999899.6 end=(12245,9052) safe=400.0 nd=10525.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999899.4 end=(12053,9014) safe=400.0 nd=10525.0 risk=0.0
+t=27 meAlive=1 baseAlive=1 baseSt=0 nc=24 bestKind=0 bestScore=467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999899.4 end=(12745,8552) safe=400.0 nd=9446.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.2 end=(12707,8744) safe=400.0 nd=9446.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.3 end=(12599,8906) safe=400.0 nd=9446.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999899.9 end=(12437,9014) safe=400.0 nd=9446.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999899.7 end=(12245,9052) safe=400.0 nd=9446.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999899.9 end=(12053,9014) safe=400.0 nd=9446.0 risk=0.0
+t=28 meAlive=1 baseAlive=1 baseSt=0 nc=24 bestKind=0 bestScore=467.5
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999899.9 end=(12745,8552) safe=400.0 nd=5436.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.7 end=(12707,8744) safe=400.0 nd=5436.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.2 end=(12599,8906) safe=400.0 nd=5436.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999899.4 end=(12437,9014) safe=400.0 nd=5436.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999900.0 end=(12245,9052) safe=400.0 nd=5436.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999899.8 end=(12053,9014) safe=400.0 nd=5436.0 risk=0.0
+t=29 meAlive=1 baseAlive=1 baseSt=0 nc=33 bestKind=0 bestScore=467.4
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999899.1 end=(12745,8552) safe=400.0 nd=4886.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.0 end=(12707,8744) safe=400.0 nd=4886.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.9 end=(12599,8906) safe=400.0 nd=4886.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999899.9 end=(12437,9014) safe=400.0 nd=4886.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999899.1 end=(12245,9052) safe=400.0 nd=4886.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999899.3 end=(12053,9014) safe=400.0 nd=4886.0 risk=0.0
+t=30 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=467.2
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999899.9 end=(12745,8552) safe=400.0 nd=6848.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.3 end=(12707,8744) safe=400.0 nd=6848.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.3 end=(12599,8906) safe=400.0 nd=6848.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999899.7 end=(12437,9014) safe=400.0 nd=6848.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999899.3 end=(12245,9052) safe=400.0 nd=6848.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999899.7 end=(12053,9014) safe=400.0 nd=6848.0 risk=0.0
+t=31 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=467.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999899.8 end=(12745,8552) safe=400.0 nd=7060.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.2 end=(12707,8744) safe=400.0 nd=7060.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.3 end=(12599,8906) safe=400.0 nd=7060.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999899.8 end=(12437,9014) safe=400.0 nd=7060.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999899.3 end=(12245,9052) safe=400.0 nd=7060.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999899.8 end=(12053,9014) safe=400.0 nd=7060.0 risk=0.0
+t=32 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999899.5 end=(12745,8552) safe=400.0 nd=10412.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.5 end=(12707,8744) safe=400.0 nd=10412.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.4 end=(12599,8906) safe=400.0 nd=10412.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999899.9 end=(12437,9014) safe=400.0 nd=10412.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999899.2 end=(12245,9052) safe=400.0 nd=10412.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999899.6 end=(12053,9014) safe=400.0 nd=10412.0 risk=0.0
+t=33 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=3 bestScore=407.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999899.3 end=(12745,8552) safe=400.0 nd=10412.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999899.6 end=(12707,8744) safe=400.0 nd=10412.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999899.1 end=(12599,8906) safe=400.0 nd=10412.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999899.2 end=(12437,9014) safe=400.0 nd=10412.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999899.4 end=(12245,9052) safe=400.0 nd=10412.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999899.2 end=(12053,9014) safe=400.0 nd=10412.0 risk=0.0
+t=34 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=467.7 end=(14495,5552) safe=400.0 nd=10483.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=467.1 end=(14324,6416) safe=400.0 nd=10369.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.4 end=(12776,6083) safe=400.0 nd=10369.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999199.8 end=(12437,6014) safe=400.0 nd=10369.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999199.2 end=(12245,6052) safe=400.0 nd=10369.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999198.9 end=(12053,6014) safe=400.0 nd=10369.0 risk=0.0
+t=35 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=467.6 end=(14745,5552) safe=400.0 nd=10733.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=467.9 end=(14555,6512) safe=400.0 nd=10609.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.1 end=(12776,6083) safe=400.0 nd=10609.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999298.9 end=(12437,6014) safe=400.0 nd=10609.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999299.7 end=(12245,6052) safe=400.0 nd=10609.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999299.1 end=(12053,6014) safe=400.0 nd=10609.0 risk=0.0
+t=36 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=467.4 end=(14995,5552) safe=400.0 nd=10982.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=467.4 end=(14786,6608) safe=400.0 nd=10850.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.3 end=(12776,6083) safe=400.0 nd=10850.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999399.7 end=(12437,6014) safe=400.0 nd=10850.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999399.5 end=(12245,6052) safe=400.0 nd=10850.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999399.7 end=(12053,6014) safe=400.0 nd=10850.0 risk=0.0
+t=37 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=468.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=467.7 end=(15245,5552) safe=400.0 nd=13798.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=382.2 end=(15017,6704) safe=400.0 nd=13690.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999398.9 end=(12776,6083) safe=400.0 nd=13690.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999499.3 end=(12437,6014) safe=400.0 nd=13690.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999499.1 end=(12245,6052) safe=400.0 nd=13690.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999499.0 end=(12053,6014) safe=400.0 nd=13690.0 risk=0.0
+t=38 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=382.6 end=(15495,5552) safe=400.0 nd=14126.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=382.0 end=(15248,6800) safe=400.0 nd=14014.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.3 end=(12776,6083) safe=400.0 nd=14014.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999599.6 end=(12437,6014) safe=400.0 nd=14014.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999599.5 end=(12245,6052) safe=400.0 nd=14014.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999599.3 end=(12053,6014) safe=400.0 nd=14014.0 risk=0.0
+t=39 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=415.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=382.4 end=(15600,5552) safe=400.0 nd=14972.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=382.1 end=(15479,6896) safe=400.0 nd=14982.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999599.3 end=(12776,6083) safe=400.0 nd=14982.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999698.9 end=(12437,6014) safe=400.0 nd=14982.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999699.0 end=(12245,6052) safe=400.0 nd=14982.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999699.6 end=(12053,6014) safe=400.0 nd=14982.0 risk=0.0
+R 1 11001 108 2 ba41a2b01755d9fd | 0 3 1.0000 0 39 1 1 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 | 1 2 2.0000 1 107 1 2 2 0 2 3 0 4 0 1 0 0 0 0 1 96 10 0 | 2 1 3.0000 2 -1 0 -1 4 0 1 3 0 0 3 2 0 0 0 0 0 81 12 0 | 3 4 0.0000 0 23 1 2 1 0 0 0 0 0 0 0 0 0 0 0 0 22 0 0
+t=0 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=590.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999399.8 end=(4740,7773) safe=0.0 nd=-1.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999599.0 end=(4145,8253) safe=0.0 nd=-1.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.4 end=(4052,8835) safe=0.0 nd=-1.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998899.2 end=(4142,10545) safe=0.0 nd=-1.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999199.5 end=(2990,10023) safe=0.0 nd=-1.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999299.7 end=(2222,9621) safe=0.0 nd=-1.0 risk=0.0
+t=1 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=597.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999399.8 end=(4667,7450) safe=400.0 nd=5255.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.5 end=(4515,8057) safe=400.0 nd=5255.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.0 end=(4148,8566) safe=400.0 nd=5255.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998698.9 end=(4287,10521) safe=400.0 nd=5255.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998999.4 end=(2990,10023) safe=400.0 nd=5255.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999098.8 end=(2077,9597) safe=400.0 nd=5255.0 risk=0.0
+t=2 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=604.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999399.2 end=(4667,7200) safe=400.0 nd=5026.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999398.9 end=(4515,7807) safe=400.0 nd=5026.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999398.9 end=(4148,8316) safe=400.0 nd=5026.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998599.3 end=(4383,10502) safe=400.0 nd=5026.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.4 end=(2990,10023) safe=400.0 nd=5026.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998999.2 end=(1981,9578) safe=400.0 nd=5026.0 risk=0.0
+t=3 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=556.4
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.0 end=(5167,6950) safe=400.0 nd=5432.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.7 end=(4515,7557) safe=400.0 nd=5432.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.4 end=(4148,8066) safe=400.0 nd=5432.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=503.9 end=(4479,10483) safe=400.0 nd=6368.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998799.0 end=(2990,10023) safe=400.0 nd=6368.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998999.7 end=(1981,9328) safe=400.0 nd=6368.0 risk=0.0
+t=4 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=547.4
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999299.2 end=(5167,6846) safe=400.0 nd=5277.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999499.5 end=(4548,7395) safe=400.0 nd=5277.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.1 end=(4583,8158) safe=400.0 nd=5277.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999199.5 end=(4063,8763) safe=400.0 nd=5277.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998499.7 end=(3248,10650) safe=400.0 nd=5277.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998799.5 end=(2053,9649) safe=400.0 nd=5277.0 risk=0.0
+t=5 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=587.4
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.5 end=(5233,6539) safe=400.0 nd=5029.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.9 end=(4585,7153) safe=400.0 nd=5029.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.7 end=(4575,8023) safe=400.0 nd=5029.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.7 end=(4074,8940) safe=400.0 nd=5029.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=366.5 end=(3065,10392) safe=400.0 nd=7415.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998898.9 end=(1958,9185) safe=400.0 nd=7415.0 risk=0.0
+t=6 meAlive=1 baseAlive=1 baseSt=0 nc=35 bestKind=0 bestScore=582.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999099.0 end=(5525,6297) safe=400.0 nd=2848.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.7 end=(5085,7096) safe=400.0 nd=2848.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999198.9 end=(4610,7767) safe=400.0 nd=2848.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999098.8 end=(4011,8444) safe=400.0 nd=2848.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=379.5 end=(3098,10120) safe=400.0 nd=7152.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998799.3 end=(1897,9137) safe=400.0 nd=7152.0 risk=0.0
+t=7 meAlive=1 baseAlive=1 baseSt=0 nc=35 bestKind=0 bestScore=577.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999099.6 end=(5525,6047) safe=400.0 nd=2854.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.0 end=(5085,6846) safe=400.0 nd=2854.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.1 end=(4610,7517) safe=400.0 nd=2854.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999099.7 end=(4011,8194) safe=400.0 nd=2854.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=391.1 end=(3098,9870) safe=400.0 nd=6923.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998699.1 end=(1801,9118) safe=400.0 nd=6923.0 risk=0.0
+t=8 meAlive=1 baseAlive=1 baseSt=0 nc=34 bestKind=1 bestScore=648.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999599.9 end=(4275,5797) safe=400.0 nd=2881.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.2 end=(5085,6596) safe=400.0 nd=2881.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.2 end=(4610,7267) safe=400.0 nd=2881.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.0 end=(4107,8175) safe=400.0 nd=2881.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=402.9 end=(3098,9620) safe=400.0 nd=6696.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998599.7 end=(1705,9099) safe=400.0 nd=6696.0 risk=0.0
+t=9 meAlive=1 baseAlive=1 baseSt=1 nc=20 bestKind=0 bestScore=639.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998599.3 end=(6521,5831) safe=400.0 nd=2930.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.0 end=(5108,6647) safe=400.0 nd=2930.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.8 end=(4649,7334) safe=400.0 nd=2930.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.1 end=(4058,8024) safe=400.0 nd=2930.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=249.4 end=(3146,9456) safe=400.0 nd=6527.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998499.7 end=(1754,9179) safe=400.0 nd=6527.0 risk=0.0
+t=10 meAlive=1 baseAlive=1 baseSt=2 nc=20 bestKind=0 bestScore=613.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998599.1 end=(6734,5743) safe=400.0 nd=2755.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.3 end=(5081,6511) safe=400.0 nd=2755.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.3 end=(4649,7158) safe=400.0 nd=2755.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.6 end=(4194,8052) safe=400.0 nd=2755.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=232.7 end=(3234,9493) safe=400.0 nd=6524.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998499.2 end=(1794,9207) safe=400.0 nd=6524.0 risk=0.0
+t=11 meAlive=1 baseAlive=1 baseSt=2 nc=20 bestKind=0 bestScore=308407.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99996279.2 end=(6697,5655) safe=400.0 nd=2999.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99997559.1 end=(5516,6567) safe=400.0 nd=2999.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99997879.8 end=(4826,7159) safe=400.0 nd=2999.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99997239.0 end=(4330,8080) safe=400.0 nd=2999.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=308219.8 end=(3322,9530) safe=400.0 nd=7666.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99995958.8 end=(1930,9004) safe=400.0 nd=7666.0 risk=0.0
+t=12 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=330467.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99996379.0 end=(6670,5577) safe=400.0 nd=9105.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99997339.1 end=(5730,6537) safe=400.0 nd=9105.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99997659.6 end=(5008,7155) safe=400.0 nd=9105.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99997019.0 end=(4476,8059) safe=400.0 nd=9105.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=330467.6 end=(3446,9489) safe=400.0 nd=7554.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99995418.7 end=(1945,9176) safe=400.0 nd=7554.0 risk=0.0
+t=13 meAlive=1 baseAlive=1 baseSt=0 nc=34 bestKind=0 bestScore=330467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99996379.6 end=(6675,5754) safe=400.0 nd=11335.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99997979.4 end=(5294,6507) safe=400.0 nd=11335.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99997979.7 end=(4862,7155) safe=400.0 nd=11335.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99997338.9 end=(4406,8049) safe=400.0 nd=11335.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99996059.0 end=(3446,9239) safe=400.0 nd=11335.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99995419.2 end=(1910,9435) safe=400.0 nd=11335.0 risk=0.0
+t=14 meAlive=1 baseAlive=1 baseSt=0 nc=34 bestKind=0 bestScore=467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998898.9 end=(6516,5655) safe=400.0 nd=9195.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.0 end=(5595,6519) safe=400.0 nd=9195.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.3 end=(4920,7041) safe=400.0 nd=9195.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.2 end=(4567,8130) safe=400.0 nd=9195.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998699.0 end=(3535,9066) safe=400.0 nd=9195.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=467.2 end=(2029,9257) safe=400.0 nd=7696.0 risk=0.0
+t=15 meAlive=1 baseAlive=1 baseSt=0 nc=33 bestKind=0 bestScore=467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=467.9 end=(7443,5332) safe=400.0 nd=6741.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.2 end=(5503,6131) safe=400.0 nd=6741.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.0 end=(5028,6802) safe=400.0 nd=6741.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.2 end=(4525,7710) safe=400.0 nd=6741.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998699.7 end=(3516,8655) safe=400.0 nd=6741.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=467.2 end=(2027,8865) safe=400.0 nd=9081.0 risk=0.0
+t=16 meAlive=1 baseAlive=1 baseSt=0 nc=33 bestKind=0 bestScore=468.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=467.2 end=(7724,5294) safe=400.0 nd=6639.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999298.9 end=(5572,6062) safe=400.0 nd=6639.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.3 end=(5144,6671) safe=400.0 nd=6639.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999299.4 end=(4526,7038) safe=400.0 nd=6639.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998699.6 end=(3807,8650) safe=400.0 nd=6639.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=468.0 end=(2326,8835) safe=400.0 nd=8800.0 risk=0.0
+t=17 meAlive=1 baseAlive=1 baseSt=0 nc=33 bestKind=0 bestScore=573.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=456.6 end=(7766,5370) safe=400.0 nd=2858.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999299.8 end=(5614,6138) safe=400.0 nd=2858.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.5 end=(5005,6609) safe=400.0 nd=2858.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999298.9 end=(4534,7218) safe=400.0 nd=2858.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998799.2 end=(3766,8620) safe=400.0 nd=2858.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=467.0 end=(2230,9066) safe=400.0 nd=5175.0 risk=0.0
+t=18 meAlive=1 baseAlive=1 baseSt=0 nc=33 bestKind=0 bestScore=592.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=592.6 end=(7926,5225) safe=400.0 nd=2398.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.1 end=(6005,6088) safe=400.0 nd=2398.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.7 end=(5338,6569) safe=400.0 nd=2398.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999199.6 end=(4812,7175) safe=400.0 nd=2398.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998799.2 end=(3992,8312) safe=400.0 nd=2398.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=467.3 end=(2505,8752) safe=400.0 nd=5553.0 risk=0.0
+t=19 meAlive=1 baseAlive=1 baseSt=0 nc=33 bestKind=0 bestScore=587.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=587.9 end=(8176,5225) safe=400.0 nd=2489.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.0 end=(6255,6089) safe=400.0 nd=2489.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.8 end=(5592,6641) safe=400.0 nd=2489.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999299.6 end=(4959,7050) safe=400.0 nd=2489.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.0 end=(4249,8152) safe=400.0 nd=2489.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=467.3 end=(2778,8829) safe=400.0 nd=12624.0 risk=0.0
+t=20 meAlive=1 baseAlive=1 baseSt=0 nc=33 bestKind=0 bestScore=467.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=447.9 end=(8426,5225) safe=400.0 nd=7499.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.2 end=(6505,6089) safe=400.0 nd=7499.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.0 end=(5665,6464) safe=400.0 nd=7499.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999499.3 end=(5017,6588) safe=400.0 nd=7499.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.3 end=(4499,8152) safe=400.0 nd=7499.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=467.8 end=(3028,8829) safe=400.0 nd=12400.0 risk=0.0
+t=21 meAlive=1 baseAlive=1 baseSt=0 nc=33 bestKind=0 bestScore=132665.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=132665.0 end=(7146,7381) safe=400.0 nd=1377.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.4 end=(6085,6036) safe=400.0 nd=1377.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.7 end=(5530,6426) safe=400.0 nd=1377.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999499.4 end=(5044,6750) safe=400.0 nd=1377.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999099.3 end=(4468,7864) safe=400.0 nd=1377.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999099.4 end=(3508,7674) safe=400.0 nd=1377.0 risk=0.0
+t=22 meAlive=1 baseAlive=1 baseSt=0 nc=35 bestKind=0 bestScore=110583.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999098.9 end=(4617,7574) safe=400.0 nd=3633.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99998599.4 end=(4511,8294) safe=400.0 nd=3633.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999599.1 end=(5603,6249) safe=400.0 nd=3633.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999499.3 end=(5309,6727) safe=400.0 nd=3633.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999399.1 end=(4791,7041) safe=400.0 nd=3633.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999099.3 end=(3896,7582) safe=400.0 nd=3633.0 risk=0.0
+t=23 meAlive=1 baseAlive=1 baseSt=0 nc=33 bestKind=3 bestScore=154448.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=622.3 end=(8895,5187) safe=400.0 nd=1822.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.6 end=(6507,5832) safe=400.0 nd=1822.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.5 end=(5957,6145) safe=400.0 nd=1822.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999499.6 end=(5503,6411) safe=400.0 nd=1822.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999199.8 end=(4976,7241) safe=400.0 nd=1822.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=479.7 end=(3493,8683) safe=400.0 nd=5147.0 risk=0.0
+t=24 meAlive=1 baseAlive=1 baseSt=7 nc=23 bestKind=0 bestScore=198588.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99997059.4 end=(6895,2187) safe=400.0 nd=3844.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99997379.5 end=(6512,2859) safe=400.0 nd=3844.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99997699.2 end=(5957,3249) safe=400.0 nd=3844.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99997698.9 end=(5471,3573) safe=400.0 nd=3844.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=198572.8 end=(4895,4437) safe=400.0 nd=3288.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=198533.7 end=(4031,4266) safe=400.0 nd=4070.0 risk=0.0
+t=25 meAlive=1 baseAlive=1 baseSt=7 nc=23 bestKind=0 bestScore=242570.5
+   cand0 kind=0 act=0 dir=(1000,0) sc=242569.5 end=(2404,3178) safe=400.0 nd=5550.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=242569.9 end=(2404,3178) safe=400.0 nd=5550.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=242569.5 end=(2404,3178) safe=400.0 nd=5550.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=242570.5 end=(2404,3178) safe=400.0 nd=5550.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=242570.2 end=(2404,3178) safe=400.0 nd=5550.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=242569.5 end=(2404,3178) safe=400.0 nd=5550.0 risk=0.0
+t=26 meAlive=1 baseAlive=1 baseSt=7 nc=23 bestKind=0 bestScore=648.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=562.3 end=(7645,2187) safe=400.0 nd=3004.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99998699.5 end=(6974,3051) safe=400.0 nd=3004.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99998699.6 end=(6488,3780) safe=400.0 nd=3004.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=648.0 end=(5951,4728) safe=400.0 nd=1798.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.7 end=(4895,3937) safe=400.0 nd=1798.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998899.1 end=(4223,3804) safe=400.0 nd=1798.0 risk=0.0
+t=27 meAlive=1 baseAlive=1 baseSt=7 nc=24 bestKind=0 bestScore=647.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999299.1 end=(5895,2187) safe=400.0 nd=3946.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999299.4 end=(5819,2571) safe=400.0 nd=3946.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.6 end=(5603,2895) safe=400.0 nd=3946.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=647.7 end=(6047,4959) safe=400.0 nd=1852.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998999.0 end=(4895,3937) safe=400.0 nd=1852.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998999.0 end=(4223,3804) safe=400.0 nd=1852.0 risk=0.0
+t=28 meAlive=1 baseAlive=1 baseSt=7 nc=24 bestKind=0 bestScore=622.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999399.8 end=(5895,2187) safe=400.0 nd=5498.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.6 end=(5819,2571) safe=400.0 nd=5498.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.8 end=(5603,2895) safe=400.0 nd=5498.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=622.7 end=(6143,5190) safe=400.0 nd=1937.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999099.0 end=(4895,3937) safe=400.0 nd=1937.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999099.5 end=(4223,3804) safe=400.0 nd=1937.0 risk=0.0
+t=29 meAlive=1 baseAlive=1 baseSt=7 nc=24 bestKind=0 bestScore=622.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999499.7 end=(5895,2187) safe=400.0 nd=5726.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999499.5 end=(5819,2571) safe=400.0 nd=5726.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.5 end=(5603,2895) safe=400.0 nd=5726.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=622.9 end=(6239,5421) safe=400.0 nd=2049.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999199.5 end=(4895,3937) safe=400.0 nd=2049.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999199.3 end=(4223,3804) safe=400.0 nd=2049.0 risk=0.0
+t=30 meAlive=1 baseAlive=1 baseSt=7 nc=24 bestKind=0 bestScore=607.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999599.8 end=(5895,2187) safe=400.0 nd=5955.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999599.2 end=(5819,2571) safe=400.0 nd=5955.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999599.0 end=(5603,2895) safe=400.0 nd=5955.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999299.8 end=(5567,3804) safe=400.0 nd=5955.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999299.5 end=(4895,3937) safe=400.0 nd=5955.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999298.9 end=(4223,3804) safe=400.0 nd=5955.0 risk=0.0
+t=31 meAlive=1 baseAlive=1 baseSt=0 nc=24 bestKind=0 bestScore=573.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999699.0 end=(5895,2187) safe=400.0 nd=5473.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999699.7 end=(5819,2571) safe=400.0 nd=5473.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999699.3 end=(5603,2895) safe=400.0 nd=5473.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999399.7 end=(5567,3804) safe=400.0 nd=5473.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999399.5 end=(4895,3937) safe=400.0 nd=5473.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999399.6 end=(4223,3804) safe=400.0 nd=5473.0 risk=0.0
+t=32 meAlive=1 baseAlive=1 baseSt=0 nc=24 bestKind=0 bestScore=571.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999699.7 end=(5522,2445) safe=400.0 nd=5701.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999699.0 end=(5480,2780) safe=400.0 nd=5701.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.0 end=(5853,3603) safe=400.0 nd=5701.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999499.5 end=(5267,3745) safe=400.0 nd=5701.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999499.0 end=(4718,3864) safe=400.0 nd=5701.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999499.4 end=(4142,3750) safe=400.0 nd=5701.0 risk=0.0
+t=33 meAlive=1 baseAlive=1 baseSt=0 nc=24 bestKind=0 bestScore=565.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999799.0 end=(5541,2531) safe=400.0 nd=2824.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999799.5 end=(5484,2819) safe=400.0 nd=2824.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.2 end=(5853,3593) safe=400.0 nd=2824.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999599.4 end=(5271,3686) safe=400.0 nd=2824.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999599.4 end=(4791,3781) safe=400.0 nd=2824.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999599.2 end=(4311,3686) safe=400.0 nd=2824.0 risk=0.0
+t=34 meAlive=1 baseAlive=1 baseSt=0 nc=31 bestKind=1 bestScore=286407.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999599.1 end=(5668,2789) safe=400.0 nd=3746.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999499.4 end=(5838,3316) safe=400.0 nd=3746.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999699.4 end=(5218,3416) safe=400.0 nd=3746.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999699.3 end=(4971,3627) safe=400.0 nd=3746.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999699.5 end=(4614,3708) safe=400.0 nd=3746.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999699.6 end=(4230,3632) safe=400.0 nd=3746.0 risk=0.0
+t=35 meAlive=1 baseAlive=1 baseSt=1 nc=23 bestKind=0 bestScore=308535.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998839.1 end=(5746,2770) safe=400.0 nd=6614.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99998519.5 end=(5890,3298) safe=400.0 nd=6614.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=308342.4 end=(7186,5335) safe=400.0 nd=4479.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99995638.7 end=(6013,6118) safe=400.0 nd=4479.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=308516.8 end=(4621,6395) safe=400.0 nd=6107.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=308349.1 end=(3229,6118) safe=400.0 nd=7512.0 risk=0.0
+t=36 meAlive=1 baseAlive=1 baseSt=2 nc=23 bestKind=0 bestScore=330467.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998619.8 end=(5885,2894) safe=400.0 nd=4560.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999259.1 end=(5327,3182) safe=400.0 nd=4560.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999579.8 end=(4988,3247) safe=400.0 nd=4560.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999579.8 end=(4827,3355) safe=400.0 nd=4560.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999579.5 end=(4635,3394) safe=400.0 nd=4560.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999579.2 end=(4443,3355) safe=400.0 nd=4560.0 risk=0.0
+t=37 meAlive=1 baseAlive=1 baseSt=2 nc=24 bestKind=0 bestScore=467.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=467.6 end=(8497,2600) safe=400.0 nd=4724.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=467.4 end=(8318,4357) safe=400.0 nd=3156.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99998499.4 end=(7493,5589) safe=400.0 nd=3156.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998598.9 end=(6142,6195) safe=400.0 nd=3156.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999699.2 end=(4750,3721) safe=400.0 nd=3156.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999699.1 end=(4414,3654) safe=400.0 nd=3156.0 risk=0.0
+t=38 meAlive=1 baseAlive=1 baseSt=0 nc=26 bestKind=0 bestScore=518.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=280.3 end=(8747,2600) safe=400.0 nd=4335.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=280.4 end=(8535,4446) safe=400.0 nd=2730.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=283.9 end=(7707,5678) safe=400.0 nd=2532.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998699.7 end=(6219,6080) safe=400.0 nd=2532.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=507.6 end=(4888,6820) safe=400.0 nd=4102.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999699.2 end=(4539,3720) safe=400.0 nd=4102.0 risk=0.0
+t=39 meAlive=1 baseAlive=1 baseSt=0 nc=26 bestKind=0 bestScore=311.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=309.0 end=(8100,3117) safe=400.0 nd=5717.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=300.1 end=(8565,4604) safe=400.0 nd=4169.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99998699.5 end=(7355,5542) safe=400.0 nd=4169.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998799.2 end=(6125,6067) safe=400.0 nd=4169.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998499.5 end=(4877,7064) safe=400.0 nd=4169.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999699.4 end=(4493,3988) safe=400.0 nd=4169.0 risk=0.0
+R 2 11002 76 0 a2f7b07b9c577d32 | 0 1 3.0000 2 -1 0 -1 4 0 1 3 0 0 2 2 0 0 0 0 0 59 10 0 | 1 3 1.0000 0 72 1 2 1 0 0 0 0 0 0 0 0 0 0 0 0 39 0 0 | 2 2 2.0000 1 75 1 0 2 0 0 1 0 0 1 1 0 0 0 0 0 32 4 0 | 3 4 0.0000 0 42 1 0 2 0 0 1 0 0 1 0 0 0 0 0 0 31 4 0
+t=0 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=564.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=395.7 end=(6227,2441) safe=400.0 nd=8538.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99998799.6 end=(5230,3689) safe=400.0 nd=8538.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99998799.0 end=(4528,4742) safe=400.0 nd=8538.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998699.5 end=(3675,5590) safe=400.0 nd=8538.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=538.6 end=(2227,4600) safe=400.0 nd=5174.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998799.4 end=(979,5444) safe=400.0 nd=5174.0 risk=0.0
+t=1 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=564.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=411.9 end=(6131,2769) safe=400.0 nd=8208.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99998799.7 end=(5183,3960) safe=400.0 nd=8208.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99998799.1 end=(4514,4992) safe=400.0 nd=8208.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998699.0 end=(3717,5702) safe=400.0 nd=8208.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=538.8 end=(2213,4600) safe=400.0 nd=5173.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998799.2 end=(965,5694) safe=400.0 nd=5173.0 risk=0.0
+t=2 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=564.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998698.8 end=(5617,3019) safe=400.0 nd=9523.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99998799.5 end=(5169,4210) safe=400.0 nd=9523.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99998899.0 end=(4323,5065) safe=400.0 nd=9523.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998699.0 end=(3726,5715) safe=400.0 nd=9523.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=538.6 end=(2199,4600) safe=400.0 nd=5172.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998899.5 end=(1047,5713) safe=400.0 nd=5172.0 risk=0.0
+t=3 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=569.2
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998698.9 end=(5605,3268) safe=400.0 nd=9278.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99998798.8 end=(5157,4459) safe=400.0 nd=9278.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99998999.6 end=(4133,5138) safe=400.0 nd=9278.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998699.7 end=(3708,5688) safe=400.0 nd=9278.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=538.6 end=(2186,4600) safe=400.0 nd=5171.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999099.7 end=(1226,5501) safe=400.0 nd=5171.0 risk=0.0
+t=4 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=580.5
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998899.8 end=(5090,3519) safe=400.0 nd=9034.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99998998.8 end=(4680,4518) safe=400.0 nd=9034.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99998999.3 end=(4119,5388) safe=400.0 nd=9034.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998698.8 end=(3687,5656) safe=400.0 nd=9034.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=538.7 end=(2172,4600) safe=400.0 nd=5170.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999199.3 end=(1308,5520) safe=400.0 nd=5170.0 risk=0.0
+t=5 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=622.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998898.8 end=(5076,3769) safe=400.0 nd=8790.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99998999.0 end=(4666,4768) safe=400.0 nd=8790.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99998999.0 end=(4152,5586) safe=400.0 nd=8790.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998698.9 end=(3682,5619) safe=400.0 nd=8790.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=622.1 end=(2158,4600) safe=400.0 nd=2184.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999399.8 end=(1446,5289) safe=400.0 nd=2184.0 risk=0.0
+t=6 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=622.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998899.1 end=(5158,3691) safe=400.0 nd=5737.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99998999.7 end=(4699,4747) safe=400.0 nd=5737.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99998998.9 end=(4152,5586) safe=400.0 nd=5737.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998699.0 end=(3682,5619) safe=400.0 nd=5737.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=622.8 end=(2158,4600) safe=400.0 nd=2184.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999499.2 end=(1542,5058) safe=400.0 nd=2184.0 risk=0.0
+t=7 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=622.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998898.9 end=(5085,4014) safe=400.0 nd=5737.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99998999.0 end=(4676,5012) safe=400.0 nd=5737.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.3 end=(4013,5448) safe=400.0 nd=5737.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998698.8 end=(3682,5619) safe=400.0 nd=5737.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=622.7 end=(2158,4600) safe=400.0 nd=2184.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999599.9 end=(1566,5016) safe=400.0 nd=2184.0 risk=0.0
+t=8 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=622.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998899.2 end=(5085,4264) safe=400.0 nd=5512.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999198.9 end=(4214,5070) safe=400.0 nd=5512.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.0 end=(4013,5448) safe=400.0 nd=5512.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998699.4 end=(3682,5619) safe=400.0 nd=5512.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=622.7 end=(2158,4600) safe=400.0 nd=2184.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999499.7 end=(1418,5371) safe=400.0 nd=2184.0 risk=0.0
+t=9 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=622.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999099.2 end=(4585,4514) safe=400.0 nd=5290.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.5 end=(4231,5087) safe=400.0 nd=5290.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.0 end=(4013,5448) safe=400.0 nd=5290.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998699.3 end=(3682,5619) safe=400.0 nd=5290.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=622.7 end=(2158,4600) safe=400.0 nd=2184.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999499.0 end=(1410,5420) safe=400.0 nd=2184.0 risk=0.0
+t=10 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=622.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999099.8 end=(4658,4600) safe=400.0 nd=5069.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.6 end=(4259,5093) safe=400.0 nd=5069.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.5 end=(4013,5448) safe=400.0 nd=5069.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998699.2 end=(3682,5619) safe=400.0 nd=5069.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=622.1 end=(2158,4600) safe=400.0 nd=2184.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999499.5 end=(1410,5420) safe=400.0 nd=2184.0 risk=0.0
+t=11 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=622.2
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999098.9 end=(4658,4600) safe=400.0 nd=4931.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.0 end=(4259,5093) safe=400.0 nd=4931.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.3 end=(4013,5448) safe=400.0 nd=4931.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998699.3 end=(3682,5619) safe=400.0 nd=4931.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=622.2 end=(2158,4600) safe=400.0 nd=2184.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999499.8 end=(1410,5420) safe=400.0 nd=2184.0 risk=0.0
+t=12 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=622.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999099.2 end=(4658,4600) safe=400.0 nd=4931.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.5 end=(4259,5093) safe=400.0 nd=4931.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.7 end=(4013,5448) safe=400.0 nd=4931.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998699.6 end=(3682,5619) safe=400.0 nd=4931.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=622.9 end=(2158,4600) safe=400.0 nd=2184.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999499.4 end=(1410,5420) safe=400.0 nd=2184.0 risk=0.0
+t=13 meAlive=1 baseAlive=1 baseSt=0 nc=34 bestKind=0 bestScore=357.2
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999099.0 end=(4658,4600) safe=400.0 nd=4931.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.0 end=(4259,5093) safe=400.0 nd=4931.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.8 end=(4013,5448) safe=400.0 nd=4931.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999599.3 end=(2638,4600) safe=400.0 nd=4931.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999699.2 end=(2158,4600) safe=400.0 nd=4931.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999699.0 end=(1602,4958) safe=400.0 nd=4931.0 risk=0.0
+t=14 meAlive=1 baseAlive=1 baseSt=0 nc=32 bestKind=1 bestScore=383.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99998999.4 end=(5085,4423) safe=400.0 nd=10606.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999299.9 end=(4184,5080) safe=400.0 nd=10606.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.7 end=(4013,5448) safe=400.0 nd=10606.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998898.8 end=(3689,5664) safe=400.0 nd=10606.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=383.0 end=(2416,4600) safe=400.0 nd=11360.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999399.0 end=(1615,4890) safe=400.0 nd=11360.0 risk=0.0
+R 3 11003 90 2 7cc172481ce17975 | 0 4 0.0000 0 14 1 3 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 | 1 3 1.0000 0 69 1 3 1 0 0 2 0 0 0 0 0 0 0 0 0 20 8 0 | 2 1 3.0000 1 -1 0 -1 1 1 0 1 1 0 0 1 0 0 0 0 0 2 4 0 | 3 2 2.0000 2 89 1 2 3 0 1 4 0 0 2 2 0 0 0 0 1 72 15 0
+t=0 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=382.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999599.7 end=(18109,6194) safe=0.0 nd=-1.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999699.0 end=(17783,6578) safe=0.0 nd=-1.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999699.0 end=(17567,6902) safe=0.0 nd=-1.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999399.2 end=(17531,7811) safe=0.0 nd=-1.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999099.3 end=(16859,8694) safe=0.0 nd=-1.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=357.1 end=(15323,9890) safe=400.0 nd=14758.0 risk=0.0
+t=1 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=382.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999399.7 end=(18236,6452) safe=400.0 nd=14363.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999599.2 end=(17675,6883) safe=400.0 nd=14363.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.2 end=(17640,7433) safe=400.0 nd=14363.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999299.5 end=(17423,8214) safe=400.0 nd=14363.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999199.2 end=(16682,8621) safe=400.0 nd=14363.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998499.1 end=(15146,10067) safe=400.0 nd=14363.0 risk=0.0
+t=2 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=382.4
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999599.3 end=(17559,6629) safe=400.0 nd=14343.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999498.9 end=(17729,7156) safe=400.0 nd=14343.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.6 end=(17640,7787) safe=400.0 nd=14343.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999399.7 end=(17150,8160) safe=400.0 nd=14343.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999299.5 end=(16505,8548) safe=400.0 nd=14343.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998599.2 end=(15065,10013) safe=400.0 nd=14343.0 risk=0.0
+t=3 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=382.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999499.3 end=(17538,6691) safe=400.0 nd=15529.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.9 end=(17679,7316) safe=400.0 nd=15529.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.8 end=(17528,8028) safe=400.0 nd=15529.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999199.6 end=(17043,8684) safe=400.0 nd=15529.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.1 end=(16251,9629) safe=400.0 nd=15529.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=357.6 end=(14738,10340) safe=400.0 nd=14333.0 risk=0.0
+t=4 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=382.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999399.4 end=(17557,6787) safe=400.0 nd=15286.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999299.4 end=(17679,7508) safe=400.0 nd=15286.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.1 end=(17297,8124) safe=400.0 nd=15286.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999299.0 end=(16716,8549) safe=400.0 nd=15286.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.1 end=(16020,9725) safe=400.0 nd=15286.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=357.2 end=(14617,10459) safe=400.0 nd=14256.0 risk=0.0
+t=5 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=382.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999299.8 end=(17576,6883) safe=400.0 nd=15044.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.0 end=(17679,7700) safe=400.0 nd=15044.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.4 end=(17066,8220) safe=400.0 nd=15044.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999199.0 end=(16581,8876) safe=400.0 nd=15044.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998998.9 end=(15789,9571) safe=400.0 nd=15044.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998499.2 end=(14575,10555) safe=400.0 nd=15044.0 risk=0.0
+t=6 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=382.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.6 end=(17595,6979) safe=400.0 nd=14802.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.7 end=(17679,7892) safe=400.0 nd=14802.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.5 end=(17012,8493) safe=400.0 nd=14802.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.8 end=(16542,9434) safe=400.0 nd=14802.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998999.2 end=(15558,9667) safe=400.0 nd=14802.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998498.7 end=(14532,10643) safe=400.0 nd=14802.0 risk=0.0
+t=7 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=647.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.1 end=(17634,7034) safe=400.0 nd=14561.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.4 end=(17710,7988) safe=400.0 nd=14561.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.7 end=(16993,8621) safe=400.0 nd=14561.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.2 end=(16456,9569) safe=400.0 nd=14561.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998898.8 end=(15400,10028) safe=400.0 nd=14561.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998598.9 end=(14594,10521) safe=400.0 nd=14561.0 risk=0.0
+t=8 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=623.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.3 end=(17634,7130) safe=400.0 nd=1946.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.5 end=(17710,8084) safe=400.0 nd=1946.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.7 end=(16816,8540) safe=400.0 nd=1946.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.6 end=(16456,9665) safe=400.0 nd=1946.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998898.8 end=(15400,10124) safe=400.0 nd=1946.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998599.1 end=(14545,10599) safe=400.0 nd=1946.0 risk=0.0
+t=9 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=647.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.7 end=(17617,6961) safe=400.0 nd=1898.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999098.9 end=(17652,7880) safe=400.0 nd=1898.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.1 end=(17114,8648) safe=400.0 nd=1898.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998899.5 end=(16518,9619) safe=400.0 nd=1898.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998799.1 end=(15400,10086) safe=400.0 nd=1898.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998499.0 end=(14569,10564) safe=400.0 nd=1898.0 risk=0.0
+t=10 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=662.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.5 end=(17648,7016) safe=400.0 nd=2169.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.0 end=(17710,7976) safe=400.0 nd=2169.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.7 end=(16993,8609) safe=400.0 nd=2169.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.0 end=(16456,9557) safe=400.0 nd=2169.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.7 end=(15400,10016) safe=400.0 nd=2169.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998599.1 end=(14599,10509) safe=400.0 nd=2169.0 risk=0.0
+t=11 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=647.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.0 end=(17612,6835) safe=400.0 nd=1938.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.6 end=(17648,7751) safe=400.0 nd=1938.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.7 end=(17110,8516) safe=400.0 nd=1938.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998899.7 end=(16516,9486) safe=400.0 nd=1938.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998699.2 end=(15400,10202) safe=400.0 nd=1938.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=522.2 end=(14624,10428) safe=400.0 nd=5500.0 risk=0.0
+t=12 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=656.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.8 end=(17649,6887) safe=400.0 nd=2144.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.1 end=(17710,7847) safe=400.0 nd=2144.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.4 end=(17170,8657) safe=400.0 nd=2144.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998899.1 end=(16552,9659) safe=400.0 nd=2144.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998799.1 end=(15400,10137) safe=400.0 nd=2144.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998498.7 end=(14549,10594) safe=400.0 nd=2144.0 risk=0.0
+t=13 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=647.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.0 end=(17610,6699) safe=400.0 nd=2414.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.4 end=(17646,7613) safe=400.0 nd=2414.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.8 end=(17109,8378) safe=400.0 nd=2414.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998899.7 end=(16515,9347) safe=400.0 nd=2414.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998698.8 end=(15400,10063) safe=400.0 nd=2414.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=537.5 end=(14686,10298) safe=400.0 nd=5209.0 risk=0.0
+t=14 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=509.2
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.6 end=(17649,6749) safe=400.0 nd=2329.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.5 end=(17710,7709) safe=400.0 nd=2329.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999098.9 end=(17170,8519) safe=400.0 nd=2329.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998899.6 end=(16552,9521) safe=400.0 nd=2329.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998698.9 end=(15400,10249) safe=400.0 nd=2329.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=382.0 end=(14613,10470) safe=400.0 nd=10452.0 risk=0.0
+t=15 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=456.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.5 end=(17650,6749) safe=400.0 nd=4070.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.8 end=(17710,7709) safe=400.0 nd=4070.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.4 end=(17170,8519) safe=400.0 nd=4070.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998899.2 end=(16552,9521) safe=400.0 nd=4070.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998699.2 end=(15400,10249) safe=400.0 nd=4070.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=382.2 end=(14613,10470) safe=400.0 nd=10499.0 risk=0.0
+t=16 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=451.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.7 end=(17634,6851) safe=400.0 nd=11006.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.7 end=(17710,7805) safe=400.0 nd=11006.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.1 end=(17170,8615) safe=400.0 nd=11006.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998899.5 end=(16552,9617) safe=400.0 nd=11006.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998799.1 end=(15400,10095) safe=400.0 nd=11006.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998499.0 end=(14570,10562) safe=400.0 nd=11006.0 risk=0.0
+t=17 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=382.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.8 end=(17634,6947) safe=400.0 nd=10097.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.1 end=(17710,7901) safe=400.0 nd=10097.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.8 end=(16993,8534) safe=400.0 nd=10097.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998899.2 end=(16552,9713) safe=400.0 nd=10097.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998799.0 end=(15400,10191) safe=400.0 nd=10097.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998498.8 end=(14529,10654) safe=400.0 nd=10097.0 risk=0.0
+t=18 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=357.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.4 end=(17604,7150) safe=400.0 nd=9570.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.5 end=(17710,8078) safe=400.0 nd=9570.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.4 end=(16816,8534) safe=400.0 nd=9570.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.2 end=(16456,9659) safe=400.0 nd=9570.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.8 end=(15400,10118) safe=400.0 nd=9570.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998599.6 end=(14549,10594) safe=400.0 nd=9570.0 risk=0.0
+t=19 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=382.5
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.0 end=(17604,7327) safe=400.0 nd=11611.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999299.5 end=(17248,8063) safe=400.0 nd=11611.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.2 end=(16639,8534) safe=400.0 nd=11611.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999099.7 end=(16360,9605) safe=400.0 nd=11611.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998999.5 end=(15400,10045) safe=400.0 nd=11611.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998698.8 end=(14576,10553) safe=400.0 nd=11611.0 risk=0.0
+t=20 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=382.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.5 end=(17634,7397) safe=400.0 nd=11357.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.0 end=(17017,8063) safe=400.0 nd=11357.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.5 end=(16639,8630) safe=400.0 nd=11357.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999099.4 end=(16360,9701) safe=400.0 nd=11357.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998998.8 end=(15400,10141) safe=400.0 nd=11357.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998699.6 end=(14532,10639) safe=400.0 nd=11357.0 risk=0.0
+t=21 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=0 bestScore=357.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999198.9 end=(17634,7493) safe=400.0 nd=10415.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.8 end=(17017,8159) safe=400.0 nd=10415.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.0 end=(16639,8726) safe=400.0 nd=10415.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999199.7 end=(16264,9566) safe=400.0 nd=10415.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998999.0 end=(15400,10237) safe=400.0 nd=10415.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998799.6 end=(14595,10517) safe=400.0 nd=10415.0 risk=0.0
+t=22 meAlive=1 baseAlive=1 baseSt=0 nc=30 bestKind=3 bestScore=494.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.4 end=(17604,7696) safe=400.0 nd=9879.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.8 end=(17017,8336) safe=400.0 nd=9879.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.3 end=(16639,8903) safe=400.0 nd=9879.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999299.5 end=(16168,9512) safe=400.0 nd=9879.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999099.1 end=(15400,10164) safe=400.0 nd=9879.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998799.3 end=(14521,10690) safe=400.0 nd=9879.0 risk=0.0
+t=23 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=666.3
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999199.1 end=(18020,5544) safe=400.0 nd=2764.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999099.1 end=(18213,5832) safe=400.0 nd=2764.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999099.0 end=(18051,6075) safe=400.0 nd=2764.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998898.9 end=(18000,6699) safe=400.0 nd=2764.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998999.0 end=(17520,6544) safe=400.0 nd=2764.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=357.4 end=(16656,7623) safe=400.0 nd=12936.0 risk=0.0
+t=24 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=357.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999299.1 end=(18020,5544) safe=400.0 nd=11510.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999199.3 end=(18213,5832) safe=400.0 nd=11510.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999199.7 end=(18051,6075) safe=400.0 nd=11510.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.7 end=(18000,6699) safe=400.0 nd=11510.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999099.5 end=(17520,6544) safe=400.0 nd=11510.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=357.4 end=(16560,7854) safe=400.0 nd=12196.0 risk=0.0
+t=25 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=550.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999399.3 end=(18020,5544) safe=400.0 nd=11180.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999299.6 end=(18213,5832) safe=400.0 nd=11180.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999299.4 end=(18051,6075) safe=400.0 nd=11180.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999099.0 end=(18000,6699) safe=400.0 nd=11180.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999199.8 end=(17520,6544) safe=400.0 nd=11180.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=357.5 end=(16464,8085) safe=400.0 nd=12115.0 risk=0.0
+t=26 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=570.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999499.5 end=(18020,5544) safe=400.0 nd=11157.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.0 end=(18213,5832) safe=400.0 nd=11157.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.2 end=(18051,6075) safe=400.0 nd=11157.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999199.6 end=(18000,6699) safe=400.0 nd=11157.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999299.8 end=(17520,6544) safe=400.0 nd=11157.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=357.1 end=(16368,8316) safe=400.0 nd=12008.0 risk=0.0
+t=27 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=-99999499.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999599.9 end=(18020,5544) safe=400.0 nd=11184.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999499.4 end=(18213,5832) safe=400.0 nd=11184.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.2 end=(18051,6075) safe=400.0 nd=11184.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999499.2 end=(17808,6237) safe=400.0 nd=11184.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999499.0 end=(17520,6294) safe=400.0 nd=11184.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999499.4 end=(17232,6237) safe=400.0 nd=11184.0 risk=0.0
+t=28 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=517.6
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999699.7 end=(18020,5544) safe=400.0 nd=11184.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999599.4 end=(18213,5832) safe=400.0 nd=11184.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999599.2 end=(18051,6075) safe=400.0 nd=11184.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999399.9 end=(18000,6699) safe=400.0 nd=11184.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999499.4 end=(17520,6544) safe=400.0 nd=11184.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=428.8 end=(16176,8778) safe=400.0 nd=5679.0 risk=0.0
+t=29 meAlive=1 baseAlive=1 baseSt=7 nc=20 bestKind=0 bestScore=579.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999799.1 end=(18020,5544) safe=400.0 nd=3897.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999699.1 end=(18213,5832) safe=400.0 nd=3897.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999699.9 end=(18051,6075) safe=400.0 nd=3897.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999499.5 end=(18000,6699) safe=400.0 nd=3897.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999599.6 end=(17520,6544) safe=400.0 nd=3897.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=416.8 end=(16080,9009) safe=400.0 nd=5920.0 risk=0.0
+t=30 meAlive=1 baseAlive=1 baseSt=0 nc=24 bestKind=0 bestScore=382.1
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999899.8 end=(18020,5544) safe=400.0 nd=2837.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999799.1 end=(18213,5832) safe=400.0 nd=2837.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999799.7 end=(18051,6075) safe=400.0 nd=2837.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999599.9 end=(18000,6699) safe=400.0 nd=2837.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999699.7 end=(17520,6544) safe=400.0 nd=2837.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=382.1 end=(15984,9240) safe=400.0 nd=11254.0 risk=0.0
+t=31 meAlive=1 baseAlive=1 baseSt=0 nc=27 bestKind=1 bestScore=242467.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999799.7 end=(18036,5867) safe=-100000.0 nd=3442.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999799.7 end=(18022,6102) safe=-100000.0 nd=3442.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999699.3 end=(18105,6488) safe=-100000.0 nd=3442.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999699.5 end=(17808,6699) safe=-100000.0 nd=3442.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99999199.8 end=(17424,8025) safe=-100000.0 nd=3442.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998599.0 end=(15984,9240) safe=-100000.0 nd=3442.0 risk=0.0
+t=32 meAlive=1 baseAlive=1 baseSt=1 nc=23 bestKind=0 bestScore=264467.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999699.5 end=(18002,5760) safe=400.0 nd=10760.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999599.6 end=(18184,6096) safe=400.0 nd=10760.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999279.4 end=(18172,6555) safe=400.0 nd=10760.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999599.2 end=(17713,6567) safe=400.0 nd=10760.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99997679.8 end=(17377,8135) safe=400.0 nd=10760.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99996399.2 end=(16081,8877) safe=400.0 nd=10760.0 risk=0.0
+t=33 meAlive=1 baseAlive=1 baseSt=2 nc=23 bestKind=0 bestScore=242467.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999699.6 end=(18003,5779) safe=400.0 nd=10056.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999599.5 end=(18176,6163) safe=400.0 nd=10056.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.2 end=(18137,6663) safe=400.0 nd=10056.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999599.5 end=(17637,6702) safe=400.0 nd=10056.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998218.9 end=(17253,8029) safe=400.0 nd=10056.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99996939.0 end=(16005,8781) safe=400.0 nd=10056.0 risk=0.0
+t=34 meAlive=1 baseAlive=1 baseSt=2 nc=23 bestKind=0 bestScore=264467.7
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999699.3 end=(18013,5827) safe=400.0 nd=11298.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999599.3 end=(18177,6259) safe=400.0 nd=11298.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999599.2 end=(17934,6623) safe=400.0 nd=11298.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999599.8 end=(17570,6866) safe=400.0 nd=11298.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99997999.2 end=(17138,8202) safe=400.0 nd=11298.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99997039.1 end=(15938,8714) safe=400.0 nd=11298.0 risk=0.0
+t=35 meAlive=1 baseAlive=1 baseSt=0 nc=23 bestKind=0 bestScore=467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999599.1 end=(18156,5764) safe=400.0 nd=11855.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999599.1 end=(18063,6211) safe=400.0 nd=11855.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999599.7 end=(17814,6592) safe=400.0 nd=11855.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999499.5 end=(17539,7086) safe=400.0 nd=11855.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.7 end=(16998,8715) safe=400.0 nd=11855.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998799.4 end=(15773,8753) safe=400.0 nd=11855.0 risk=0.0
+t=36 meAlive=1 baseAlive=1 baseSt=0 nc=23 bestKind=0 bestScore=468.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999499.9 end=(18056,5636) safe=400.0 nd=6167.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.5 end=(18178,6259) safe=400.0 nd=6167.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.4 end=(17654,6611) safe=400.0 nd=6167.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999199.4 end=(17506,7612) safe=400.0 nd=6167.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.3 end=(16700,8545) safe=400.0 nd=6167.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998899.2 end=(15601,8360) safe=400.0 nd=6167.0 risk=0.0
+t=37 meAlive=1 baseAlive=1 baseSt=0 nc=23 bestKind=0 bestScore=468.0
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999599.2 end=(18042,5683) safe=400.0 nd=5281.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999499.7 end=(18178,6259) safe=400.0 nd=5281.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999599.0 end=(17677,6568) safe=400.0 nd=5281.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999299.3 end=(17560,7531) safe=400.0 nd=5281.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998899.0 end=(16792,8683) safe=400.0 nd=5281.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998998.9 end=(15736,8224) safe=400.0 nd=5281.0 risk=0.0
+t=38 meAlive=1 baseAlive=1 baseSt=0 nc=23 bestKind=0 bestScore=467.8
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999599.6 end=(17669,5425) safe=400.0 nd=12054.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999399.4 end=(18032,6044) safe=400.0 nd=12054.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999399.3 end=(17677,6568) safe=400.0 nd=12054.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99998999.0 end=(17537,7847) safe=400.0 nd=12054.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998998.9 end=(16534,8060) safe=400.0 nd=12054.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99998999.3 end=(15527,7885) safe=400.0 nd=12054.0 risk=0.0
+t=39 meAlive=1 baseAlive=1 baseSt=0 nc=23 bestKind=0 bestScore=467.9
+   cand0 kind=0 act=0 dir=(1000,0) sc=-99999498.9 end=(18115,5506) safe=400.0 nd=11740.0 risk=0.0
+   cand1 kind=0 act=0 dir=(924,383) sc=-99999499.0 end=(18001,6082) safe=400.0 nd=11740.0 risk=0.0
+   cand2 kind=0 act=0 dir=(707,707) sc=-99999499.6 end=(17677,6568) safe=400.0 nd=11740.0 risk=0.0
+   cand3 kind=0 act=0 dir=(383,924) sc=-99999098.9 end=(17575,7816) safe=400.0 nd=11740.0 risk=0.0
+   cand4 kind=0 act=0 dir=(0,1000) sc=-99998898.9 end=(16615,8506) safe=400.0 nd=11740.0 risk=0.0
+   cand5 kind=0 act=0 dir=(-383,924) sc=-99999099.5 end=(15655,7816) safe=400.0 nd=11740.0 risk=0.0
+R 4 11004 271 2 30e84f3ec0cdb71e | 0 2 2.0000 0 270 3 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 | 1 4 0.0000 0 36 1 2 1 0 0 1 0 0 0 0 0 0 0 0 0 9 0 0 | 2 1 3.0000 2 -1 0 -1 2 0 0 2 0 1 2 2 0 0 0 0 0 51 8 0 | 3 3 1.0000 0 178 1 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

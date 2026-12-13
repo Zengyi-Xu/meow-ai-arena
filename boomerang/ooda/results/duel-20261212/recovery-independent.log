@@ -1,0 +1,16 @@
+# 1140 games/config x 2 configs = 2280 runs
+# grouped progress 20/120
+# grouped progress 40/120
+# grouped progress 60/120
+# grouped progress 80/120
+# grouped progress 100/120
+# grouped progress 120/120
+
+config         field   astra |   fable    opus     sol  carbon
+v7             69.5%   44.7% |   61.6    80.3    66.2    69.7 
+recover        70.3%   47.4% |   61.6    80.0    68.4    71.1 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  recover      delta  +1.3pt  base_only  21 cfg_only  36  p=0.0627
+
+wrote ../results/duel-20261212/recovery-independent.json

@@ -1,0 +1,21 @@
+# 1140 games/config x 3 configs = 3420 runs
+# grouped progress 20/180
+# grouped progress 40/180
+# grouped progress 60/180
+# grouped progress 80/180
+# grouped progress 100/180
+# grouped progress 120/180
+# grouped progress 140/180
+# grouped progress 160/180
+# grouped progress 180/180
+
+config         field   astra |   fable    opus     sol  carbon
+recover        68.4%   55.5% |   61.0    80.3    66.7    65.8 
+recallcommit   68.9%   54.2% |   61.2    80.3    66.7    67.5 
+recallsafe     68.4%   55.9% |   61.4    77.6    67.1    67.5 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  recallcommit delta  +0.1pt  base_only  12 cfg_only  13  p=1.0000
+  recallsafe   delta  +0.1pt  base_only  21 cfg_only  22  p=1.0000
+
+wrote ../results/duel-20261212/recall-mode-official.json

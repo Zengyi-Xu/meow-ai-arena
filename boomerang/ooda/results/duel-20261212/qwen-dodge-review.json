@@ -1,0 +1,45 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## 审计结论\n\n### 1. dodge_at 与实际可见时刻的偏差\n\n**源码事实：**\n\n- `safety()` 第731行：`q.dodge_at = imax(free_at, at + clag)`，其中 `at` 是传给 `op.atk` 的**计划出手步**。\n- `roll()` 第605行：实际出手条件为 `s >= op.atk && !fired && (P.lateatk || s == op.atk) && Q.st == S_FREE && g.d[k].st == D_HAND`。当 `lateatk=true` 时，若 `s == op.atk` 时对手不在 `S_FREE` 或镖不在手，出手被推迟到后续某个 `f > op.atk`。\n- 镖飞行 `throw_pre` 步后到达目标位置，再经观察延迟 `clag` 步才可见。因此**最早可见步 = f + throw_pre + clag**（推演坐标），对应 `q` 坐标为 `f + throw_pre + clag - N`。\n\n**数值例子：**\n\n设 `N=5, throw_pre=3, clag=4, lateatk=true`。对手在 `s=op.atk=6` 时处于 `S_DASH`（不满足 `S_FREE`），直到 `s=8` 才恢复自由并出手，即 `f=8`。镖在 `s=8+3=11` 到达，观察延迟后 `s=11+4=15` 才可见。\n\n- `safety()` 计算的 `dodge_at = max(free_at, 6+4) = 10`（假设 `free_at≤10`）。\n- 实际可见步 = 15。\n- **dodge_at 比实际可见时刻早了 5 步。** 角色在 q=10 就开始闪避，但镖要到 q=15 才飞过来——闪避方向完全基于错误的时间锚点，可能闪早了镖还没到、或者闪完镖才来。\n\n### 2. 最小修正方案\n\n**仅改 clag 参数不够。** clag 是固定常数，而偏差量 = `f - op.atk`，取决于对手状态恢复时机，每次推演不同。\n\n**正确做法：在 `roll()` 中记录 `actual_fire_step = s`（第606行 `fired=true` 处），返回给调用方。** 然后 `safety()` 用 `actual_fire_step + throw_pre + clag` 替代 `at + clag` 来设定 `dodge_at`。`my_act()` 第521行的躲闪和第555行的 `pl.blk` 启动都以 `pl.dodge_at` 为锚，所以只需修正 `dodge_at` 的计算源头即可同时修复两者。\n\n具体地，`roll()` 需要在 `Res` 中新增一个字段（如 `int fire_step = -1`），在第606行赋值。`safety()` 第740行拿到 `r` 后，若 `r.fire_step >= 0`，用 `r.fire_step + cf.throw_pre + clag` 重算 `dodge_at` 并重新 roll 一次（或直接在首次 roll 前预估——但预估不可靠，因为 `f` 依赖推演中对手状态）。最干净的方式是**两遍 roll**：第一遍获取 `fire_step`，第二遍用修正后的 `dodge_at`。\n\n### 3. 最可能误伤的行为与否决指标\n\n**误伤：对\"立即出手\"场景的过度延迟。** 当对手恰好在 `s == op.atk` 时就处于 `S_FREE` 且镖在手（`lateatk` 不触发延迟），`f == op.atk`，此时修正后 `dodge_at` 比原来晚 `throw_pre` 步。如果原来靠\"提前闪\"恰好躲过了预判镖（因为镖的瞄准轨迹有误差），修正后反而躲不掉了。\n\n**否决指标：`throw_pre` 的实测命中率。** 用引擎回放统计\"对手出手后镖命中我的比例\"。若当前引擎中镖命中率已经很低（比如 <30%），说明 `throw_pre` 本身的瞄准误差就足以让错误时间锚点\"碰巧\"生效，修正后 dodge_at 延后反而让角色在正确时间才闪、但闪避窗口更窄（因为镖速快、反应余量小），可能降低存活率。反之若命中率 >50%，修正几乎必然改善。",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797101058,
+  "id": "chatcmpl-6",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 13,
+    "predicted_ms": 30198.6885,
+    "predicted_n": 1014,
+    "predicted_per_second": 33.57761712069052,
+    "predicted_per_token_ms": 29.781744082840238,
+    "prompt_ms": 9001.5212,
+    "prompt_n": 5170,
+    "prompt_per_second": 574.3473669761507,
+    "prompt_per_token_ms": 1.7411066150870405
+  },
+  "usage": {
+    "completion_tokens": 1014,
+    "prompt_tokens": 5183,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    },
+    "total_tokens": 6197
+  },
+  "wall_seconds": 39.24,
+  "delegation": {
+    "prompt_file": "../results/duel-20261212/qwen-dodge-review-prompt.md",
+    "context": [
+      "../player.cpp:509:630",
+      "../player.cpp:649:784"
+    ],
+    "reasoning": "off",
+    "role": "independent_review_not_acceptance"
+  }
+}

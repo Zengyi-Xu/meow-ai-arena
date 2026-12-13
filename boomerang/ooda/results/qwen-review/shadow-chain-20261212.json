@@ -1,0 +1,45 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## A. 可证明的实现错误\n\n### 错误 1：chain 模式下 `start` 偏移导致强制时机错误\n- **位置**：`shadow_force.py:70-73` 与 `shadow.cpp:44`\n- **问题**：当 `--chain` 启用时，`start = max(0, t - args.pre)`，传给 C++ 的 `force_t = start`。C++ 中 `in_chain` 条件为 `o.t >= force_t && o.t < force_t + chain_len`，因此强制窗口从 `t - pre` 开始，而非卡片指定的 `t`。卡片意图是在时刻 `t` 强制 teacher 动作，实际却在 `t - pre` 就开始强制，改变了游戏轨迹的起点。\n- **最小反例**：设 `t=100, pre=6, chain=3`，C++ 在 `t=94,95,96` 强制动作，而 Python 的 `stable` 检查（line 81）只验证 `start(=94) in forced[\"forced\"]`，无法发现强制时机偏离了卡片意图。\n- **置信度**：源码事实\n\n### 错误 2：`natural` 字典在多线程下无保护并发写入\n- **位置**：`shadow_force.py:67-68`\n- **问题**：`natural` 是普通 `dict`，在 `ThreadPoolExecutor` 的多个 worker 中同时执行 `natural[card[\"source\"], seed] = parse_log(...)` 和读取。Python GIL 虽保护单次字典操作原子性，但 check-then-set 模式（line 67 检查 → line 68 写入）非原子，可能重复解析（性能浪费）或在极端情况下产生竞态。\n- **最小反例**：两张卡片共享同一 `(source, seed)` 且被分配到不同 worker，同时进入 `run()`。\n- **置信度**：待验证假设（CPython 3.12+ 对 dict 写入有 free-threading 风险）\n\n### 错误 3：`chain_len == 0` 单点强制时 `actual` 的 `mx/my` 未从 `suggested` 拷贝\n- **位置**：`shadow.cpp:50-54`\n- **问题**：单点强制分支只覆盖了 `act/ax/ay`，但保留了 `actual.mx/my`（来自 `BotAgent::act`）。若 `A_THROW` 动作依赖 `mx/my` 决定投掷方向或力度，则强制后的动作与 teacher 意图不一致。\n- **最小反例**：构造一个场景使 `actual.act == A_MOVE`（`mx/my` 有值）而 `suggested.act == A_THROW`（`mx/my` 可能为 0 或不同值），观察强制后实际行为是否偏离 teacher 预期。\n- **置信度**：待验证假设（需确认 `A_THROW` 是否使用 `mx/my`）\n\n---\n\n## B. 功能缺口或偏差\n\n### 偏差 1：chain 模式缺少与 natural 日志的因果对齐验证\n- **位置**：`shadow_force.py:80-82`\n- **问题**：非 chain 模式（line 84-87）通过与 natural 日志对比 teacher 决策来验证 replay 一致性。chain 模式仅检查 `start in forced[\"forced\"]` 和游戏是否结束，不验证强制前的状态是否与 natural 一致。若 `pre` 步内因随机性或 agent 内部状态差异导致轨迹已经分叉，强制动作施加在不同的游戏状态上，`local_delta` 的因果解释失效。\n- **证明方式**：对比 chain 模式下 `start` 时刻的 SHADOW 日志行与 natural 日志同一时刻的状态字段（`x, y, st, fvx, fvy` 等），检查是否一致。\n\n### 偏差 2：`teacher.history` 和 `previousMove` 在 chain 模式下被 actual（即 suggested）覆盖，但 natural 运行时这些字段反映的是 BotAgent 自身决策\n- **位置**：`shadow.cpp:58-59`\n- **问题**：无论是否强制，line 58-59 都用最终 `actual` 更新 teacher 历史。chain 模式下 `actual = suggested`，teacher 的历史被自己的建议填充而非真实执行的动作，可能导致后续 teacher 决策的序列模式识别失真。这不是 bug（可能是设计意图），但与 natural 运行时的行为链不同，使得 chain 实验的\"因果效应\"解释需要额外假设。",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797108712,
+  "id": "chatcmpl-11",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 13,
+    "predicted_ms": 24791.569,
+    "predicted_n": 1013,
+    "predicted_per_second": 40.86066517209944,
+    "predicted_per_token_ms": 24.473414610069103,
+    "prompt_ms": 7009.4997,
+    "prompt_n": 4187,
+    "prompt_per_second": 597.3322175903652,
+    "prompt_per_token_ms": 1.674110269882971
+  },
+  "usage": {
+    "completion_tokens": 1013,
+    "prompt_tokens": 4200,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    },
+    "total_tokens": 5213
+  },
+  "wall_seconds": 31.84,
+  "delegation": {
+    "prompt_file": "qwen_review_checklist.md",
+    "context": [
+      "shadow.cpp:1:125",
+      "shadow_force.py:45:125"
+    ],
+    "reasoning": "off",
+    "role": "independent_review_not_acceptance"
+  }
+}

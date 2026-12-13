@@ -1,0 +1,272 @@
+{
+ "base:ALL": {
+  "games": 50,
+  "score": 0.64,
+  "deaths": 18,
+  "agg": {
+   "armed_free": 9822,
+   "armed_free_far": 5587,
+   "throw": 41,
+   "melee": 87,
+   "recall": 10,
+   "dash": 17,
+   "foeCommit": 1768,
+   "empty": 723
+  }
+ },
+ "base:astra": {
+  "games": 10,
+  "score": 0.4,
+  "deaths": 6,
+  "agg": {
+   "armed_free": 2836,
+   "armed_free_far": 1149,
+   "throw": 8,
+   "melee": 25,
+   "recall": 1,
+   "dash": 1,
+   "foeCommit": 382,
+   "empty": 204
+  }
+ },
+ "base:fable": {
+  "games": 10,
+  "score": 0.6,
+  "deaths": 4,
+  "agg": {
+   "armed_free": 3003,
+   "armed_free_far": 2182,
+   "throw": 5,
+   "melee": 12,
+   "recall": 0,
+   "dash": 1,
+   "foeCommit": 349,
+   "empty": 11
+  }
+ },
+ "base:opus": {
+  "games": 10,
+  "score": 1.0,
+  "deaths": 0,
+  "agg": {
+   "armed_free": 1679,
+   "armed_free_far": 1112,
+   "throw": 13,
+   "melee": 14,
+   "recall": 1,
+   "dash": 6,
+   "foeCommit": 552,
+   "empty": 184
+  }
+ },
+ "base:sol": {
+  "games": 10,
+  "score": 0.5,
+  "deaths": 5,
+  "agg": {
+   "armed_free": 460,
+   "armed_free_far": 292,
+   "throw": 6,
+   "melee": 13,
+   "recall": 0,
+   "dash": 5,
+   "foeCommit": 224,
+   "empty": 46
+  }
+ },
+ "base:carbon": {
+  "games": 10,
+  "score": 0.7,
+  "deaths": 3,
+  "agg": {
+   "armed_free": 1844,
+   "armed_free_far": 852,
+   "throw": 9,
+   "melee": 23,
+   "recall": 8,
+   "dash": 4,
+   "foeCommit": 261,
+   "empty": 278
+  }
+ },
+ "free:ALL": {
+  "games": 50,
+  "score": 0.69,
+  "deaths": 16,
+  "agg": {
+   "armed_free": 8099,
+   "armed_free_far": 5173,
+   "throw": 57,
+   "melee": 67,
+   "recall": 18,
+   "dash": 27,
+   "foeCommit": 1601,
+   "empty": 1251
+  }
+ },
+ "free:astra": {
+  "games": 10,
+  "score": 0.4,
+  "deaths": 6,
+  "agg": {
+   "armed_free": 1765,
+   "armed_free_far": 804,
+   "throw": 13,
+   "melee": 18,
+   "recall": 7,
+   "dash": 5,
+   "foeCommit": 403,
+   "empty": 539
+  }
+ },
+ "free:fable": {
+  "games": 10,
+  "score": 0.75,
+  "deaths": 3,
+  "agg": {
+   "armed_free": 2778,
+   "armed_free_far": 2134,
+   "throw": 9,
+   "melee": 7,
+   "recall": 1,
+   "dash": 5,
+   "foeCommit": 331,
+   "empty": 91
+  }
+ },
+ "free:opus": {
+  "games": 10,
+  "score": 1.0,
+  "deaths": 0,
+  "agg": {
+   "armed_free": 1398,
+   "armed_free_far": 1091,
+   "throw": 14,
+   "melee": 18,
+   "recall": 2,
+   "dash": 4,
+   "foeCommit": 480,
+   "empty": 251
+  }
+ },
+ "free:sol": {
+  "games": 10,
+  "score": 0.4,
+  "deaths": 6,
+  "agg": {
+   "armed_free": 334,
+   "armed_free_far": 291,
+   "throw": 11,
+   "melee": 3,
+   "recall": 0,
+   "dash": 9,
+   "foeCommit": 159,
+   "empty": 87
+  }
+ },
+ "free:carbon": {
+  "games": 10,
+  "score": 0.9,
+  "deaths": 1,
+  "agg": {
+   "armed_free": 1824,
+   "armed_free_far": 853,
+   "throw": 10,
+   "melee": 21,
+   "recall": 8,
+   "dash": 4,
+   "foeCommit": 228,
+   "empty": 283
+  }
+ },
+ "recover:ALL": {
+  "games": 50,
+  "score": 0.7,
+  "deaths": 15,
+  "agg": {
+   "armed_free": 9494,
+   "armed_free_far": 5558,
+   "throw": 48,
+   "melee": 78,
+   "recall": 12,
+   "dash": 18,
+   "foeCommit": 1733,
+   "empty": 828
+  }
+ },
+ "recover:astra": {
+  "games": 10,
+  "score": 0.5,
+  "deaths": 5,
+  "agg": {
+   "armed_free": 2654,
+   "armed_free_far": 1133,
+   "throw": 8,
+   "melee": 24,
+   "recall": 1,
+   "dash": 1,
+   "foeCommit": 362,
+   "empty": 198
+  }
+ },
+ "recover:fable": {
+  "games": 10,
+  "score": 0.6,
+  "deaths": 4,
+  "agg": {
+   "armed_free": 2833,
+   "armed_free_far": 2142,
+   "throw": 6,
+   "melee": 10,
+   "recall": 1,
+   "dash": 3,
+   "foeCommit": 333,
+   "empty": 53
+  }
+ },
+ "recover:opus": {
+  "games": 10,
+  "score": 1.0,
+  "deaths": 0,
+  "agg": {
+   "armed_free": 1718,
+   "armed_free_far": 1123,
+   "throw": 15,
+   "melee": 15,
+   "recall": 2,
+   "dash": 5,
+   "foeCommit": 585,
+   "empty": 233
+  }
+ },
+ "recover:sol": {
+  "games": 10,
+  "score": 0.5,
+  "deaths": 5,
+  "agg": {
+   "armed_free": 420,
+   "armed_free_far": 291,
+   "throw": 8,
+   "melee": 9,
+   "recall": 0,
+   "dash": 6,
+   "foeCommit": 206,
+   "empty": 60
+  }
+ },
+ "recover:carbon": {
+  "games": 10,
+  "score": 0.9,
+  "deaths": 1,
+  "agg": {
+   "armed_free": 1869,
+   "armed_free_far": 869,
+   "throw": 11,
+   "melee": 20,
+   "recall": 8,
+   "dash": 3,
+   "foeCommit": 247,
+   "empty": 284
+  }
+ }
+}

@@ -1,0 +1,14 @@
+# 1140 games/config x 4 configs = 4560 runs
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.2%   55.0% |   57.9    79.6    64.9    66.2 
+actual         66.0%   51.3% |   56.6    71.5    64.9    71.1 
+blend          70.7%   51.5% |   63.2    80.9    65.1    73.5 
+both           70.5%   53.1% |   62.5    79.2    66.2    74.1 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  actual       delta  -2.2pt  base_only 153 cfg_only 128  p=0.1521
+  blend        delta  +1.7pt  base_only 211 cfg_only 230  p=0.3914
+  both         delta  +1.8pt  base_only 198 cfg_only 219  p=0.3274
+
+wrote ../results/duel-20261212/actual-dodge-official.json

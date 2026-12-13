@@ -1,0 +1,11 @@
+cards=193 valid=191
+ALL                      n=191 local=-0.0262 score=-0.0314 kills 64->57 deaths 30->28
+opponent:carbon          n= 44 local=-0.0682 score=-0.0341 kills 12->8 deaths 4->3
+window:free_armed_far    n=156 local=-0.0256 score=-0.0353 kills 50->47 deaths 25->26
+window:committed         n= 16 local=+0.0625 score=+0.1562 kills 5->5 deaths 1->0
+window:unarmed           n= 19 local=-0.1053 score=-0.1579 kills 9->5 deaths 4->2
+opponent:fable           n= 44 local=+0.1591 score=+0.0000 kills 13->16 deaths 9->5
+opponent:glm             n= 32 local=+0.0625 score=+0.0938 kills 11->12 deaths 11->10
+opponent:opus            n= 43 local=-0.3256 score=-0.1744 kills 17->6 deaths 0->3
+opponent:sol             n= 28 local=+0.1071 score=+0.0000 kills 11->15 deaths 6->7
+wrote ../results/duel-20261212/shadow-forced.json

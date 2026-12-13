@@ -1,0 +1,726 @@
+{
+ "jobs": 60,
+ "seeds": "11001-11005",
+ "opps": [
+  "astra"
+ ],
+ "sim": "D:\\kimi_workspace\\AI-games\\arena006\\_worktrees\\ooda-duel\\boomerang\\ooda\\oracle\\sim_actual.exe",
+ "sim_sha256": "e79cb99e7ba3f63d94f88b9bddf7decb783b012a21b4d4a410eea89595b351fd",
+ "configs": [
+  {
+   "name": "v7",
+   "env": {
+    "OODA_VFIX": "2",
+    "OODA_PITKICK": "150000",
+    "OODA_COVER": "50"
+   }
+  },
+  {
+   "name": "actual",
+   "env": {
+    "OODA_VFIX": "2",
+    "OODA_PITKICK": "150000",
+    "OODA_COVER": "50",
+    "OODA_ACTUAL_DODGE": "1"
+   }
+  },
+  {
+   "name": "blend",
+   "env": {
+    "OODA_VFIX": "2",
+    "OODA_PITKICK": "150000",
+    "OODA_COVER": "50",
+    "OODA_EST_NOW": "4"
+   }
+  },
+  {
+   "name": "both",
+   "env": {
+    "OODA_VFIX": "2",
+    "OODA_PITKICK": "150000",
+    "OODA_COVER": "50",
+    "OODA_EST_NOW": "4",
+    "OODA_ACTUAL_DODGE": "1"
+   }
+  }
+ ],
+ "schedule": [
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "twinlakes.txt",
+   "seed": 11005,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 11001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 11001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 11002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 11002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 11003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 11003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 11004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 11004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 11005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "yinyang.txt",
+   "seed": 11005,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 11001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 11001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 11002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 11002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 11003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 11003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 11004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 11004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 11005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "icefloes.txt",
+   "seed": 11005,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 11001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 11001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 11002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 11002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 11003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 11003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 11004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 11004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 11005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "ruins.txt",
+   "seed": 11005,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 11001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 11001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 11002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 11002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 11003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 11003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 11004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 11004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 11005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "skybridge.txt",
+   "seed": 11005,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 11001,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 11001,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 11002,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 11002,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 11003,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 11003,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 11004,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 11004,
+   "seat": 1
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 11005,
+   "seat": 0
+  },
+  {
+   "opponent": "astra",
+   "map": "stonecircle.txt",
+   "seed": 11005,
+   "seat": 1
+  }
+ ],
+ "results": {
+  "v7": [
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  "actual": [
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "blend": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "both": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ]
+ },
+ "paired_by_opponent": {
+  "actual": {
+   "astra": {
+    "n": 60,
+    "delta": -0.016666666666666666,
+    "base_only": 10,
+    "cfg_only": 9,
+    "p": 1.0
+   }
+  },
+  "blend": {
+   "astra": {
+    "n": 60,
+    "delta": -0.016666666666666666,
+    "base_only": 16,
+    "cfg_only": 15,
+    "p": 1.0
+   }
+  },
+  "both": {
+   "astra": {
+    "n": 60,
+    "delta": -0.03333333333333333,
+    "base_only": 15,
+    "cfg_only": 13,
+    "p": 0.8505540192127228
+   }
+  }
+ },
+ "summary": {
+  "v7": {
+   "astra": {
+    "w": 31,
+    "d": 0,
+    "l": 29,
+    "s": 31.0,
+    "n": 60
+   }
+  },
+  "actual": {
+   "astra": {
+    "w": 30,
+    "d": 0,
+    "l": 30,
+    "s": 30.0,
+    "n": 60
+   }
+  },
+  "blend": {
+   "astra": {
+    "w": 30,
+    "d": 0,
+    "l": 30,
+    "s": 30.0,
+    "n": 60
+   }
+  },
+  "both": {
+   "astra": {
+    "w": 29,
+    "d": 0,
+    "l": 31,
+    "s": 29.0,
+    "n": 60
+   }
+  }
+ }
+}

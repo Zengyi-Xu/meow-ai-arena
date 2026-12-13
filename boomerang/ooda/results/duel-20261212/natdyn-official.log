@@ -1,0 +1,12 @@
+# 1140 games/config x 3 configs = 3420 runs
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.3%   53.7% |   57.9    80.0    64.9    66.2 
+natdyn         67.3%   48.5% |   60.1    68.4    72.6    68.0 
+natfree        56.0%   21.5% |   37.3    63.8    61.6    61.4 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  natdyn       delta  -1.2pt  base_only 158 cfg_only 144  p=0.4545
+  natfree      delta -14.8pt  base_only 336 cfg_only 167  p=0.0000
+
+wrote ../results/duel-20261212/natdyn-official.json

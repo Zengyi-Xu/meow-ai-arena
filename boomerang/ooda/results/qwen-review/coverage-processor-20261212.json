@@ -1,0 +1,46 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## A. 可证明的实现错误\n\n**1. self_test 已知答案断言与合成数据不匹配**\n\n- **位置：** `coverage_probe.py` 第 56 行。\n- **问题：** `self_test` 构造了两局数据，`path` 的 `gen` 来自 `path_counts=(2,1,1)` 共 2 局，总和为 4；但断言写的是 `total[\"path\"][\"gen\"] == 6`。运行 `--self-test` 必然触发 `AssertionError`，该验收工具完全不可用。\n- **最小反例：** `python coverage_probe.py --self-test`，立即崩溃。\n- **置信度：** 源码事实。\n\n**2. `parse_group` 的 coverage 快照绑定到\"下一条 G 行\"而非\"本局\"**\n\n- **位置：** `coverage_probe.py` 第 18–28 行。\n- **问题：** `latest` 字典在遇到 `G` 行时才被读取并重置。如果引擎在 `G` 行之后、下一局 `COV` 行之前输出任何额外 `COV` 行（如汇总、flush），这些行会被错误地归入下一局。更关键的是，如果引擎在 `G` 行之前没有输出完整的 7 种 kind 的 `COV` 行（例如某 kind 整局未触发），第 31 行会抛出 `ValueError`，导致整个 job 失败——但 coverage 探针本应容忍零计数的 kind。\n- **最小反例：** 构造一段只有 6 种 kind 的 COV 输出 + 一行 G，`parse_group` 抛异常，而实际游戏正常结束。\n- **置信度：** 待验证假设（需确认引擎是否保证所有 kind 至少输出一行 COV）。\n\n## B. 功能缺口或偏差\n\n**1. `kickFoe` 计算后在可见代码中未被使用**\n\n- **位置：** `player.cpp` 第 1686–1696 行。\n- **推定意图：** 注释说\"附近有没有空手动对手，踢中后滑 2.8 米落坑就死\"，暗示应据此生成踢击候选或调整移动策略。\n- **实际缺失：** 在所提供的代码片段中，`kickFoe` 和 `kickDist` 被计算后没有任何分支引用它们。如果后续代码（1710 行之后）确实使用了它们，需要提供后续片段确认；否则该段是死代码，pit-kick 策略从未真正影响决策。\n- **验证方式：** 在 1696 行之后搜索 `kickFoe` 的所有引用；或在引擎中设置 `OODA_PITKICK=150000` 与 `OODA_PITKICK=0` 对比同一 seed 的动作日志，若完全一致则证明未生效。\n\n**2. dash-chain 预算截断时 `atk_gen` 与 `atk_bud` 双重计数**\n\n- **位置：** `player.cpp` 第 1965 行与第 1977–1979 行。\n- **问题：** 第 1965 行在 `work > bud` 时对 `atk_gen[1]` 和 `atk_bud[1]` 各 +1（整条 dash-chain 被截断）。第 1977 行在内层循环每次迭代再对 `atk_gen[1]` +1，第 1979 行对 `atk_bud[1]` +1。当预算在循环中途耗尽时，`atk_gen` 被多计（1965 计了 1 次 + 循环内计了 N 次），导致 `coverage_probe.py` 报告的 `skip_rate` 分母偏大、分子偏大，覆盖率统计失真。\n- **验证方式：** 用低 budget（如 1000）跑一局，对比 `atk_gen` 与引擎内实际候选数；若 `atk_gen` 远大于候选数则确认。",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797107495,
+  "id": "chatcmpl-5",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 13,
+    "predicted_ms": 19310.398100000002,
+    "predicted_n": 918,
+    "predicted_per_second": 47.53915456564305,
+    "predicted_per_token_ms": 21.035292047930284,
+    "prompt_ms": 14035.7561,
+    "prompt_n": 5026,
+    "prompt_per_second": 358.0854472100723,
+    "prompt_per_token_ms": 2.7926295463589335
+  },
+  "usage": {
+    "completion_tokens": 918,
+    "prompt_tokens": 5039,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    },
+    "total_tokens": 5957
+  },
+  "wall_seconds": 33.45,
+  "delegation": {
+    "prompt_file": "qwen_review_checklist.md",
+    "context": [
+      "coverage_probe.py:1:220",
+      "../player.cpp:1685:1710",
+      "../player.cpp:1940:2010"
+    ],
+    "reasoning": "off",
+    "role": "independent_review_not_acceptance"
+  }
+}

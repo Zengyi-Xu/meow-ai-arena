@@ -1,0 +1,16 @@
+# 1140 games/config x 2 configs = 2280 runs
+# grouped progress 20/120
+# grouped progress 40/120
+# grouped progress 60/120
+# grouped progress 80/120
+# grouped progress 100/120
+# grouped progress 120/120
+
+config         field   astra |   fable    opus     sol  carbon
+recover        68.4%   54.6% |   61.0    80.3    66.7    65.8 
+guard          69.3%   49.1% |   61.4    79.4    70.6    65.8 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  guard        delta  -1.8pt  base_only 156 cfg_only 135  p=0.2410
+
+wrote ../results/duel-20261212/guard-official.json

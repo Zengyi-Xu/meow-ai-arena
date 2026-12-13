@@ -1,0 +1,21 @@
+# 1140 games/config x 3 configs = 3420 runs
+# grouped progress 20/180
+# grouped progress 40/180
+# grouped progress 60/180
+# grouped progress 80/180
+# grouped progress 100/180
+# grouped progress 120/180
+# grouped progress 140/180
+# grouped progress 160/180
+# grouped progress 180/180
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.3%   55.5% |   57.9    80.0    64.9    66.2 
+recover        68.4%   54.6% |   61.0    80.3    66.7    65.8 
+allthrow       65.2%   58.1% |   60.7    79.4    60.7    60.1 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  recover      delta  +1.0pt  base_only  23 cfg_only  34  p=0.1849
+  allthrow     delta  -1.0pt  base_only 106 cfg_only  95  p=0.4807
+
+wrote ../results/duel-20261212/recovery-all-official.json

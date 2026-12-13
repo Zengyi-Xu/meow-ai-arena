@@ -1,0 +1,56 @@
+{
+  "astra": {
+    "maps": [
+      {
+        "map": "twinlakes",
+        "sim": 53.94736842105263,
+        "arena": 53.94736842105263,
+        "arena_wins": 20,
+        "arena_draws": 1
+      },
+      {
+        "map": "icefloes",
+        "sim": 81.57894736842105,
+        "arena": 81.57894736842105,
+        "arena_wins": 31,
+        "arena_draws": 0
+      },
+      {
+        "map": "stonecircle",
+        "sim": 47.368421052631575,
+        "arena": 47.368421052631575,
+        "arena_wins": 18,
+        "arena_draws": 0
+      }
+    ],
+    "sim_total": 60.96491228070175,
+    "arena_total": 60.96491228070175
+  },
+  "fable": {
+    "maps": [
+      {
+        "map": "twinlakes",
+        "sim": 52.63157894736842,
+        "arena": 52.63157894736842,
+        "arena_wins": 20,
+        "arena_draws": 0
+      },
+      {
+        "map": "icefloes",
+        "sim": 65.78947368421053,
+        "arena": 65.78947368421053,
+        "arena_wins": 24,
+        "arena_draws": 2
+      },
+      {
+        "map": "stonecircle",
+        "sim": 50.0,
+        "arena": 50.0,
+        "arena_wins": 15,
+        "arena_draws": 8
+      }
+    ],
+    "sim_total": 56.140350877192986,
+    "arena_total": 56.140350877192986
+  }
+}

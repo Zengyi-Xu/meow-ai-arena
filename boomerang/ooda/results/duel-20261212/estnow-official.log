@@ -1,0 +1,10 @@
+# 1140 games/config x 2 configs = 2280 runs
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.3%   54.2% |   57.9    80.0    64.9    66.2 
+estnow         72.1%   51.3% |   63.8    78.5    73.0    73.2 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  estnow       delta  +2.5pt  base_only 212 cfg_only 241  p=0.1883
+
+wrote ../results/duel-20261212/estnow-official.json

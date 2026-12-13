@@ -1,0 +1,896 @@
+BEGIN seed=11002 seat=0
+TRUE t=0 seat=0 who=1 x=15810 y=6973 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=15810 dy=6973 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=0 seat=0 who=1 vis=1 base_x=15810 base_y=6973 est_x=15810 est_y=6973 now_x=15810 now_y=6973 self_x=2190 self_y=5027 true_self_x=2190 true_self_y=5027 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=15810 now_dy=6973 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=0 seat=0 who=1 vis=1 ex=15810 ey=6973 nx=15810 ny=6973 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=1 seat=0 who=1 x=15810 y=6973 vx=0 vy=0 st=7 timer=7 cd=19 dst=0 dx=15810 dy=6973 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=1 seat=0 who=1 vis=1 base_x=15810 base_y=6973 est_x=15810 est_y=6973 now_x=15810 now_y=6973 self_x=2330 self_y=5083 true_self_x=2330 true_self_y=5083 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=15810 now_dy=6973 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=1 seat=0 who=1 vis=1 ex=15810 ey=6973 nx=15810 ny=6973 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=2 seat=0 who=1 x=15810 y=6973 vx=0 vy=0 st=7 timer=6 cd=18 dst=0 dx=15810 dy=6973 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=2 seat=0 who=1 vis=1 base_x=15810 base_y=6973 est_x=15810 est_y=6973 now_x=15810 now_y=6973 self_x=2435 self_y=5125 true_self_x=2435 true_self_y=5125 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=15810 now_dy=6973 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=2 seat=0 who=1 vis=1 ex=15810 ey=6973 nx=15810 ny=6973 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=3 seat=0 who=1 x=15060 y=6973 vx=-750 vy=0 st=7 timer=5 cd=17 dst=0 dx=15060 dy=6973 dvx=-750 dvy=0 dage=0 alive=1
+BELIEF t=3 seat=0 who=1 vis=1 base_x=15810 base_y=6973 est_x=15810 est_y=6973 now_x=15810 now_y=6973 self_x=2514 self_y=5156 true_self_x=2514 true_self_y=5156 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=15810 now_dy=6973 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=3 seat=0 who=1 vis=1 ex=15810 ey=6973 nx=15810 ny=6973 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=4 seat=0 who=1 x=14310 y=6973 vx=-750 vy=0 st=7 timer=4 cd=16 dst=0 dx=14310 dy=6973 dvx=-750 dvy=0 dage=0 alive=1
+BELIEF t=4 seat=0 who=1 vis=1 base_x=15810 base_y=6973 est_x=15810 est_y=6973 now_x=15810 now_y=6973 self_x=2698 self_y=5179 true_self_x=2698 true_self_y=5179 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=15810 now_dy=6973 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=4 seat=0 who=1 vis=1 ex=15810 ey=6973 nx=15810 ny=6973 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=5 seat=0 who=1 x=13560 y=6973 vx=-750 vy=0 st=7 timer=3 cd=15 dst=0 dx=13560 dy=6973 dvx=-750 dvy=0 dage=0 alive=1
+BELIEF t=5 seat=0 who=1 vis=1 base_x=15810 base_y=6973 est_x=15810 est_y=6973 now_x=13560 now_y=6973 self_x=2836 self_y=5197 true_self_x=2836 true_self_y=5197 now_st=7 now_timer=3 now_cd=15 now_dst=0 now_dx=13560 now_dy=6973 now_dvx=-750 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=5 seat=0 who=1 vis=1 ex=15810 ey=6973 nx=13560 ny=6973 evx=0 evy=0 nvx=-750 nvy=0 pre=2
+TRUE t=6 seat=0 who=1 x=12810 y=6973 vx=-250 vy=0 st=7 timer=2 cd=14 dst=0 dx=12810 dy=6973 dvx=-750 dvy=0 dage=0 alive=1
+BELIEF t=6 seat=0 who=1 vis=1 base_x=15810 base_y=6973 est_x=15810 est_y=6973 now_x=12810 now_y=6973 self_x=2939 self_y=5210 true_self_x=2939 true_self_y=5210 now_st=7 now_timer=2 now_cd=14 now_dst=0 now_dx=12810 now_dy=6973 now_dvx=-750 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=6 seat=0 who=1 vis=1 ex=15810 ey=6973 nx=12810 ny=6973 evx=0 evy=0 nvx=-250 nvy=0 pre=2
+TRUE t=7 seat=0 who=1 x=12810 y=6973 vx=0 vy=0 st=7 timer=1 cd=13 dst=0 dx=12810 dy=6973 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=7 seat=0 who=1 vis=1 base_x=15060 base_y=6973 est_x=12060 est_y=6973 now_x=12810 now_y=6973 self_x=3016 self_y=5220 true_self_x=3016 true_self_y=5220 now_st=7 now_timer=1 now_cd=13 now_dst=0 now_dx=12810 now_dy=6973 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=7 seat=0 who=1 vis=1 ex=12060 ey=6973 nx=12810 ny=6973 evx=-750 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=8 seat=0 who=1 x=12810 y=6973 vx=0 vy=0 st=0 timer=0 cd=12 dst=0 dx=12810 dy=6973 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=8 seat=0 who=1 vis=1 base_x=14310 base_y=6973 est_x=11310 est_y=6973 now_x=12810 now_y=6973 self_x=3200 self_y=5228 true_self_x=3200 true_self_y=5228 now_st=0 now_timer=0 now_cd=12 now_dst=0 now_dx=12810 now_dy=6973 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=8 seat=0 who=1 vis=1 ex=11310 ey=6973 nx=12810 ny=6973 evx=-750 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=9 seat=0 who=1 x=12579 y=7069 vx=-231 vy=96 st=0 timer=0 cd=11 dst=0 dx=12579 dy=7069 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=9 seat=0 who=1 vis=1 base_x=13560 base_y=6973 est_x=10560 est_y=6973 now_x=12810 now_y=6973 self_x=3338 self_y=5234 true_self_x=3338 true_self_y=5234 now_st=0 now_timer=0 now_cd=11 now_dst=0 now_dx=12810 now_dy=6973 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=9 seat=0 who=1 vis=1 ex=10560 ey=6973 nx=12810 ny=6973 evx=-750 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=10 seat=0 who=1 x=12348 y=7165 vx=-231 vy=96 st=0 timer=0 cd=10 dst=0 dx=12348 dy=7165 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=10 seat=0 who=1 vis=1 base_x=12810 base_y=6973 est_x=11810 est_y=6973 now_x=12810 now_y=6973 self_x=3441 self_y=5238 true_self_x=3441 true_self_y=5238 now_st=0 now_timer=0 now_cd=10 now_dst=0 now_dx=12810 now_dy=6973 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=10 seat=0 who=1 vis=1 ex=11810 ey=6973 nx=12810 ny=6973 evx=-250 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=11 seat=0 who=1 x=12117 y=7261 vx=-231 vy=96 st=0 timer=0 cd=9 dst=0 dx=12117 dy=7261 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=11 seat=0 who=1 vis=1 base_x=12810 base_y=6973 est_x=11450 est_y=7318 now_x=12810 now_y=6973 self_x=3518 self_y=5241 true_self_x=3518 true_self_y=5241 now_st=0 now_timer=0 now_cd=9 now_dst=0 now_dx=12810 now_dy=6973 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=11 seat=0 who=1 vis=1 ex=11450 ey=7318 nx=12810 ny=6973 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=12 seat=0 who=1 x=11886 y=7357 vx=-231 vy=96 st=0 timer=0 cd=8 dst=0 dx=11886 dy=7357 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=12 seat=0 who=1 vis=1 base_x=12810 base_y=6973 est_x=11299 est_y=7283 now_x=12810 now_y=6973 self_x=3701 self_y=5243 true_self_x=3701 true_self_y=5243 now_st=0 now_timer=0 now_cd=8 now_dst=0 now_dx=12810 now_dy=6973 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=12 seat=0 who=1 vis=1 ex=11299 ey=7283 nx=12810 ny=6973 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=13 seat=0 who=1 x=11655 y=7453 vx=-231 vy=96 st=0 timer=0 cd=7 dst=0 dx=11655 dy=7453 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=13 seat=0 who=1 vis=1 base_x=12579 base_y=7069 est_x=11058 est_y=7623 now_x=11655 now_y=7453 self_x=3838 self_y=5245 true_self_x=3838 true_self_y=5245 now_st=0 now_timer=0 now_cd=7 now_dst=0 now_dx=11655 now_dy=7453 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=13 seat=0 who=1 vis=1 ex=11058 ey=7623 nx=11655 ny=7453 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=14 seat=0 who=1 x=11478 y=7600 vx=-177 vy=0 st=0 timer=0 cd=6 dst=0 dx=11478 dy=7600 dvx=-177 dvy=147 dage=0 alive=1
+BELIEF t=14 seat=0 who=1 vis=1 base_x=12348 base_y=7165 est_x=10817 est_y=7697 now_x=11424 now_y=7549 self_x=3941 self_y=5246 true_self_x=3941 true_self_y=5246 now_st=0 now_timer=0 now_cd=6 now_dst=0 now_dx=11424 now_dy=7549 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=14 seat=0 who=1 vis=1 ex=10817 ey=7697 nx=11424 ny=7549 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=15 seat=0 who=1 x=11247 y=7600 vx=-231 vy=0 st=0 timer=0 cd=5 dst=0 dx=11247 dy=7600 dvx=-231 dvy=0 dage=0 alive=1
+BELIEF t=15 seat=0 who=1 vis=1 base_x=12117 base_y=7261 est_x=10593 est_y=7765 now_x=11193 now_y=7600 self_x=4018 self_y=5247 true_self_x=4018 true_self_y=5247 now_st=0 now_timer=0 now_cd=5 now_dst=0 now_dx=11193 now_dy=7600 now_dvx=-231 now_dvy=51 now_dage=0 teacher=1
+FORECAST t=15 seat=0 who=1 vis=1 ex=10593 ey=7765 nx=11193 ny=7600 evx=-231 evy=96 nvx=-231 nvy=0 pre=2
+TRUE t=16 seat=0 who=1 x=11016 y=7600 vx=-231 vy=0 st=0 timer=0 cd=4 dst=0 dx=11016 dy=7600 dvx=-231 dvy=0 dage=0 alive=1
+BELIEF t=16 seat=0 who=1 vis=1 base_x=11886 base_y=7357 est_x=10419 est_y=7688 now_x=10962 now_y=7600 self_x=4201 self_y=5248 true_self_x=4201 true_self_y=5248 now_st=0 now_timer=0 now_cd=4 now_dst=0 now_dx=10962 now_dy=7600 now_dvx=-231 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=16 seat=0 who=1 vis=1 ex=10419 ey=7688 nx=10962 ny=7600 evx=-231 evy=96 nvx=-231 nvy=0 pre=2
+TRUE t=17 seat=0 who=1 x=10839 y=7423 vx=-177 vy=-177 st=0 timer=0 cd=3 dst=0 dx=10839 dy=7423 dvx=-177 dvy=-177 dage=0 alive=1
+BELIEF t=17 seat=0 who=1 vis=1 base_x=11655 base_y=7453 est_x=10179 est_y=7694 now_x=10731 now_y=7600 self_x=4338 self_y=5248 true_self_x=4338 true_self_y=5248 now_st=0 now_timer=0 now_cd=3 now_dst=0 now_dx=10731 now_dy=7600 now_dvx=-231 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=17 seat=0 who=1 vis=1 ex=10179 ey=7694 nx=10731 ny=7600 evx=-231 evy=96 nvx=-231 nvy=0 pre=2
+TRUE t=18 seat=0 who=1 x=10613 y=7492 vx=-226 vy=69 st=0 timer=0 cd=2 dst=0 dx=10613 dy=7492 dvx=-226 dvy=69 dage=0 alive=1
+BELIEF t=18 seat=0 who=1 vis=1 base_x=11478 base_y=7600 est_x=10198 est_y=7563 now_x=10770 now_y=7600 self_x=4441 self_y=5248 true_self_x=4441 true_self_y=5248 now_st=0 now_timer=0 now_cd=2 now_dst=0 now_dx=10770 now_dy=7600 now_dvx=-177 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=18 seat=0 who=1 vis=1 ex=10198 ey=7563 nx=10770 ny=7600 evx=-177 evy=0 nvx=-177 nvy=0 pre=2
+TRUE t=19 seat=0 who=1 x=10436 y=7315 vx=-177 vy=-177 st=0 timer=0 cd=1 dst=0 dx=10436 dy=7315 dvx=-177 dvy=-177 dage=0 alive=1
+BELIEF t=19 seat=0 who=1 vis=1 base_x=11247 base_y=7600 est_x=9896 est_y=7374 now_x=10323 now_y=7600 self_x=4519 self_y=5123 true_self_x=4519 true_self_y=5123 now_st=0 now_timer=0 now_cd=1 now_dst=0 now_dx=10323 now_dy=7600 now_dvx=-231 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=19 seat=0 who=1 vis=1 ex=9896 ey=7374 nx=10323 ny=7600 evx=-231 evy=0 nvx=-231 nvy=0 pre=2
+TRUE t=20 seat=0 who=1 x=10186 y=7315 vx=-250 vy=0 st=0 timer=0 cd=0 dst=0 dx=10186 dy=7315 dvx=-250 dvy=0 dage=0 alive=1
+BELIEF t=20 seat=0 who=1 vis=1 base_x=11016 base_y=7600 est_x=9906 est_y=7580 now_x=10092 now_y=7600 self_x=4702 self_y=5030 true_self_x=4702 true_self_y=5030 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=10092 now_dy=7600 now_dvx=-231 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=20 seat=0 who=1 vis=1 ex=9906 ey=7580 nx=10092 ny=7600 evx=-231 evy=0 nvx=-231 nvy=0 pre=2
+TRUE t=21 seat=0 who=1 x=9955 y=7411 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=9955 dy=7411 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=21 seat=0 who=1 vis=1 base_x=10839 base_y=7423 est_x=9833 est_y=7463 now_x=10131 now_y=6715 self_x=4839 self_y=4960 true_self_x=4839 true_self_y=4960 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=10131 now_dy=6715 now_dvx=-177 now_dvy=-177 now_dage=0 teacher=1
+FORECAST t=21 seat=0 who=1 vis=1 ex=9833 ey=7463 nx=10131 ny=6715 evx=-177 evy=-177 nvx=-177 nvy=-177 pre=2
+TRUE t=22 seat=0 who=1 x=9816 y=7618 vx=-139 vy=207 st=0 timer=0 cd=0 dst=0 dx=9816 dy=7618 dvx=-139 dvy=207 dage=0 alive=1
+BELIEF t=22 seat=0 who=1 vis=1 base_x=10613 base_y=7492 est_x=9653 est_y=7925 now_x=9709 now_y=7768 self_x=4964 self_y=4743 true_self_x=4964 true_self_y=4743 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9709 now_dy=7768 now_dvx=-226 now_dvy=69 now_dage=0 teacher=1
+FORECAST t=22 seat=0 who=1 vis=1 ex=9653 ey=7925 nx=9709 ny=7768 evx=-226 evy=69 nvx=-226 nvy=69 pre=2
+TRUE t=23 seat=0 who=1 x=9720 y=7849 vx=-96 vy=231 st=0 timer=0 cd=0 dst=0 dx=9720 dy=7849 dvx=-96 dvy=231 dage=0 alive=1
+BELIEF t=23 seat=0 who=1 vis=1 base_x=10436 base_y=7315 est_x=9589 est_y=7576 now_x=9728 now_y=6607 self_x=5035 self_y=4620 true_self_x=5035 true_self_y=4620 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9728 now_dy=6607 now_dvx=-177 now_dvy=-177 now_dage=0 teacher=1
+FORECAST t=23 seat=0 who=1 vis=1 ex=9589 ey=7576 nx=9728 ny=6607 evx=-177 evy=-177 nvx=-177 nvy=-177 pre=2
+TRUE t=24 seat=0 who=1 x=9543 y=8026 vx=-177 vy=177 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=-177 dvy=177 dage=0 alive=1
+BELIEF t=24 seat=0 who=1 vis=1 base_x=10186 base_y=7315 est_x=9163 est_y=8090 now_x=9186 now_y=7315 self_x=5214 self_y=4528 true_self_x=5214 true_self_y=4528 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9186 now_dy=7315 now_dvx=-250 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=24 seat=0 who=1 vis=1 ex=9163 ey=8090 nx=9186 ny=7315 evx=-250 evy=0 nvx=-250 nvy=0 pre=2
+TRUE t=25 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=25 seat=0 who=1 vis=1 base_x=9955 base_y=7411 est_x=9035 est_y=8078 now_x=9031 now_y=7795 self_x=5348 self_y=4458 true_self_x=5348 true_self_y=4458 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9031 now_dy=7795 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=25 seat=0 who=1 vis=1 ex=9035 ey=8078 nx=9031 ny=7795 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=26 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=26 seat=0 who=1 vis=1 base_x=9816 base_y=7618 est_x=9265 est_y=8272 now_x=9260 now_y=8446 self_x=5473 self_y=4241 true_self_x=5473 true_self_y=4241 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9260 now_dy=8446 now_dvx=-139 now_dvy=207 now_dage=0 teacher=1
+FORECAST t=26 seat=0 who=1 vis=1 ex=9265 ey=8272 nx=9260 ny=8446 evx=-139 evy=207 nvx=-139 nvy=207 pre=2
+TRUE t=27 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=27 seat=0 who=1 vis=1 base_x=9720 base_y=7849 est_x=9384 est_y=8061 now_x=9336 now_y=8773 self_x=5542 self_y=4118 true_self_x=5542 true_self_y=4118 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9336 now_dy=8773 now_dvx=-96 now_dvy=231 now_dage=0 teacher=1
+FORECAST t=27 seat=0 who=1 vis=1 ex=9384 ey=8061 nx=9336 ny=8773 evx=-96 evy=231 nvx=-96 nvy=231 pre=2
+TRUE t=28 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=28 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=5719 self_y=4026 true_self_x=5719 true_self_y=4026 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=28 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=29 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=29 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=5781 self_y=4156 true_self_x=5781 true_self_y=4156 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=29 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=30 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=30 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6031 self_y=4156 true_self_x=6031 true_self_y=4156 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=30 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=31 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=31 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6281 self_y=4156 true_self_x=6281 true_self_y=4156 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=31 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=32 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=32 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6289 self_y=4091 true_self_x=6289 true_self_y=4091 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=32 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=33 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=33 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6506 self_y=3966 true_self_x=6506 true_self_y=3966 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=33 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=34 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=34 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6756 self_y=3966 true_self_x=6756 true_self_y=3966 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=34 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=35 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=35 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6789 self_y=4091 true_self_x=6789 true_self_y=4091 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=35 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=36 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=36 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6664 self_y=4308 true_self_x=6664 true_self_y=4308 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=36 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=37 seat=0 who=1 x=9543 y=8026 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9543 dy=8026 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=37 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6474 self_y=4283 true_self_x=6474 true_self_y=4283 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=37 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=38 seat=0 who=1 x=9312 y=8122 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=9312 dy=8122 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=38 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6349 self_y=4066 true_self_x=6349 true_self_y=4066 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=38 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=39 seat=0 who=1 x=9312 y=8122 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9312 dy=8122 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=39 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6132 self_y=3941 true_self_x=6132 true_self_y=3941 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=39 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=40 seat=0 who=1 x=9312 y=8122 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9312 dy=8122 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=40 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6007 self_y=3724 true_self_x=6007 true_self_y=3724 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=40 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=41 seat=0 who=1 x=9312 y=8122 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9312 dy=8122 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=41 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6099 self_y=3632 true_self_x=6099 true_self_y=3632 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=41 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=42 seat=0 who=1 x=9312 y=8122 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9312 dy=8122 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=42 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6349 self_y=3632 true_self_x=6349 true_self_y=3632 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=42 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=43 seat=0 who=1 x=9312 y=8122 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9312 dy=8122 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=43 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6599 self_y=3632 true_self_x=6599 true_self_y=3632 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=43 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=44 seat=0 who=1 x=9312 y=8122 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9312 dy=8122 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=44 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6849 self_y=3632 true_self_x=6849 true_self_y=3632 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=44 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=45 seat=0 who=1 x=9312 y=8122 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9312 dy=8122 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=45 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6857 self_y=3567 true_self_x=6857 true_self_y=3567 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=45 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=46 seat=0 who=1 x=9312 y=8122 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9312 dy=8122 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=46 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6640 self_y=3442 true_self_x=6640 true_self_y=3442 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=46 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=47 seat=0 who=1 x=9170 y=7916 vx=-142 vy=-206 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=-142 dvy=-206 dage=0 alive=1
+BELIEF t=47 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6515 self_y=3225 true_self_x=6515 true_self_y=3225 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=47 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=48 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=48 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6298 self_y=3100 true_self_x=6298 true_self_y=3100 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=48 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=49 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=49 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6298 self_y=3100 true_self_x=6298 true_self_y=3100 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=49 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=50 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=50 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6515 self_y=3225 true_self_x=6515 true_self_y=3225 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=50 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=51 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=51 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6765 self_y=3225 true_self_x=6765 true_self_y=3225 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=51 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=52 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=52 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6798 self_y=3100 true_self_x=6798 true_self_y=3100 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=52 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=53 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=53 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=6979 self_y=3177 true_self_x=6979 true_self_y=3177 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=53 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=54 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=54 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=7229 self_y=3177 true_self_x=7229 true_self_y=3177 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=54 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=55 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=55 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=7479 self_y=3177 true_self_x=7479 true_self_y=3177 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=55 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=56 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=56 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=7729 self_y=3177 true_self_x=7729 true_self_y=3177 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=56 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=57 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=57 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=7762 self_y=3052 true_self_x=7762 true_self_y=3052 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=57 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=58 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=58 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=7637 self_y=2835 true_self_x=7637 true_self_y=2835 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=58 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=59 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=59 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=7512 self_y=2618 true_self_x=7512 true_self_y=2618 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=59 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=60 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=60 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=7387 self_y=2401 true_self_x=7387 true_self_y=2401 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=60 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=61 seat=0 who=1 x=9170 y=7916 vx=0 vy=0 st=1 timer=1 cd=0 dst=0 dx=9170 dy=7916 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=61 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=7387 self_y=2401 true_self_x=7387 true_self_y=2401 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=61 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=62 seat=0 who=1 x=9258 y=7828 vx=88 vy=-88 st=2 timer=2 cd=0 dst=1 dx=9258 dy=7828 dvx=-291 dvy=-957 dage=0 alive=1
+BELIEF t=62 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=7387 self_y=2651 true_self_x=7387 true_self_y=2651 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=62 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=63 seat=0 who=1 x=9378 y=7792 vx=120 vy=-36 st=2 timer=1 cd=0 dst=1 dx=8996 dy=6967 dvx=-291 dvy=-957 dage=1 alive=1
+BELIEF t=63 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=7262 self_y=2868 true_self_x=7262 true_self_y=2868 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=63 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=64 seat=0 who=1 x=9493 y=7744 vx=115 vy=-48 st=0 timer=0 cd=0 dst=1 dx=8749 dy=6154 dvx=-291 dvy=-957 dage=2 alive=1
+BELIEF t=64 seat=0 who=1 vis=0 base_x=9720 base_y=7849 est_x=9720 est_y=7849 now_x=9720 now_y=7849 self_x=7137 self_y=3085 true_self_x=7137 true_self_y=3085 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9720 now_dy=7849 now_dvx=0 now_dvy=0 now_dage=0 teacher=0
+FORECAST t=64 seat=0 who=1 vis=0 ex=9720 ey=7849 nx=9720 ny=7849 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=65 seat=0 who=1 x=9378 y=7794 vx=-115 vy=50 st=0 timer=0 cd=0 dst=1 dx=8516 dy=5388 dvx=-291 dvy=-957 dage=3 alive=1
+BELIEF t=65 seat=0 who=1 vis=1 base_x=9170 base_y=7916 est_x=8672 est_y=8237 now_x=9170 now_y=7916 self_x=7012 self_y=3052 true_self_x=7012 true_self_y=3052 now_st=0 now_timer=0 now_cd=0 now_dst=1 now_dx=8428 now_dy=5476 now_dvx=-291 now_dvy=-957 now_dage=3 teacher=1
+FORECAST t=65 seat=0 who=1 vis=1 ex=8672 ey=8237 nx=9170 ny=7916 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=66 seat=0 who=1 x=9128 y=7794 vx=-250 vy=0 st=0 timer=0 cd=0 dst=1 dx=8298 dy=4670 dvx=-291 dvy=-957 dage=4 alive=1
+BELIEF t=66 seat=0 who=1 vis=1 base_x=9258 base_y=7828 est_x=8754 est_y=8395 now_x=9368 now_y=7718 self_x=6988 self_y=3248 true_self_x=6988 true_self_y=3248 now_st=0 now_timer=0 now_cd=0 now_dst=1 now_dx=8298 now_dy=4670 now_dvx=-291 now_dvy=-957 now_dage=4 teacher=1
+FORECAST t=66 seat=0 who=1 vis=1 ex=8754 ey=8395 nx=9368 ny=7718 evx=88 evy=-88 nvx=22 nvy=-22 pre=2
+TRUE t=67 seat=0 who=1 x=8951 y=7971 vx=-177 vy=177 st=0 timer=0 cd=0 dst=1 dx=8094 dy=4000 dvx=-291 dvy=-957 dage=5 alive=1
+BELIEF t=67 seat=0 who=1 vis=1 base_x=9378 base_y=7792 est_x=9546 est_y=8402 now_x=9618 now_y=7720 self_x=6988 self_y=3248 true_self_x=6988 true_self_y=3248 now_st=0 now_timer=0 now_cd=0 now_dst=1 now_dx=8094 now_dy=4000 now_dvx=-291 now_dvy=-957 now_dage=5 teacher=1
+FORECAST t=67 seat=0 who=1 vis=1 ex=9546 ey=8402 nx=9618 ny=7720 evx=120 evy=-36 nvx=60 nvy=-18 pre=2
+TRUE t=68 seat=0 who=1 x=8855 y=8202 vx=-96 vy=231 st=0 timer=0 cd=0 dst=3 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=68 seat=0 who=1 vis=1 base_x=9493 base_y=7744 est_x=9584 est_y=8857 now_x=9953 now_y=7552 self_x=6988 self_y=3248 true_self_x=6988 true_self_y=3248 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=68 seat=0 who=1 vis=1 ex=9584 ey=8857 nx=9953 ny=7552 evx=115 evy=-48 nvx=115 nvy=-48 pre=2
+TRUE t=69 seat=0 who=1 x=8624 y=8298 vx=-231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=69 seat=0 who=1 vis=1 base_x=9378 base_y=7794 est_x=9341 est_y=8202 now_x=8918 now_y=7994 self_x=6988 self_y=3248 true_self_x=6988 true_self_y=3248 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=69 seat=0 who=1 vis=1 ex=9341 ey=8202 nx=8918 ny=7994 evx=-115 evy=50 nvx=-115 nvy=50 pre=2
+TRUE t=70 seat=0 who=1 x=8393 y=8394 vx=-231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=70 seat=0 who=1 vis=1 base_x=9128 base_y=7794 est_x=9001 est_y=8090 now_x=8128 now_y=7794 self_x=6988 self_y=3248 true_self_x=6988 true_self_y=3248 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=70 seat=0 who=1 vis=1 ex=9001 ey=8090 nx=8128 ny=7794 evx=-250 evy=0 nvx=-250 nvy=0 pre=2
+TRUE t=71 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=9 timer=11 cd=0 dst=4 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=71 seat=0 who=1 vis=1 base_x=8951 base_y=7971 est_x=8698 est_y=8353 now_x=8243 now_y=8679 self_x=6988 self_y=3248 true_self_x=6988 true_self_y=3248 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=71 seat=0 who=1 vis=1 ex=8698 ey=8353 nx=8243 ny=8679 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=72 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=9 timer=10 cd=0 dst=4 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=72 seat=0 who=1 vis=1 base_x=8855 base_y=8202 est_x=9039 est_y=8339 now_x=8471 now_y=9126 self_x=6988 self_y=3248 true_self_x=6988 true_self_y=3248 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=72 seat=0 who=1 vis=1 ex=9039 ey=8339 nx=8471 ny=9126 evx=-96 evy=231 nvx=-96 nvy=231 pre=2
+TRUE t=73 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=9 timer=9 cd=0 dst=4 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=73 seat=0 who=1 vis=1 base_x=8624 base_y=8298 est_x=8873 est_y=8308 now_x=7700 now_y=8682 self_x=6988 self_y=3248 true_self_x=6988 true_self_y=3248 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=73 seat=0 who=1 vis=1 ex=8873 ey=8308 nx=7700 ny=8682 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=74 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=9 timer=8 cd=0 dst=4 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=74 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=9593 est_y=8156 now_x=7469 now_y=8778 self_x=6988 self_y=3248 true_self_x=6988 true_self_y=3248 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=74 seat=0 who=1 vis=1 ex=9593 ey=8156 nx=7469 ny=8778 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=75 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=9 timer=7 cd=0 dst=4 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=75 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8928 est_y=7963 now_x=8393 now_y=8394 self_x=6928 self_y=3374 true_self_x=6928 true_self_y=3374 now_st=9 now_timer=7 now_cd=0 now_dst=4 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=75 seat=0 who=1 vis=1 ex=8928 ey=7963 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=76 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=9 timer=6 cd=0 dst=4 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=76 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8780 est_y=8104 now_x=8393 now_y=8394 self_x=6884 self_y=3468 true_self_x=6884 true_self_y=3468 now_st=9 now_timer=6 now_cd=0 now_dst=4 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=76 seat=0 who=1 vis=1 ex=8780 ey=8104 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=77 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=9 timer=5 cd=0 dst=4 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=77 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8495 est_y=8175 now_x=8393 now_y=8394 self_x=6851 self_y=3538 true_self_x=6851 true_self_y=3538 now_st=9 now_timer=5 now_cd=0 now_dst=4 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=77 seat=0 who=1 vis=1 ex=8495 ey=8175 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=78 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=9 timer=4 cd=0 dst=4 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=78 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8350 est_y=8252 now_x=8393 now_y=8394 self_x=6826 self_y=3716 true_self_x=6826 true_self_y=3716 now_st=9 now_timer=4 now_cd=0 now_dst=4 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=78 seat=0 who=1 vis=1 ex=8350 ey=8252 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=79 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=9 timer=3 cd=0 dst=4 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=79 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8642 est_y=8397 now_x=8393 now_y=8394 self_x=6807 self_y=3850 true_self_x=6807 true_self_y=3850 now_st=9 now_timer=3 now_cd=0 now_dst=4 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=79 seat=0 who=1 vis=1 ex=8642 ey=8397 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=80 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=9 timer=2 cd=0 dst=4 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=80 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8552 est_y=8501 now_x=8393 now_y=8394 self_x=6793 self_y=3950 true_self_x=6793 true_self_y=3950 now_st=9 now_timer=2 now_cd=0 now_dst=4 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=80 seat=0 who=1 vis=1 ex=8552 ey=8501 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=81 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=9 timer=1 cd=0 dst=4 dx=8094 dy=4000 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=81 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8429 est_y=8471 now_x=8393 now_y=8394 self_x=6782 self_y=4025 true_self_x=6782 true_self_y=4025 now_st=9 now_timer=1 now_cd=0 now_dst=4 now_dx=8094 now_dy=4000 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=81 seat=0 who=1 vis=1 ex=8429 ey=8471 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=82 seat=0 who=1 x=8393 y=8394 vx=0 vy=0 st=0 timer=0 cd=0 dst=6 dx=8104 dy=4150 dvx=10 dvy=150 dage=1 alive=1
+BELIEF t=82 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8385 est_y=8357 now_x=8393 now_y=8394 self_x=6782 self_y=4025 true_self_x=6782 true_self_y=4025 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=8104 now_dy=4150 now_dvx=10 now_dvy=150 now_dage=1 teacher=1
+FORECAST t=82 seat=0 who=1 vis=1 ex=8385 ey=8357 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=83 seat=0 who=1 x=8643 y=8394 vx=250 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=83 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8425 est_y=8101 now_x=8393 now_y=8394 self_x=6782 self_y=4025 true_self_x=6782 true_self_y=4025 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=83 seat=0 who=1 vis=1 ex=8425 ey=8101 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=84 seat=0 who=1 x=8874 y=8298 vx=231 vy=-96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=84 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8580 est_y=8391 now_x=8393 now_y=8394 self_x=6782 self_y=4025 true_self_x=6782 true_self_y=4025 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=84 seat=0 who=1 vis=1 ex=8580 ey=8391 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=85 seat=0 who=1 x=9105 y=8202 vx=231 vy=-96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=85 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8430 est_y=8398 now_x=8393 now_y=8394 self_x=6782 self_y=4025 true_self_x=6782 true_self_y=4025 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=85 seat=0 who=1 vis=1 ex=8430 ey=8398 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=86 seat=0 who=1 x=9315 y=8067 vx=210 vy=-135 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=86 seat=0 who=1 vis=1 base_x=8393 base_y=8394 est_x=8577 est_y=7965 now_x=8393 now_y=8394 self_x=6782 self_y=4025 true_self_x=6782 true_self_y=4025 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=86 seat=0 who=1 vis=1 ex=8577 ey=7965 nx=8393 ny=8394 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=87 seat=0 who=1 x=9492 y=7890 vx=177 vy=-177 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=87 seat=0 who=1 vis=1 base_x=8643 base_y=8394 est_x=9127 est_y=8249 now_x=9643 now_y=8394 self_x=6782 self_y=4025 true_self_x=6782 true_self_y=4025 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=87 seat=0 who=1 vis=1 ex=9127 ey=8249 nx=9643 ny=8394 evx=250 evy=0 nvx=250 nvy=0 pre=2
+TRUE t=88 seat=0 who=1 x=9492 y=7890 vx=0 vy=0 st=9 timer=11 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=88 seat=0 who=1 vis=1 base_x=8874 base_y=8298 est_x=9057 est_y=7891 now_x=9798 now_y=7914 self_x=6782 self_y=4025 true_self_x=6782 true_self_y=4025 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=88 seat=0 who=1 vis=1 ex=9057 ey=7891 nx=9798 ny=7914 evx=231 evy=-96 nvx=231 nvy=-96 pre=2
+TRUE t=89 seat=0 who=1 x=9315 y=8067 vx=-177 vy=177 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=89 seat=0 who=1 vis=1 base_x=9105 base_y=8202 est_x=9163 est_y=7629 now_x=10029 now_y=7818 self_x=6782 self_y=4025 true_self_x=6782 true_self_y=4025 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=89 seat=0 who=1 vis=1 ex=9163 ey=7629 nx=10029 ny=7818 evx=231 evy=-96 nvx=231 nvy=-96 pre=2
+TRUE t=90 seat=0 who=1 x=9084 y=8163 vx=-231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=90 seat=0 who=1 vis=1 base_x=9315 base_y=8067 est_x=8731 est_y=7915 now_x=10155 now_y=7527 self_x=6899 self_y=4206 true_self_x=6899 true_self_y=4206 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=90 seat=0 who=1 vis=1 ex=8731 ey=7915 nx=10155 ny=7527 evx=210 evy=-135 nvx=210 nvy=-135 pre=2
+TRUE t=91 seat=0 who=1 x=8853 y=8259 vx=-231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=91 seat=0 who=1 vis=1 base_x=9492 base_y=7890 est_x=8253 est_y=8010 now_x=10200 now_y=7182 self_x=6987 self_y=4342 true_self_x=6987 true_self_y=4342 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=91 seat=0 who=1 vis=1 ex=8253 ey=8010 nx=10200 ny=7182 evx=177 evy=-177 nvx=177 nvy=-177 pre=2
+TRUE t=92 seat=0 who=1 x=8628 y=8369 vx=-225 vy=110 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=92 seat=0 who=1 vis=1 base_x=9492 base_y=7890 est_x=8690 est_y=7867 now_x=9492 now_y=7890 self_x=7053 self_y=4444 true_self_x=7053 true_self_y=4444 now_st=9 now_timer=7 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=92 seat=0 who=1 vis=1 ex=8690 ey=7867 nx=9492 ny=7890 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=93 seat=0 who=1 x=8398 y=8467 vx=-230 vy=98 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=93 seat=0 who=1 vis=1 base_x=9315 base_y=8067 est_x=8691 est_y=8305 now_x=8607 now_y=8775 self_x=7102 self_y=4521 true_self_x=7102 true_self_y=4521 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=93 seat=0 who=1 vis=1 ex=8691 ey=8305 nx=8607 ny=8775 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=94 seat=0 who=1 x=8167 y=8563 vx=-231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=94 seat=0 who=1 vis=1 base_x=9084 base_y=8163 est_x=8284 est_y=8577 now_x=8160 now_y=8547 self_x=7264 self_y=4703 true_self_x=7264 true_self_y=4703 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=94 seat=0 who=1 vis=1 ex=8284 ey=8577 nx=8160 ny=8547 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=95 seat=0 who=1 x=8182 y=8708 vx=15 vy=145 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=95 seat=0 who=1 vis=1 base_x=8853 base_y=8259 est_x=7884 est_y=8746 now_x=7929 now_y=8643 self_x=7386 self_y=4840 true_self_x=7386 true_self_y=4840 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=95 seat=0 who=1 vis=1 ex=7884 ey=8746 nx=7929 ny=8643 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=96 seat=0 who=1 x=8413 y=8804 vx=231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=96 seat=0 who=1 vis=1 base_x=8628 base_y=8369 est_x=8135 est_y=8914 now_x=7728 now_y=8809 self_x=7477 self_y=4942 true_self_x=7477 true_self_y=4942 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=96 seat=0 who=1 vis=1 ex=8135 ey=8914 nx=7728 ny=8809 evx=-225 evy=110 nvx=-225 nvy=110 pre=2
+TRUE t=97 seat=0 who=1 x=8412 y=8996 vx=-1 vy=192 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=97 seat=0 who=1 vis=1 base_x=8398 base_y=8467 est_x=8785 est_y=8832 now_x=7478 now_y=8859 self_x=7545 self_y=5019 true_self_x=7545 true_self_y=5019 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=97 seat=0 who=1 vis=1 ex=8785 ey=8832 nx=7478 ny=8859 evx=-230 evy=98 nvx=-230 nvy=98 pre=2
+TRUE t=98 seat=0 who=1 x=8642 y=9092 vx=230 vy=96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=98 seat=0 who=1 vis=1 base_x=8167 base_y=8563 est_x=9417 est_y=9003 now_x=7243 now_y=8947 self_x=7596 self_y=5202 true_self_x=7596 true_self_y=5202 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=98 seat=0 who=1 vis=1 ex=9417 ey=9003 nx=7243 ny=8947 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=99 seat=0 who=1 x=8738 y=9323 vx=96 vy=231 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=99 seat=0 who=1 vis=1 base_x=8182 base_y=8708 est_x=10223 est_y=9311 now_x=8242 now_y=9288 self_x=7634 self_y=5339 true_self_x=7634 true_self_y=5339 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=99 seat=0 who=1 vis=1 ex=10223 ey=9311 nx=8242 ny=9288 evx=15 evy=145 nvx=15 nvy=145 pre=2
+TRUE t=100 seat=0 who=1 x=8969 y=9419 vx=231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=100 seat=0 who=1 vis=1 base_x=8413 base_y=8804 est_x=9980 est_y=9219 now_x=9337 now_y=9188 self_x=7663 self_y=5442 true_self_x=7663 true_self_y=5442 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=100 seat=0 who=1 vis=1 ex=9980 ey=9219 nx=9337 ny=9188 evx=231 evy=96 nvx=231 nvy=96 pre=2
+TRUE t=101 seat=0 who=1 x=9219 y=9419 vx=250 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=101 seat=0 who=1 vis=1 base_x=8412 base_y=8996 est_x=9669 est_y=9473 now_x=8408 now_y=9764 self_x=7685 self_y=5519 true_self_x=7685 true_self_y=5519 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=101 seat=0 who=1 vis=1 ex=9669 ey=9473 nx=8408 ny=9764 evx=-1 evy=192 nvx=-1 nvy=192 pre=2
+TRUE t=102 seat=0 who=1 x=9450 y=9515 vx=231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=102 seat=0 who=1 vis=1 base_x=8642 base_y=9092 est_x=9784 est_y=9265 now_x=9562 now_y=9476 self_x=7701 self_y=5701 true_self_x=7701 true_self_y=5701 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=102 seat=0 who=1 vis=1 ex=9784 ey=9265 nx=9562 ny=9476 evx=230 evy=96 nvx=230 nvy=96 pre=2
+TRUE t=103 seat=0 who=1 x=9681 y=9611 vx=231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=103 seat=0 who=1 vis=1 base_x=8738 base_y=9323 est_x=9478 est_y=9786 now_x=9122 now_y=10247 self_x=7713 self_y=5838 true_self_x=7713 true_self_y=5838 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=103 seat=0 who=1 vis=1 ex=9478 ey=9786 nx=9122 ny=10247 evx=96 evy=231 nvx=96 nvy=231 pre=2
+TRUE t=104 seat=0 who=1 x=9931 y=9611 vx=250 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=104 seat=0 who=1 vis=1 base_x=8969 base_y=9419 est_x=9714 est_y=9789 now_x=9893 now_y=9803 self_x=7722 self_y=5941 true_self_x=7722 true_self_y=5941 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=104 seat=0 who=1 vis=1 ex=9714 ey=9789 nx=9893 ny=9803 evx=231 evy=96 nvx=231 nvy=96 pre=2
+TRUE t=105 seat=0 who=1 x=9973 y=9750 vx=42 vy=139 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=105 seat=0 who=1 vis=1 base_x=9219 base_y=9419 est_x=9828 est_y=9522 now_x=10219 now_y=9419 self_x=7729 self_y=6019 true_self_x=7729 true_self_y=6019 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=105 seat=0 who=1 vis=1 ex=9828 ey=9522 nx=10219 ny=9419 evx=250 evy=0 nvx=250 nvy=0 pre=2
+TRUE t=106 seat=0 who=1 x=10223 y=9750 vx=250 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=106 seat=0 who=1 vis=1 base_x=9450 base_y=9515 est_x=10176 est_y=9741 now_x=10374 now_y=9899 self_x=7734 self_y=6202 true_self_x=7734 true_self_y=6202 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=106 seat=0 who=1 vis=1 ex=10176 ey=9741 nx=10374 ny=9899 evx=231 evy=96 nvx=231 nvy=96 pre=2
+TRUE t=107 seat=0 who=1 x=10473 y=9750 vx=250 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=107 seat=0 who=1 vis=1 base_x=9681 base_y=9611 est_x=10461 est_y=9593 now_x=10605 now_y=9995 self_x=7738 self_y=6339 true_self_x=7738 true_self_y=6339 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=107 seat=0 who=1 vis=1 ex=10461 ey=9593 nx=10605 ny=9995 evx=231 evy=96 nvx=231 nvy=96 pre=2
+TRUE t=108 seat=0 who=1 x=10723 y=9750 vx=250 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=108 seat=0 who=1 vis=1 base_x=9931 base_y=9611 est_x=10995 est_y=9472 now_x=10931 now_y=9611 self_x=7741 self_y=6442 true_self_x=7741 true_self_y=6442 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=108 seat=0 who=1 vis=1 ex=10995 ey=9472 nx=10931 ny=9611 evx=250 evy=0 nvx=250 nvy=0 pre=2
+TRUE t=109 seat=0 who=1 x=10954 y=9654 vx=231 vy=-96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=109 seat=0 who=1 vis=1 base_x=9973 base_y=9750 est_x=10098 est_y=10156 now_x=10141 now_y=10306 self_x=7868 self_y=6519 true_self_x=7868 true_self_y=6519 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=109 seat=0 who=1 vis=1 ex=10098 ey=10156 nx=10141 ny=10306 evx=42 evy=139 nvx=42 nvy=139 pre=2
+TRUE t=110 seat=0 who=1 x=11185 y=9558 vx=231 vy=-96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=110 seat=0 who=1 vis=1 base_x=10223 base_y=9750 est_x=11012 est_y=9479 now_x=11223 now_y=9750 self_x=7839 self_y=6702 true_self_x=7839 true_self_y=6702 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=110 seat=0 who=1 vis=1 ex=11012 ey=9479 nx=11223 ny=9750 evx=250 evy=0 nvx=250 nvy=0 pre=2
+TRUE t=111 seat=0 who=1 x=11416 y=9462 vx=231 vy=-96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=111 seat=0 who=1 vis=1 base_x=10473 base_y=9750 est_x=11348 est_y=9472 now_x=11473 now_y=9750 self_x=7941 self_y=6714 true_self_x=7941 true_self_y=6714 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=111 seat=0 who=1 vis=1 ex=11348 ey=9472 nx=11473 ny=9750 evx=250 evy=0 nvx=250 nvy=0 pre=2
+TRUE t=112 seat=0 who=1 x=11666 y=9462 vx=250 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=112 seat=0 who=1 vis=1 base_x=10723 base_y=9750 est_x=11690 est_y=9272 now_x=11723 now_y=9750 self_x=8018 self_y=6723 true_self_x=8018 true_self_y=6723 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=112 seat=0 who=1 vis=1 ex=11690 ey=9272 nx=11723 ny=9750 evx=250 evy=0 nvx=250 nvy=0 pre=2
+TRUE t=113 seat=0 who=1 x=11897 y=9400 vx=231 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=113 seat=0 who=1 vis=1 base_x=10954 base_y=9654 est_x=12050 est_y=9077 now_x=11878 now_y=9400 self_x=8201 self_y=6854 true_self_x=8201 true_self_y=6854 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=113 seat=0 who=1 vis=1 ex=12050 ey=9077 nx=11878 ny=9400 evx=231 evy=-96 nvx=231 nvy=0 pre=2
+TRUE t=114 seat=0 who=1 x=12147 y=9400 vx=250 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=114 seat=0 who=1 vis=1 base_x=11185 base_y=9558 est_x=12296 est_y=8861 now_x=12109 now_y=9400 self_x=8338 self_y=6953 true_self_x=8338 true_self_y=6953 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=114 seat=0 who=1 vis=1 ex=12296 ey=8861 nx=12109 ny=9400 evx=231 evy=-96 nvx=231 nvy=0 pre=2
+TRUE t=115 seat=0 who=1 x=12397 y=9400 vx=250 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=115 seat=0 who=1 vis=1 base_x=11416 base_y=9462 est_x=12499 est_y=9019 now_x=12340 now_y=9400 self_x=8563 self_y=7062 true_self_x=8563 true_self_y=7062 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=115 seat=0 who=1 vis=1 ex=12499 ey=9019 nx=12340 ny=9400 evx=231 evy=-96 nvx=231 nvy=0 pre=2
+TRUE t=116 seat=0 who=1 x=12397 y=9400 vx=0 vy=0 st=9 timer=11 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=116 seat=0 who=1 vis=1 base_x=11666 base_y=9462 est_x=12617 est_y=9582 now_x=12666 now_y=9462 self_x=8735 self_y=7234 true_self_x=8735 true_self_y=7234 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=116 seat=0 who=1 vis=1 ex=12617 ey=9582 nx=12666 ny=9462 evx=250 evy=0 nvx=250 nvy=0 pre=2
+TRUE t=117 seat=0 who=1 x=12397 y=9400 vx=0 vy=0 st=9 timer=10 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=117 seat=0 who=1 vis=1 base_x=11897 base_y=9400 est_x=12600 est_y=9551 now_x=12821 now_y=9400 self_x=8864 self_y=7363 true_self_x=8864 true_self_y=7363 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=117 seat=0 who=1 vis=1 ex=12600 ey=9551 nx=12821 ny=9400 evx=231 evy=0 nvx=231 nvy=0 pre=2
+TRUE t=118 seat=0 who=1 x=12397 y=9400 vx=0 vy=0 st=9 timer=9 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=118 seat=0 who=1 vis=1 base_x=12147 base_y=9400 est_x=12767 est_y=9375 now_x=13147 now_y=9400 self_x=8961 self_y=7460 true_self_x=8961 true_self_y=7460 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=118 seat=0 who=1 vis=1 ex=12767 ey=9375 nx=13147 ny=9400 evx=250 evy=0 nvx=250 nvy=0 pre=2
+TRUE t=119 seat=0 who=1 x=12397 y=9400 vx=0 vy=0 st=9 timer=8 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=119 seat=0 who=1 vis=1 base_x=12397 base_y=9400 est_x=13014 est_y=9348 now_x=13397 now_y=9400 self_x=9033 self_y=7532 true_self_x=9033 true_self_y=7532 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=119 seat=0 who=1 vis=1 ex=13014 ey=9348 nx=13397 ny=9400 evx=250 evy=0 nvx=250 nvy=0 pre=2
+TRUE t=120 seat=0 who=1 x=12397 y=9400 vx=0 vy=0 st=9 timer=7 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=120 seat=0 who=1 vis=1 base_x=12397 base_y=9400 est_x=12881 est_y=9423 now_x=12397 now_y=9400 self_x=9210 self_y=7709 true_self_x=9210 true_self_y=7709 now_st=9 now_timer=7 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=120 seat=0 who=1 vis=1 ex=12881 ey=9423 nx=12397 ny=9400 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=121 seat=0 who=1 x=12628 y=9400 vx=231 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=121 seat=0 who=1 vis=1 base_x=12397 base_y=9400 est_x=12497 est_y=9312 now_x=12397 now_y=9400 self_x=9345 self_y=7844 true_self_x=9345 true_self_y=7844 now_st=9 now_timer=6 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=121 seat=0 who=1 vis=1 ex=12497 ey=9312 nx=12397 ny=9400 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=122 seat=0 who=1 x=12859 y=9400 vx=231 vy=0 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=122 seat=0 who=1 vis=1 base_x=12397 base_y=9400 est_x=12559 est_y=9260 now_x=12397 now_y=9400 self_x=9446 self_y=7945 true_self_x=9446 true_self_y=7945 now_st=9 now_timer=5 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=122 seat=0 who=1 vis=1 ex=12559 ey=9260 nx=12397 ny=9400 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=123 seat=0 who=1 x=13064 y=9396 vx=200 vy=-32 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=123 seat=0 who=1 vis=1 base_x=12397 base_y=9400 est_x=12560 est_y=9277 now_x=12397 now_y=9400 self_x=9522 self_y=8021 true_self_x=9522 true_self_y=8021 now_st=9 now_timer=4 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=123 seat=0 who=1 vis=1 ex=12560 ey=9277 nx=12397 ny=9400 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=124 seat=0 who=1 x=13064 y=9396 vx=0 vy=0 st=9 timer=11 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=124 seat=0 who=1 vis=1 base_x=12397 base_y=9400 est_x=12650 est_y=9289 now_x=12397 now_y=9400 self_x=9699 self_y=8198 true_self_x=9699 true_self_y=8198 now_st=9 now_timer=3 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=124 seat=0 who=1 vis=1 ex=12650 ey=9289 nx=12397 ny=9400 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=125 seat=0 who=1 x=13297 y=9269 vx=177 vy=-177 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=125 seat=0 who=1 vis=1 base_x=12628 base_y=9400 est_x=13187 est_y=9052 now_x=13552 now_y=9400 self_x=9837 self_y=8336 true_self_x=9837 true_self_y=8336 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=125 seat=0 who=1 vis=1 ex=13187 ey=9052 nx=13552 ny=9400 evx=231 evy=0 nvx=231 nvy=0 pre=2
+TRUE t=126 seat=0 who=1 x=13399 y=9039 vx=96 vy=-231 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=126 seat=0 who=1 vis=1 base_x=12859 base_y=9400 est_x=13665 est_y=9088 now_x=13783 now_y=9400 self_x=9940 self_y=8439 true_self_x=9940 true_self_y=8439 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=126 seat=0 who=1 vis=1 ex=13665 ey=9088 nx=13783 ny=9400 evx=231 evy=0 nvx=231 nvy=0 pre=2
+TRUE t=127 seat=0 who=1 x=13495 y=8808 vx=96 vy=-231 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=127 seat=0 who=1 vis=1 base_x=13064 base_y=9396 est_x=13301 est_y=8957 now_x=13864 now_y=9268 self_x=10018 self_y=8517 true_self_x=10018 true_self_y=8517 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=127 seat=0 who=1 vis=1 ex=13301 ey=8957 nx=13864 ny=9268 evx=200 evy=-32 nvx=200 nvy=-32 pre=2
+TRUE t=128 seat=0 who=1 x=13556 y=8565 vx=61 vy=-243 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=128 seat=0 who=1 vis=1 base_x=13064 base_y=9396 est_x=13421 est_y=8820 now_x=13064 now_y=9396 self_x=10195 self_y=8694 true_self_x=10195 true_self_y=8694 now_st=9 now_timer=7 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=128 seat=0 who=1 vis=1 ex=13421 ey=8820 nx=13064 ny=9396 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=129 seat=0 who=1 x=13556 y=8315 vx=0 vy=-250 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=129 seat=0 who=1 vis=1 base_x=13297 base_y=9269 est_x=13258 est_y=8355 now_x=14005 now_y=8561 self_x=10333 self_y=8833 true_self_x=10333 true_self_y=8833 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=129 seat=0 who=1 vis=1 ex=13258 ey=8355 nx=14005 ny=8561 evx=177 evy=-177 nvx=177 nvy=-177 pre=2
+TRUE t=130 seat=0 who=1 x=13556 y=8065 vx=0 vy=-250 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=130 seat=0 who=1 vis=1 base_x=13399 base_y=9039 est_x=13645 est_y=8081 now_x=13783 now_y=8115 self_x=10349 self_y=8753 true_self_x=10349 true_self_y=8753 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=130 seat=0 who=1 vis=1 ex=13645 ey=8081 nx=13783 ny=8115 evx=96 evy=-231 nvx=96 nvy=-231 pre=2
+TRUE t=131 seat=0 who=1 x=13556 y=8065 vx=0 vy=0 st=9 timer=11 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=131 seat=0 who=1 vis=1 base_x=13495 base_y=8808 est_x=13509 est_y=7783 now_x=13879 now_y=7884 self_x=10324 self_y=8627 true_self_x=10324 true_self_y=8627 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=131 seat=0 who=1 vis=1 ex=13509 ey=7783 nx=13879 ny=7884 evx=96 evy=-231 nvx=96 nvy=-231 pre=2
+TRUE t=132 seat=0 who=1 x=13556 y=8065 vx=0 vy=0 st=9 timer=10 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=132 seat=0 who=1 vis=1 base_x=13556 base_y=8565 est_x=13346 est_y=7226 now_x=13800 now_y=7597 self_x=10306 self_y=8533 true_self_x=10306 true_self_y=8533 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=132 seat=0 who=1 vis=1 ex=13346 ey=7226 nx=13800 ny=7597 evx=61 evy=-243 nvx=61 nvy=-242 pre=2
+TRUE t=133 seat=0 who=1 x=13384 y=7887 vx=-62 vy=-211 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=133 seat=0 who=1 vis=1 base_x=13556 base_y=8315 est_x=13472 est_y=6833 now_x=13556 now_y=7315 self_x=10292 self_y=8462 true_self_x=10292 true_self_y=8462 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=133 seat=0 who=1 vis=1 ex=13472 ey=6833 nx=13556 ny=7315 evx=0 evy=-250 nvx=0 nvy=-250 pre=2
+TRUE t=134 seat=0 who=1 x=13384 y=7887 vx=0 vy=0 st=9 timer=11 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=134 seat=0 who=1 vis=1 base_x=13556 base_y=8065 est_x=13580 est_y=7232 now_x=13556 now_y=7065 self_x=10407 self_y=8284 true_self_x=10407 true_self_y=8284 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=134 seat=0 who=1 vis=1 ex=13580 ey=7232 nx=13556 ny=7065 evx=0 evy=-250 nvx=0 nvy=-250 pre=2
+TRUE t=135 seat=0 who=1 x=13615 y=7983 vx=231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=135 seat=0 who=1 vis=1 base_x=13556 base_y=8065 est_x=13863 est_y=8107 now_x=13556 now_y=8065 self_x=10493 self_y=8150 true_self_x=10493 true_self_y=8150 now_st=9 now_timer=7 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=135 seat=0 who=1 vis=1 ex=13863 ey=8107 nx=13556 ny=8065 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=136 seat=0 who=1 x=13797 y=7833 vx=182 vy=-150 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=136 seat=0 who=1 vis=1 base_x=13556 base_y=8065 est_x=13672 est_y=8148 now_x=13556 now_y=8065 self_x=10557 self_y=8050 true_self_x=10557 true_self_y=8050 now_st=9 now_timer=6 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=136 seat=0 who=1 vis=1 ex=13672 ey=8148 nx=13556 ny=8065 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=137 seat=0 who=1 x=13924 y=7927 vx=127 vy=94 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=137 seat=0 who=1 vis=1 base_x=13384 base_y=7887 est_x=13581 est_y=7696 now_x=13136 now_y=7043 self_x=10600 self_y=7975 true_self_x=10600 true_self_y=7975 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=137 seat=0 who=1 vis=1 ex=13581 ey=7696 nx=13136 ny=7043 evx=-62 evy=-211 nvx=-62 nvy=-211 pre=2
+TRUE t=138 seat=0 who=1 x=14027 y=7772 vx=103 vy=-155 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=138 seat=0 who=1 vis=1 base_x=13384 base_y=7887 est_x=13893 est_y=8002 now_x=13384 now_y=7887 self_x=10600 self_y=7975 true_self_x=10600 true_self_y=7975 now_st=9 now_timer=7 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=138 seat=0 who=1 vis=1 ex=13893 ey=8002 nx=13384 ny=7887 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=139 seat=0 who=1 x=14204 y=7595 vx=177 vy=-177 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=139 seat=0 who=1 vis=1 base_x=13615 base_y=7983 est_x=14663 est_y=8569 now_x=14539 now_y=8367 self_x=10605 self_y=7934 true_self_x=10605 true_self_y=7934 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=139 seat=0 who=1 vis=1 ex=14663 ey=8569 nx=14539 ny=8367 evx=231 evy=96 nvx=231 nvy=96 pre=2
+TRUE t=140 seat=0 who=1 x=14381 y=7668 vx=177 vy=73 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=140 seat=0 who=1 vis=1 base_x=13797 base_y=7833 est_x=14489 est_y=7826 now_x=14525 now_y=7233 self_x=10486 self_y=7895 true_self_x=10486 true_self_y=7895 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=140 seat=0 who=1 vis=1 ex=14489 ey=7826 nx=14525 ny=7233 evx=182 evy=-150 nvx=182 nvy=-150 pre=2
+TRUE t=141 seat=0 who=1 x=14558 y=7491 vx=177 vy=-177 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=141 seat=0 who=1 vis=1 base_x=13924 base_y=7927 est_x=14254 est_y=8210 now_x=14432 now_y=8303 self_x=10363 self_y=7872 true_self_x=10363 true_self_y=7872 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=141 seat=0 who=1 vis=1 ex=14254 ey=8210 nx=14432 ny=8303 evx=127 evy=94 nvx=127 nvy=94 pre=2
+TRUE t=142 seat=0 who=1 x=14735 y=7314 vx=177 vy=-177 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=142 seat=0 who=1 vis=1 base_x=14027 base_y=7772 est_x=14775 est_y=7488 now_x=14439 now_y=7152 self_x=10122 self_y=7805 true_self_x=10122 true_self_y=7805 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=142 seat=0 who=1 vis=1 ex=14775 ey=7488 nx=14439 ny=7152 evx=103 evy=-155 nvx=103 nvy=-155 pre=2
+TRUE t=143 seat=0 who=1 x=14912 y=7387 vx=177 vy=73 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=143 seat=0 who=1 vis=1 base_x=14204 base_y=7595 est_x=14706 est_y=7892 now_x=14912 now_y=6887 self_x=9874 self_y=7777 true_self_x=9874 true_self_y=7777 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=143 seat=0 who=1 vis=1 ex=14706 ey=7892 nx=14912 ny=6887 evx=177 evy=-177 nvx=177 nvy=-177 pre=2
+TRUE t=144 seat=0 who=1 x=15089 y=7564 vx=177 vy=177 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=144 seat=0 who=1 vis=1 base_x=14381 base_y=7668 est_x=14594 est_y=7984 now_x=15089 now_y=7960 self_x=9718 self_y=7645 true_self_x=9718 true_self_y=7645 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=144 seat=0 who=1 vis=1 ex=14594 ey=7984 nx=15089 ny=7960 evx=177 evy=73 nvx=177 nvy=73 pre=2
+TRUE t=145 seat=0 who=1 x=15185 y=7795 vx=96 vy=231 st=0 timer=0 cd=0 dst=3 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=145 seat=0 who=1 vis=1 base_x=14558 base_y=7491 est_x=15164 est_y=7996 now_x=15089 now_y=6960 self_x=9718 self_y=7645 true_self_x=9601 true_self_y=7546 now_st=10 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=145 seat=0 who=1 vis=1 ex=15164 ey=7996 nx=15089 ny=6960 evx=177 evy=-177 nvx=0 nvy=0 pre=2
+TRUE t=146 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=9 timer=11 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=146 seat=0 who=1 vis=1 base_x=14735 base_y=7314 est_x=14384 est_y=7556 now_x=15089 now_y=6960 self_x=9718 self_y=7645 true_self_x=9513 true_self_y=7472 now_st=10 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=146 seat=0 who=1 vis=1 ex=14384 ey=7556 nx=15089 ny=6960 evx=177 evy=-177 nvx=0 nvy=0 pre=2
+TRUE t=147 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=9 timer=10 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=147 seat=0 who=1 vis=1 base_x=14912 base_y=7387 est_x=14966 est_y=7755 now_x=15620 now_y=7679 self_x=9447 self_y=7292 true_self_x=9447 true_self_y=7292 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=147 seat=0 who=1 vis=1 ex=14966 ey=7755 nx=15620 ny=7679 evx=177 evy=73 nvx=177 nvy=73 pre=2
+TRUE t=148 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=9 timer=9 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=148 seat=0 who=1 vis=1 base_x=15089 base_y=7564 est_x=15380 est_y=7706 now_x=15797 now_y=8272 self_x=9273 self_y=7156 true_self_x=9273 true_self_y=7156 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=148 seat=0 who=1 vis=1 ex=15380 ey=7706 nx=15797 ny=8272 evx=177 evy=177 nvx=177 nvy=177 pre=2
+TRUE t=149 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=9 timer=8 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=149 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=14933 est_y=8297 now_x=15569 now_y=8719 self_x=9142 self_y=7054 true_self_x=9142 true_self_y=7054 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=149 seat=0 who=1 vis=1 ex=14933 ey=8297 nx=15569 ny=8719 evx=96 evy=231 nvx=96 nvy=231 pre=2
+TRUE t=150 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=9 timer=7 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=150 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=14947 est_y=7786 now_x=15185 now_y=7795 self_x=8925 self_y=7179 true_self_x=8925 true_self_y=7179 now_st=9 now_timer=7 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=150 seat=0 who=1 vis=1 ex=14947 ey=7786 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=151 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=9 timer=6 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=151 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=15033 est_y=7933 now_x=15185 now_y=7795 self_x=8708 self_y=7304 true_self_x=8708 true_self_y=7304 now_st=9 now_timer=6 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=151 seat=0 who=1 vis=1 ex=15033 ey=7933 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=152 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=9 timer=5 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=152 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=14880 est_y=7986 now_x=15185 now_y=7795 self_x=8491 self_y=7429 true_self_x=8491 true_self_y=7429 now_st=9 now_timer=5 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=152 seat=0 who=1 vis=1 ex=14880 ey=7986 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=153 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=9 timer=4 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=153 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=14911 est_y=7920 now_x=15185 now_y=7795 self_x=8274 self_y=7554 true_self_x=8274 true_self_y=7554 now_st=9 now_timer=4 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=153 seat=0 who=1 vis=1 ex=14911 ey=7920 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=154 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=9 timer=3 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=154 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=15105 est_y=7903 now_x=15185 now_y=7795 self_x=8057 self_y=7679 true_self_x=8057 true_self_y=7679 now_st=9 now_timer=3 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=154 seat=0 who=1 vis=1 ex=15105 ey=7903 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=155 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=9 timer=2 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=155 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=15378 est_y=7885 now_x=15185 now_y=7795 self_x=7840 self_y=7804 true_self_x=7840 true_self_y=7804 now_st=9 now_timer=2 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=155 seat=0 who=1 vis=1 ex=15378 ey=7885 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=156 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=9 timer=1 cd=0 dst=4 dx=8104 dy=4150 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=156 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=15591 est_y=7974 now_x=15185 now_y=7795 self_x=7873 self_y=7929 true_self_x=7873 true_self_y=7929 now_st=9 now_timer=1 now_cd=0 now_dst=4 now_dx=8104 now_dy=4150 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=156 seat=0 who=1 vis=1 ex=15591 ey=7974 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=157 seat=0 who=1 x=15185 y=7795 vx=0 vy=0 st=0 timer=0 cd=0 dst=6 dx=8237 dy=4219 dvx=133 dvy=69 dage=1 alive=1
+BELIEF t=157 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=15366 est_y=8206 now_x=15185 now_y=7795 self_x=8090 self_y=8054 true_self_x=8090 true_self_y=8054 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=8237 now_dy=4219 now_dvx=133 now_dvy=69 now_dage=1 teacher=1
+FORECAST t=157 seat=0 who=1 vis=1 ex=15366 ey=8206 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=158 seat=0 who=1 x=15089 y=8026 vx=-96 vy=231 st=0 timer=0 cd=0 dst=6 dx=8438 dy=4331 dvx=201 dvy=112 dage=2 alive=1
+BELIEF t=158 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=15425 est_y=8072 now_x=15185 now_y=7795 self_x=8065 self_y=8244 true_self_x=8065 true_self_y=8244 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=8442 now_dy=4324 now_dvx=205 now_dvy=105 now_dage=2 teacher=1
+FORECAST t=158 seat=0 who=1 vis=1 ex=15425 ey=8072 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=159 seat=0 who=1 x=14912 y=8203 vx=-177 vy=177 st=0 timer=0 cd=0 dst=6 dx=8704 dy=4490 dvx=266 dvy=159 dage=3 alive=1
+BELIEF t=159 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=15433 est_y=7846 now_x=15185 now_y=7795 self_x=8190 self_y=8461 true_self_x=8190 true_self_y=8461 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=8718 now_dy=4466 now_dvx=276 now_dvy=142 now_dage=3 teacher=1
+FORECAST t=159 seat=0 who=1 vis=1 ex=15433 ey=7846 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=160 seat=0 who=1 x=14735 y=8380 vx=-177 vy=177 st=0 timer=0 cd=0 dst=6 dx=9032 dy=4701 dvx=328 dvy=211 dage=4 alive=1
+BELIEF t=160 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=15210 est_y=7680 now_x=15185 now_y=7795 self_x=8187 self_y=8463 true_self_x=8187 true_self_y=8463 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=9065 now_dy=4645 now_dvx=347 now_dvy=179 now_dage=4 teacher=1
+FORECAST t=160 seat=0 who=1 vis=1 ex=15210 ey=7680 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=161 seat=0 who=1 x=14735 y=8380 vx=0 vy=0 st=0 timer=0 cd=0 dst=6 dx=9427 dy=4956 dvx=395 dvy=255 dage=5 alive=1
+BELIEF t=161 seat=0 who=1 vis=1 base_x=15185 base_y=7795 est_x=15183 est_y=7661 now_x=15185 now_y=7795 self_x=8078 self_y=8285 true_self_x=8078 true_self_y=8285 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=9483 now_dy=4860 now_dvx=418 now_dvy=215 now_dage=5 teacher=1
+FORECAST t=161 seat=0 who=1 vis=1 ex=15183 ey=7661 nx=15185 ny=7795 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=162 seat=0 who=1 x=14735 y=8380 vx=0 vy=0 st=0 timer=0 cd=0 dst=6 dx=9889 dy=5254 dvx=462 dvy=298 dage=6 alive=1
+BELIEF t=162 seat=0 who=1 vis=1 base_x=15089 base_y=8026 est_x=14836 est_y=7687 now_x=14705 now_y=8950 self_x=7996 self_y=8151 true_self_x=7996 true_self_y=8151 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=9857 now_dy=5302 now_dvx=439 now_dvy=331 now_dage=6 teacher=1
+FORECAST t=162 seat=0 who=1 vis=1 ex=14836 ey=7687 nx=14705 ny=8950 evx=-96 evy=231 nvx=-96 nvy=231 pre=2
+TRUE t=163 seat=0 who=1 x=14504 y=8284 vx=-231 vy=-96 st=0 timer=0 cd=0 dst=6 dx=10416 dy=5600 dvx=527 dvy=346 dage=7 alive=1
+BELIEF t=163 seat=0 who=1 vis=1 base_x=14912 base_y=8203 est_x=14054 est_y=7522 now_x=14204 now_y=8911 self_x=7996 self_y=7901 true_self_x=7996 true_self_y=7901 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=10340 now_dy=5704 now_dvx=485 now_dvy=402 now_dage=7 teacher=1
+FORECAST t=163 seat=0 who=1 vis=1 ex=14054 ey=7522 nx=14204 ny=8911 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=164 seat=0 who=1 x=14273 y=8188 vx=-231 vy=-96 st=0 timer=0 cd=0 dst=6 dx=11006 dy=5996 dvx=590 dvy=396 dage=8 alive=1
+BELIEF t=164 seat=0 who=1 vis=1 base_x=14735 base_y=8380 est_x=13708 est_y=7974 now_x=14027 now_y=9088 self_x=7996 self_y=7651 true_self_x=7996 true_self_y=7651 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=10863 now_dy=6184 now_dvx=523 now_dvy=480 now_dage=8 teacher=1
+FORECAST t=164 seat=0 who=1 vis=1 ex=13708 ey=7974 nx=14027 ny=9088 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=165 seat=0 who=1 x=14177 y=7957 vx=-96 vy=-231 st=0 timer=0 cd=0 dst=6 dx=11678 dy=6412 dvx=672 dvy=416 dage=9 alive=1
+BELIEF t=165 seat=0 who=1 vis=1 base_x=14735 base_y=8380 est_x=14074 est_y=7889 now_x=14735 now_y=8380 self_x=7996 self_y=7401 true_self_x=7996 true_self_y=7401 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=11679 now_dy=6409 now_dvx=664 now_dvy=428 now_dage=9 teacher=1
+FORECAST t=165 seat=0 who=1 vis=1 ex=14074 ey=7889 nx=14735 ny=8380 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=166 seat=0 who=1 x=14081 y=7726 vx=-96 vy=-231 st=0 timer=0 cd=0 dst=6 dx=12442 dy=6830 dvx=764 dvy=418 dage=10 alive=1
+BELIEF t=166 seat=0 who=1 vis=1 base_x=14735 base_y=8380 est_x=14194 est_y=7939 now_x=14735 now_y=8380 self_x=7996 self_y=7151 true_self_x=7996 true_self_y=7151 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=12410 now_dy=6881 now_dvx=731 now_dvy=472 now_dage=10 teacher=1
+FORECAST t=166 seat=0 who=1 vis=1 ex=14194 ey=7939 nx=14735 ny=8380 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=167 seat=0 who=1 x=13985 y=7495 vx=-96 vy=-231 st=0 timer=0 cd=0 dst=6 dx=13269 dy=7186 dvx=827 dvy=356 dage=11 alive=1
+BELIEF t=167 seat=0 who=1 vis=1 base_x=14504 base_y=8284 est_x=13554 est_y=7611 now_x=13580 now_y=7900 self_x=7996 self_y=6901 true_self_x=7996 true_self_y=6901 now_st=0 now_timer=0 now_cd=0 now_dst=6 now_dx=13073 now_dy=7506 now_dvx=711 now_dvy=553 now_dage=11 teacher=1
+FORECAST t=167 seat=0 who=1 vis=1 ex=13554 ey=7611 nx=13580 ny=7900 evx=-231 evy=-96 nvx=-231 nvy=-96 pre=2
+TRUE t=168 seat=0 who=1 x=13985 y=7245 vx=0 vy=-250 st=0 timer=0 cd=0 dst=0 dx=13985 dy=7245 dvx=716 dvy=59 dage=0 alive=1
+BELIEF t=168 seat=0 who=1 vis=1 base_x=14273 base_y=8188 est_x=13088 est_y=7591 now_x=13349 now_y=7804 self_x=7934 self_y=6738 true_self_x=7934 true_self_y=6738 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13349 now_dy=7804 now_dvx=276 now_dvy=298 now_dage=0 teacher=1
+FORECAST t=168 seat=0 who=1 vis=1 ex=13088 ey=7591 nx=13349 ny=7804 evx=-231 evy=-96 nvx=-231 nvy=-96 pre=2
+TRUE t=169 seat=0 who=1 x=13889 y=7014 vx=-96 vy=-231 st=0 timer=0 cd=0 dst=0 dx=13889 dy=7014 dvx=-96 dvy=-231 dage=0 alive=1
+BELIEF t=169 seat=0 who=1 vis=1 base_x=14177 base_y=7957 est_x=13119 est_y=7230 now_x=13793 now_y=7033 self_x=7888 self_y=6616 true_self_x=7888 true_self_y=6616 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13793 now_dy=7033 now_dvx=-96 now_dvy=-231 now_dage=0 teacher=1
+FORECAST t=169 seat=0 who=1 vis=1 ex=13119 ey=7230 nx=13793 ny=7033 evx=-96 evy=-231 nvx=-96 nvy=-231 pre=2
+TRUE t=170 seat=0 who=1 x=13793 y=6783 vx=-96 vy=-231 st=0 timer=0 cd=0 dst=0 dx=13793 dy=6783 dvx=-96 dvy=-231 dage=0 alive=1
+BELIEF t=170 seat=0 who=1 vis=1 base_x=14081 base_y=7726 est_x=12718 est_y=7146 now_x=13697 now_y=6802 self_x=7979 self_y=6650 true_self_x=7979 true_self_y=6650 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13697 now_dy=6802 now_dvx=-96 now_dvy=-231 now_dage=0 teacher=1
+FORECAST t=170 seat=0 who=1 vis=1 ex=12718 ey=7146 nx=13697 ny=6802 evx=-96 evy=-231 nvx=-96 nvy=-231 pre=2
+TRUE t=171 seat=0 who=1 x=13697 y=6802 vx=-96 vy=19 st=0 timer=0 cd=0 dst=0 dx=13697 dy=6802 dvx=-96 dvy=19 dage=0 alive=1
+BELIEF t=171 seat=0 who=1 vis=1 base_x=13985 base_y=7495 est_x=12273 est_y=6908 now_x=13601 now_y=6571 self_x=8047 self_y=6675 true_self_x=8047 true_self_y=6675 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13601 now_dy=6571 now_dvx=-96 now_dvy=-231 now_dage=0 teacher=1
+FORECAST t=171 seat=0 who=1 vis=1 ex=12273 ey=6908 nx=13601 ny=6571 evx=-96 evy=-231 nvx=-96 nvy=-231 pre=2
+TRUE t=172 seat=0 who=1 x=13697 y=7052 vx=0 vy=250 st=0 timer=0 cd=0 dst=0 dx=13697 dy=7052 dvx=0 dvy=250 dage=0 alive=1
+BELIEF t=172 seat=0 who=1 vis=1 base_x=13985 base_y=7245 est_x=11808 est_y=6876 now_x=13976 now_y=6400 self_x=8223 self_y=6694 true_self_x=8223 true_self_y=6694 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13976 now_dy=6400 now_dvx=-9 now_dvy=-95 now_dage=0 teacher=1
+FORECAST t=172 seat=0 who=1 vis=1 ex=11808 ey=6876 nx=13976 ny=6400 evx=0 evy=-250 nvx=-15 nvy=-1 pre=2
+TRUE t=173 seat=0 who=1 x=13646 y=7297 vx=-51 vy=245 st=0 timer=0 cd=0 dst=0 dx=13646 dy=7297 dvx=-51 dvy=245 dage=0 alive=1
+BELIEF t=173 seat=0 who=1 vis=1 base_x=13889 base_y=7014 est_x=11766 est_y=7100 now_x=13505 now_y=6090 self_x=8202 self_y=6559 true_self_x=8202 true_self_y=6559 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13505 now_dy=6090 now_dvx=-96 now_dvy=-231 now_dage=0 teacher=1
+FORECAST t=173 seat=0 who=1 vis=1 ex=11766 ey=7100 nx=13505 ny=6090 evx=-96 evy=-231 nvx=-96 nvy=-231 pre=2
+TRUE t=174 seat=0 who=1 x=13589 y=7540 vx=-57 vy=243 st=0 timer=0 cd=0 dst=0 dx=13589 dy=7540 dvx=-57 dvy=243 dage=0 alive=1
+BELIEF t=174 seat=0 who=1 vis=1 base_x=13793 base_y=6783 est_x=12283 est_y=6283 now_x=13409 now_y=5859 self_x=8214 self_y=6482 true_self_x=8214 true_self_y=6482 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13409 now_dy=5859 now_dvx=-96 now_dvy=-231 now_dage=0 teacher=1
+FORECAST t=174 seat=0 who=1 vis=1 ex=12283 ey=6283 nx=13409 ny=5859 evx=-96 evy=-231 nvx=-96 nvy=-231 pre=2
+TRUE t=175 seat=0 who=1 x=13556 y=7788 vx=-33 vy=248 st=0 timer=0 cd=0 dst=0 dx=13556 dy=7788 dvx=-33 dvy=248 dage=0 alive=1
+BELIEF t=175 seat=0 who=1 vis=1 base_x=13697 base_y=6802 est_x=11847 est_y=6599 now_x=13313 now_y=6878 self_x=8223 self_y=6299 true_self_x=8223 true_self_y=6299 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13313 now_dy=6878 now_dvx=-96 now_dvy=19 now_dage=0 teacher=1
+FORECAST t=175 seat=0 who=1 vis=1 ex=11847 ey=6599 nx=13313 ny=6878 evx=-96 evy=19 nvx=-96 nvy=19 pre=2
+TRUE t=176 seat=0 who=1 x=13460 y=8019 vx=-96 vy=231 st=0 timer=0 cd=0 dst=0 dx=13460 dy=8019 dvx=-96 dvy=231 dage=0 alive=1
+BELIEF t=176 seat=0 who=1 vis=1 base_x=13697 base_y=7052 est_x=12777 est_y=7129 now_x=13697 now_y=8052 self_x=8105 self_y=6162 true_self_x=8105 true_self_y=6162 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13697 now_dy=8052 now_dvx=0 now_dvy=250 now_dage=0 teacher=1
+FORECAST t=176 seat=0 who=1 vis=1 ex=12777 ey=7129 nx=13697 ny=8052 evx=0 evy=250 nvx=0 nvy=250 pre=2
+TRUE t=177 seat=0 who=1 x=13400 y=8259 vx=0 vy=240 st=0 timer=0 cd=0 dst=0 dx=13400 dy=8259 dvx=-60 dvy=240 dage=0 alive=1
+BELIEF t=177 seat=0 who=1 vis=1 base_x=13646 base_y=7297 est_x=13165 est_y=7105 now_x=13442 now_y=8277 self_x=8106 self_y=6245 true_self_x=8106 true_self_y=6245 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13442 now_dy=8277 now_dvx=-51 now_dvy=245 now_dage=0 teacher=1
+FORECAST t=177 seat=0 who=1 vis=1 ex=13165 ey=7105 nx=13442 ny=8277 evx=-51 evy=245 nvx=-51 nvy=245 pre=2
+TRUE t=178 seat=0 who=1 x=13400 y=8249 vx=0 vy=-10 st=0 timer=0 cd=0 dst=0 dx=13400 dy=8249 dvx=0 dvy=-10 dage=0 alive=1
+BELIEF t=178 seat=0 who=1 vis=1 base_x=13589 base_y=7540 est_x=13461 est_y=7562 now_x=13400 now_y=8512 self_x=8142 self_y=6121 true_self_x=8142 true_self_y=6121 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13400 now_dy=8512 now_dvx=-18 now_dvy=243 now_dage=0 teacher=1
+FORECAST t=178 seat=0 who=1 vis=1 ex=13461 ey=7562 nx=13400 ny=8512 evx=-57 evy=243 nvx=0 nvy=243 pre=2
+TRUE t=179 seat=0 who=1 x=13500 y=8020 vx=100 vy=-229 st=0 timer=0 cd=0 dst=0 dx=13500 dy=8020 dvx=100 dvy=-229 dage=0 alive=1
+BELIEF t=179 seat=0 who=1 vis=1 base_x=13556 base_y=7788 est_x=13473 est_y=8061 now_x=13424 now_y=8780 self_x=8359 self_y=5996 true_self_x=8359 true_self_y=5996 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13424 now_dy=8780 now_dvx=-33 now_dvy=248 now_dage=0 teacher=1
+FORECAST t=179 seat=0 who=1 vis=1 ex=13473 ey=8061 nx=13424 ny=8780 evx=-33 evy=248 nvx=-33 nvy=248 pre=2
+TRUE t=180 seat=0 who=1 x=13619 y=7800 vx=119 vy=-220 st=0 timer=0 cd=0 dst=0 dx=13619 dy=7800 dvx=119 dvy=-220 dage=0 alive=1
+BELIEF t=180 seat=0 who=1 vis=1 base_x=13460 base_y=8019 est_x=12726 est_y=8874 now_x=13400 now_y=8943 self_x=8457 self_y=5809 true_self_x=8457 true_self_y=5809 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13400 now_dy=8943 now_dvx=0 now_dvy=231 now_dage=0 teacher=1
+FORECAST t=180 seat=0 who=1 vis=1 ex=12726 ey=8874 nx=13400 ny=8943 evx=-96 evy=231 nvx=0 nvy=231 pre=2
+TRUE t=181 seat=0 who=1 x=13711 y=7568 vx=92 vy=-232 st=0 timer=0 cd=0 dst=0 dx=13711 dy=7568 dvx=92 dvy=-232 dage=0 alive=1
+BELIEF t=181 seat=0 who=1 vis=1 base_x=13400 base_y=8259 est_x=12933 est_y=8799 now_x=13400 now_y=9219 self_x=8530 self_y=5669 true_self_x=8530 true_self_y=5669 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13400 now_dy=9219 now_dvx=0 now_dvy=240 now_dage=0 teacher=1
+FORECAST t=181 seat=0 who=1 vis=1 ex=12933 ey=8799 nx=13400 ny=9219 evx=0 evy=240 nvx=0 nvy=240 pre=2
+TRUE t=182 seat=0 who=1 x=13748 y=7321 vx=37 vy=-247 st=0 timer=0 cd=0 dst=0 dx=13748 dy=7321 dvx=37 dvy=-247 dage=0 alive=1
+BELIEF t=182 seat=0 who=1 vis=1 base_x=13400 base_y=8249 est_x=13252 est_y=7930 now_x=13400 now_y=8209 self_x=8747 self_y=5544 true_self_x=8747 true_self_y=5544 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13400 now_dy=8209 now_dvx=0 now_dvy=-10 now_dage=0 teacher=1
+FORECAST t=182 seat=0 who=1 vis=1 ex=13252 ey=7930 nx=13400 ny=8209 evx=0 evy=-10 nvx=0 nvy=-10 pre=2
+TRUE t=183 seat=0 who=1 x=13748 y=7071 vx=0 vy=-250 st=0 timer=0 cd=0 dst=0 dx=13748 dy=7071 dvx=0 dvy=-250 dage=0 alive=1
+BELIEF t=183 seat=0 who=1 vis=1 base_x=13500 base_y=8020 est_x=13627 est_y=7042 now_x=13900 now_y=7104 self_x=8777 self_y=5585 true_self_x=8777 true_self_y=5585 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13900 now_dy=7104 now_dvx=100 now_dvy=-229 now_dage=0 teacher=1
+FORECAST t=183 seat=0 who=1 vis=1 ex=13627 ey=7042 nx=13900 ny=7104 evx=100 evy=-229 nvx=100 nvy=-229 pre=2
+TRUE t=184 seat=0 who=1 x=13850 y=6843 vx=102 vy=-228 st=0 timer=0 cd=0 dst=0 dx=13850 dy=6843 dvx=102 dvy=-228 dage=0 alive=1
+BELIEF t=184 seat=0 who=1 vis=1 base_x=13619 base_y=7800 est_x=13663 est_y=7189 now_x=14095 now_y=6920 self_x=8770 self_y=5751 true_self_x=8770 true_self_y=5751 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=14095 now_dy=6920 now_dvx=119 now_dvy=-220 now_dage=0 teacher=1
+FORECAST t=184 seat=0 who=1 vis=1 ex=13663 ey=7189 nx=14095 ny=6920 evx=119 evy=-220 nvx=119 nvy=-220 pre=2
+TRUE t=185 seat=0 who=1 x=13946 y=6612 vx=96 vy=-231 st=0 timer=0 cd=0 dst=0 dx=13946 dy=6612 dvx=96 dvy=-231 dage=0 alive=1
+BELIEF t=185 seat=0 who=1 vis=1 base_x=13711 base_y=7568 est_x=13456 est_y=7155 now_x=14079 now_y=6640 self_x=8765 self_y=5876 true_self_x=8765 true_self_y=5876 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=14079 now_dy=6640 now_dvx=92 now_dvy=-232 now_dage=0 teacher=1
+FORECAST t=185 seat=0 who=1 vis=1 ex=13456 ey=7155 nx=14079 ny=6640 evx=92 evy=-232 nvx=92 nvy=-232 pre=2
+TRUE t=186 seat=0 who=1 x=13850 y=6381 vx=-96 vy=-231 st=0 timer=0 cd=0 dst=0 dx=13850 dy=6381 dvx=-96 dvy=-231 dage=0 alive=1
+BELIEF t=186 seat=0 who=1 vis=1 base_x=13748 base_y=7321 est_x=13448 est_y=7105 now_x=13881 now_y=6383 self_x=8761 self_y=5970 true_self_x=8761 true_self_y=5970 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13881 now_dy=6383 now_dvx=22 now_dvy=-197 now_dage=0 teacher=1
+FORECAST t=186 seat=0 who=1 vis=1 ex=13448 ey=7105 nx=13881 ny=6383 evx=37 evy=-247 nvx=-37 nvy=-11 pre=2
+TRUE t=187 seat=0 who=1 x=13850 y=6381 vx=0 vy=0 st=0 timer=0 cd=0 dst=0 dx=13850 dy=6381 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=187 seat=0 who=1 vis=1 base_x=13748 base_y=7071 est_x=13676 est_y=6992 now_x=13614 now_y=6109 self_x=8758 self_y=5814 true_self_x=8758 true_self_y=5814 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13614 now_dy=6109 now_dvx=-134 now_dvy=-212 now_dage=0 teacher=1
+FORECAST t=187 seat=0 who=1 vis=1 ex=13676 ey=6992 nx=13614 ny=6109 evx=0 evy=-250 nvx=-65 nvy=-232 pre=2
+TRUE t=188 seat=0 who=1 x=13946 y=6612 vx=96 vy=231 st=0 timer=0 cd=0 dst=0 dx=13946 dy=6612 dvx=96 dvy=231 dage=0 alive=1
+BELIEF t=188 seat=0 who=1 vis=1 base_x=13850 base_y=6843 est_x=14184 est_y=6397 now_x=14258 now_y=6400 self_x=8756 self_y=5908 true_self_x=8756 true_self_y=5908 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=14258 now_dy=6400 now_dvx=102 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=188 seat=0 who=1 vis=1 ex=14184 ey=6397 nx=14258 ny=6400 evx=102 evy=-228 nvx=102 nvy=0 pre=2
+TRUE t=189 seat=0 who=1 x=13952 y=6862 vx=6 vy=250 st=0 timer=0 cd=0 dst=0 dx=13952 dy=6862 dvx=6 dvy=250 dage=0 alive=1
+BELIEF t=189 seat=0 who=1 vis=1 base_x=13946 base_y=6612 est_x=14266 est_y=6166 now_x=14330 now_y=6400 self_x=8754 self_y=5994 true_self_x=8754 true_self_y=5994 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=14330 now_dy=6400 now_dvx=96 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=189 seat=0 who=1 vis=1 ex=14266 ey=6166 nx=14330 ny=6400 evx=96 evy=-231 nvx=96 nvy=0 pre=2
+TRUE t=190 seat=0 who=1 x=13941 y=7112 vx=-11 vy=250 st=0 timer=0 cd=0 dst=0 dx=13941 dy=7112 dvx=-11 dvy=250 dage=0 alive=1
+BELIEF t=190 seat=0 who=1 vis=1 base_x=13850 base_y=6381 est_x=13647 est_y=5837 now_x=13271 now_y=5575 self_x=8753 self_y=5830 true_self_x=8753 true_self_y=5830 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13271 now_dy=5575 now_dvx=-129 now_dvy=-211 now_dage=0 teacher=1
+FORECAST t=190 seat=0 who=1 vis=1 ex=13647 ey=5837 nx=13271 ny=5575 evx=-96 evy=-231 nvx=-129 nvy=-211 pre=2
+TRUE t=191 seat=0 who=1 x=13914 y=7360 vx=-27 vy=248 st=0 timer=0 cd=0 dst=0 dx=13914 dy=7360 dvx=-27 dvy=248 dage=0 alive=1
+BELIEF t=191 seat=0 who=1 vis=1 base_x=13850 base_y=6381 est_x=13734 est_y=6416 now_x=13850 now_y=6381 self_x=8752 self_y=5916 true_self_x=8752 true_self_y=5916 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13850 now_dy=6381 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=191 seat=0 who=1 vis=1 ex=13734 ey=6416 nx=13850 ny=6381 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=192 seat=0 who=1 x=13737 y=7537 vx=-177 vy=177 st=0 timer=0 cd=0 dst=0 dx=13737 dy=7537 dvx=-177 dvy=177 dage=0 alive=1
+BELIEF t=192 seat=0 who=1 vis=1 base_x=13946 base_y=6612 est_x=13945 est_y=7314 now_x=14330 now_y=7536 self_x=8751 self_y=6000 true_self_x=8751 true_self_y=6000 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=14330 now_dy=7536 now_dvx=96 now_dvy=231 now_dage=0 teacher=1
+FORECAST t=192 seat=0 who=1 vis=1 ex=13945 ey=7314 nx=14330 ny=7536 evx=96 evy=231 nvx=96 nvy=231 pre=2
+TRUE t=193 seat=0 who=1 x=13641 y=7768 vx=-96 vy=231 st=0 timer=0 cd=0 dst=0 dx=13641 dy=7768 dvx=-96 dvy=231 dage=0 alive=1
+BELIEF t=193 seat=0 who=1 vis=1 base_x=13952 base_y=6862 est_x=13857 est_y=7701 now_x=13976 now_y=7862 self_x=8751 self_y=5937 true_self_x=8751 true_self_y=5937 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13976 now_dy=7862 now_dvx=6 now_dvy=250 now_dage=0 teacher=1
+FORECAST t=193 seat=0 who=1 vis=1 ex=13857 ey=7701 nx=13976 ny=7862 evx=6 evy=250 nvx=6 nvy=250 pre=2
+TRUE t=194 seat=0 who=1 x=13579 y=8010 vx=-62 vy=242 st=0 timer=0 cd=0 dst=0 dx=13579 dy=8010 dvx=-62 dvy=242 dage=0 alive=1
+BELIEF t=194 seat=0 who=1 vis=1 base_x=13941 base_y=7112 est_x=13646 est_y=8025 now_x=13897 now_y=8112 self_x=8876 self_y=5765 true_self_x=8876 true_self_y=5765 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13897 now_dy=8112 now_dvx=-11 now_dvy=250 now_dage=0 teacher=1
+FORECAST t=194 seat=0 who=1 vis=1 ex=13646 ey=8025 nx=13897 ny=8112 evx=-11 evy=250 nvx=-11 nvy=250 pre=2
+TRUE t=195 seat=0 who=1 x=13483 y=8241 vx=-96 vy=231 st=0 timer=0 cd=0 dst=0 dx=13483 dy=8241 dvx=-96 dvy=231 dage=0 alive=1
+BELIEF t=195 seat=0 who=1 vis=1 base_x=13914 base_y=7360 est_x=13584 est_y=8283 now_x=13806 now_y=8352 self_x=8883 self_y=5814 true_self_x=8883 true_self_y=5814 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13806 now_dy=8352 now_dvx=-27 now_dvy=248 now_dage=0 teacher=1
+FORECAST t=195 seat=0 who=1 vis=1 ex=13584 ey=8283 nx=13806 ny=8352 evx=-27 evy=248 nvx=-27 nvy=248 pre=2
+TRUE t=196 seat=0 who=1 x=13400 y=8475 vx=0 vy=234 st=0 timer=0 cd=0 dst=0 dx=13400 dy=8475 dvx=-83 dvy=234 dage=0 alive=1
+BELIEF t=196 seat=0 who=1 vis=1 base_x=13737 base_y=7537 est_x=13161 est_y=8062 now_x=13451 now_y=8124 self_x=8850 self_y=5923 true_self_x=8850 true_self_y=5923 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13451 now_dy=8124 now_dvx=33 now_dvy=117 now_dage=0 teacher=1
+FORECAST t=196 seat=0 who=1 vis=1 ex=13161 ey=8062 nx=13451 ny=8124 evx=-177 evy=177 nvx=33 nvy=117 pre=2
+TRUE t=197 seat=0 who=1 x=13400 y=8725 vx=0 vy=250 st=0 timer=0 cd=0 dst=0 dx=13400 dy=8725 dvx=0 dvy=250 dage=0 alive=1
+BELIEF t=197 seat=0 who=1 vis=1 base_x=13641 base_y=7768 est_x=13222 est_y=8314 now_x=13400 now_y=8692 self_x=8700 self_y=6005 true_self_x=8700 true_self_y=6005 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13400 now_dy=8692 now_dvx=0 now_dvy=231 now_dage=0 teacher=1
+FORECAST t=197 seat=0 who=1 vis=1 ex=13222 ey=8314 nx=13400 ny=8692 evx=-96 evy=231 nvx=0 nvy=231 pre=2
+TRUE t=198 seat=0 who=1 x=13400 y=8956 vx=0 vy=231 st=0 timer=0 cd=0 dst=0 dx=13400 dy=8956 dvx=0 dvy=231 dage=0 alive=1
+BELIEF t=198 seat=0 who=1 vis=1 base_x=13579 base_y=8010 est_x=13322 est_y=8513 now_x=13400 now_y=8978 self_x=8774 self_y=5974 true_self_x=8774 true_self_y=5974 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13400 now_dy=8978 now_dvx=0 now_dvy=242 now_dage=0 teacher=1
+FORECAST t=198 seat=0 who=1 vis=1 ex=13322 ey=8513 nx=13400 ny=8978 evx=-62 evy=242 nvx=0 nvy=242 pre=2
+TRUE t=199 seat=0 who=1 x=13348 y=9198 vx=-117 vy=205 st=0 timer=0 cd=0 dst=0 dx=13348 dy=9198 dvx=-52 dvy=242 dage=0 alive=1
+BELIEF t=199 seat=0 who=1 vis=1 base_x=13483 base_y=8241 est_x=13311 est_y=8607 now_x=13400 now_y=9165 self_x=8893 self_y=5793 true_self_x=8893 true_self_y=5793 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13400 now_dy=9165 now_dvx=0 now_dvy=231 now_dage=0 teacher=1
+FORECAST t=199 seat=0 who=1 vis=1 ex=13311 ey=8607 nx=13400 ny=9165 evx=-96 evy=231 nvx=0 nvy=231 pre=2
+TRUE t=200 seat=0 who=1 x=13171 y=9375 vx=-177 vy=177 st=0 timer=0 cd=0 dst=0 dx=13171 dy=9375 dvx=-177 dvy=177 dage=0 alive=1
+BELIEF t=200 seat=0 who=1 vis=1 base_x=13400 base_y=8475 est_x=13695 est_y=8529 now_x=13400 now_y=9411 self_x=8896 self_y=5834 true_self_x=8896 true_self_y=5834 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13400 now_dy=9411 now_dvx=0 now_dvy=234 now_dage=0 teacher=1
+FORECAST t=200 seat=0 who=1 vis=1 ex=13695 ey=8529 nx=13400 ny=9411 evx=0 evy=234 nvx=0 nvy=234 pre=2
+TRUE t=201 seat=0 who=1 x=13108 y=9386 vx=-61 vy=17 st=0 timer=0 cd=0 dst=0 dx=13108 dy=9386 dvx=-63 dvy=11 dage=0 alive=1
+BELIEF t=201 seat=0 who=1 vis=1 base_x=13400 base_y=8725 est_x=13345 est_y=8824 now_x=13400 now_y=9725 self_x=8860 self_y=5938 true_self_x=8860 true_self_y=5938 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13400 now_dy=9725 now_dvx=0 now_dvy=250 now_dage=0 teacher=1
+FORECAST t=201 seat=0 who=1 vis=1 ex=13345 ey=8824 nx=13400 ny=9725 evx=0 evy=250 nvx=0 nvy=250 pre=2
+TRUE t=202 seat=0 who=1 x=13276 y=9291 vx=136 vy=-129 st=0 timer=0 cd=0 dst=0 dx=13276 dy=9291 dvx=168 dvy=-95 dage=0 alive=1
+BELIEF t=202 seat=0 who=1 vis=1 base_x=13400 base_y=8956 est_x=13490 est_y=8741 now_x=13400 now_y=9880 self_x=8933 self_y=5817 true_self_x=8933 true_self_y=5817 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13400 now_dy=9880 now_dvx=0 now_dvy=231 now_dage=0 teacher=1
+FORECAST t=202 seat=0 who=1 vis=1 ex=13490 ey=8741 nx=13400 ny=9880 evx=0 evy=231 nvx=0 nvy=231 pre=2
+TRUE t=203 seat=0 who=1 x=13396 y=9064 vx=96 vy=-231 st=0 timer=0 cd=0 dst=0 dx=13396 dy=9064 dvx=120 dvy=-227 dage=0 alive=1
+BELIEF t=203 seat=0 who=1 vis=1 base_x=13348 base_y=9198 est_x=13255 est_y=9066 now_x=12880 now_y=10018 self_x=8891 self_y=5919 true_self_x=8891 true_self_y=5919 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12880 now_dy=10018 now_dvx=-117 now_dvy=205 now_dage=0 teacher=1
+FORECAST t=203 seat=0 who=1 vis=1 ex=13255 ey=9066 nx=12880 ny=10018 evx=-117 evy=205 nvx=-117 nvy=205 pre=2
+TRUE t=204 seat=0 who=1 x=13400 y=9013 vx=2 vy=-51 st=0 timer=0 cd=0 dst=0 dx=13400 dy=9013 dvx=4 dvy=-51 dage=0 alive=1
+BELIEF t=204 seat=0 who=1 vis=1 base_x=13171 base_y=9375 est_x=12744 est_y=9356 now_x=12463 now_y=10083 self_x=8731 self_y=6002 true_self_x=8731 true_self_y=6002 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12463 now_dy=10083 now_dvx=-177 now_dvy=177 now_dage=0 teacher=1
+FORECAST t=204 seat=0 who=1 vis=1 ex=12744 ey=9356 nx=12463 ny=10083 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=205 seat=0 who=1 x=13337 y=9217 vx=-111 vy=173 st=0 timer=0 cd=0 dst=0 dx=13337 dy=9217 dvx=-63 dvy=204 dage=0 alive=1
+BELIEF t=205 seat=0 who=1 vis=1 base_x=13108 base_y=9386 est_x=12980 est_y=9038 now_x=12864 now_y=9454 self_x=8795 self_y=5972 true_self_x=8795 true_self_y=5972 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12864 now_dy=9454 now_dvx=-61 now_dvy=17 now_dage=0 teacher=1
+FORECAST t=205 seat=0 who=1 vis=1 ex=12980 ey=9038 nx=12864 ny=9454 evx=-61 evy=17 nvx=-61 nvy=17 pre=2
+TRUE t=206 seat=0 who=1 x=13128 y=9379 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=13128 dy=9379 dvx=-209 dvy=162 dage=0 alive=1
+BELIEF t=206 seat=0 who=1 vis=1 base_x=13276 base_y=9291 est_x=13759 est_y=8600 now_x=13820 now_y=8775 self_x=8909 self_y=5792 true_self_x=8909 true_self_y=5792 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13820 now_dy=8775 now_dvx=136 now_dvy=-129 now_dage=0 teacher=1
+FORECAST t=206 seat=0 who=1 vis=1 ex=13759 ey=8600 nx=13820 ny=8775 evx=136 evy=-129 nvx=136 nvy=-129 pre=2
+TRUE t=207 seat=0 who=1 x=12878 y=9400 vx=-250 vy=0 st=0 timer=0 cd=0 dst=0 dx=12878 dy=9400 dvx=-250 dvy=21 dage=0 alive=1
+BELIEF t=207 seat=0 who=1 vis=1 base_x=13396 base_y=9064 est_x=13943 est_y=7907 now_x=13780 now_y=8140 self_x=8907 self_y=5834 true_self_x=8907 true_self_y=5834 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13780 now_dy=8140 now_dvx=96 now_dvy=-231 now_dage=0 teacher=1
+FORECAST t=207 seat=0 who=1 vis=1 ex=13943 ey=7907 nx=13780 ny=8140 evx=96 evy=-231 nvx=96 nvy=-231 pre=2
+TRUE t=208 seat=0 who=1 x=12701 y=9577 vx=-177 vy=177 st=0 timer=0 cd=0 dst=0 dx=12701 dy=9577 dvx=-177 dvy=177 dage=0 alive=1
+BELIEF t=208 seat=0 who=1 vis=1 base_x=13400 base_y=9013 est_x=13709 est_y=8381 now_x=13408 now_y=8809 self_x=8868 self_y=5938 true_self_x=8868 true_self_y=5938 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13408 now_dy=8809 now_dvx=2 now_dvy=-51 now_dage=0 teacher=1
+FORECAST t=208 seat=0 who=1 vis=1 ex=13709 ey=8381 nx=13408 ny=8809 evx=2 evy=-51 nvx=2 nvy=-51 pre=2
+TRUE t=209 seat=0 who=1 x=12524 y=9754 vx=-177 vy=177 st=0 timer=0 cd=0 dst=0 dx=12524 dy=9754 dvx=-177 dvy=177 dage=0 alive=1
+BELIEF t=209 seat=0 who=1 vis=1 base_x=13337 base_y=9217 est_x=13306 est_y=9039 now_x=12893 now_y=9909 self_x=8939 self_y=5817 true_self_x=8939 true_self_y=5817 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12893 now_dy=9909 now_dvx=-111 now_dvy=173 now_dage=0 teacher=1
+FORECAST t=209 seat=0 who=1 vis=1 ex=13306 ey=9039 nx=12893 ny=9909 evx=-111 evy=173 nvx=-111 nvy=173 pre=2
+TRUE t=210 seat=0 who=1 x=12531 y=9762 vx=7 vy=8 st=0 timer=0 cd=0 dst=0 dx=12531 dy=9762 dvx=7 dvy=8 dage=0 alive=1
+BELIEF t=210 seat=0 who=1 vis=1 base_x=13128 base_y=9379 est_x=12977 est_y=9344 now_x=12204 now_y=9763 self_x=8895 self_y=5919 true_self_x=8895 true_self_y=5919 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12204 now_dy=9763 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=210 seat=0 who=1 vis=1 ex=12977 ey=9344 nx=12204 ny=9763 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=211 seat=0 who=1 x=12308 y=9670 vx=-223 vy=-92 st=0 timer=0 cd=0 dst=0 dx=12308 dy=9670 dvx=-223 dvy=-92 dage=0 alive=1
+BELIEF t=211 seat=0 who=1 vis=1 base_x=12878 base_y=9400 est_x=12619 est_y=9406 now_x=11878 now_y=9400 self_x=8962 self_y=5797 true_self_x=8962 true_self_y=5797 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11878 now_dy=9400 now_dvx=-250 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=211 seat=0 who=1 vis=1 ex=12619 ey=9406 nx=11878 ny=9400 evx=-250 evy=0 nvx=-250 nvy=0 pre=2
+TRUE t=212 seat=0 who=1 x=12124 y=9825 vx=-184 vy=155 st=0 timer=0 cd=0 dst=0 dx=12124 dy=9825 dvx=-184 dvy=155 dage=0 alive=1
+BELIEF t=212 seat=0 who=1 vis=1 base_x=12701 base_y=9577 est_x=12380 est_y=9695 now_x=11993 now_y=10285 self_x=8848 self_y=5848 true_self_x=8848 true_self_y=5848 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11993 now_dy=10285 now_dvx=-177 now_dvy=177 now_dage=0 teacher=1
+FORECAST t=212 seat=0 who=1 vis=1 ex=12380 ey=9695 nx=11993 ny=10285 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=213 seat=0 who=1 x=12121 y=9808 vx=-3 vy=-17 st=0 timer=0 cd=0 dst=0 dx=12121 dy=9808 dvx=-3 dvy=-17 dage=0 alive=1
+BELIEF t=213 seat=0 who=1 vis=1 base_x=12524 base_y=9754 est_x=12522 est_y=9815 now_x=11816 now_y=10462 self_x=8699 self_y=5948 true_self_x=8699 true_self_y=5948 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11816 now_dy=10462 now_dvx=-177 now_dvy=177 now_dage=0 teacher=1
+FORECAST t=213 seat=0 who=1 vis=1 ex=12522 ey=9815 nx=11816 ny=10462 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=214 seat=0 who=1 x=12337 y=9682 vx=216 vy=-126 st=0 timer=0 cd=0 dst=0 dx=12337 dy=9682 dvx=216 dvy=-126 dage=0 alive=1
+BELIEF t=214 seat=0 who=1 vis=1 base_x=12531 base_y=9762 est_x=12313 est_y=9854 now_x=12559 now_y=9794 self_x=8574 self_y=6165 true_self_x=8574 true_self_y=6165 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12559 now_dy=9794 now_dvx=7 now_dvy=8 now_dage=0 teacher=1
+FORECAST t=214 seat=0 who=1 vis=1 ex=12313 ey=9854 nx=12559 ny=9794 evx=7 evy=8 nvx=7 nvy=8 pre=2
+TRUE t=215 seat=0 who=1 x=12514 y=9505 vx=177 vy=-177 st=0 timer=0 cd=0 dst=0 dx=12514 dy=9505 dvx=177 dvy=-177 dage=0 alive=1
+BELIEF t=215 seat=0 who=1 vis=1 base_x=12308 base_y=9670 est_x=12277 est_y=9503 now_x=11416 now_y=9400 self_x=8493 self_y=6311 true_self_x=8493 true_self_y=6311 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11416 now_dy=9400 now_dvx=-223 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=215 seat=0 who=1 vis=1 ex=12277 ey=9503 nx=11416 ny=9400 evx=-223 evy=-92 nvx=-223 nvy=0 pre=2
+TRUE t=216 seat=0 who=1 x=12441 y=9400 vx=-73 vy=0 st=0 timer=0 cd=0 dst=0 dx=12441 dy=9400 dvx=-73 dvy=-105 dage=0 alive=1
+BELIEF t=216 seat=0 who=1 vis=1 base_x=12124 base_y=9825 est_x=12001 est_y=9841 now_x=11388 now_y=10445 self_x=8525 self_y=6234 true_self_x=8525 true_self_y=6234 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11388 now_dy=10445 now_dvx=-184 now_dvy=155 now_dage=0 teacher=1
+FORECAST t=216 seat=0 who=1 vis=1 ex=12001 ey=9841 nx=11388 ny=10445 evx=-184 evy=155 nvx=-184 nvy=155 pre=2
+TRUE t=217 seat=0 who=1 x=12290 y=9599 vx=-151 vy=199 st=0 timer=0 cd=0 dst=0 dx=12290 dy=9599 dvx=-151 dvy=199 dage=0 alive=1
+BELIEF t=217 seat=0 who=1 vis=1 base_x=12121 base_y=9808 est_x=12011 est_y=9837 now_x=12109 now_y=9740 self_x=8456 self_y=6363 true_self_x=8456 true_self_y=6363 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12109 now_dy=9740 now_dvx=-3 now_dvy=-17 now_dage=0 teacher=1
+FORECAST t=217 seat=0 who=1 vis=1 ex=12011 ey=9837 nx=12109 ny=9740 evx=-3 evy=-17 nvx=-3 nvy=-17 pre=2
+TRUE t=218 seat=0 who=1 x=12149 y=9806 vx=-141 vy=207 st=0 timer=0 cd=0 dst=0 dx=12149 dy=9806 dvx=-141 dvy=207 dage=0 alive=1
+BELIEF t=218 seat=0 who=1 vis=1 base_x=12337 base_y=9682 est_x=12988 est_y=8979 now_x=13201 now_y=9400 self_x=8331 self_y=6580 true_self_x=8331 true_self_y=6580 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13201 now_dy=9400 now_dvx=216 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=218 seat=0 who=1 vis=1 ex=12988 ey=8979 nx=13201 ny=9400 evx=216 evy=-126 nvx=216 nvy=0 pre=2
+TRUE t=219 seat=0 who=1 x=12030 y=10026 vx=-119 vy=220 st=0 timer=0 cd=0 dst=0 dx=12030 dy=10026 dvx=-119 dvy=220 dage=0 alive=1
+BELIEF t=219 seat=0 who=1 vis=1 base_x=12514 base_y=9505 est_x=13054 est_y=8714 now_x=13222 now_y=9400 self_x=8358 self_y=6598 true_self_x=8358 true_self_y=6598 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13222 now_dy=9400 now_dvx=177 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=219 seat=0 who=1 vis=1 ex=13054 ey=8714 nx=13222 ny=9400 evx=177 evy=-177 nvx=177 nvy=0 pre=2
+TRUE t=220 seat=0 who=1 x=12060 y=10045 vx=30 vy=19 st=0 timer=0 cd=0 dst=0 dx=12060 dy=10045 dvx=30 dvy=19 dage=0 alive=1
+BELIEF t=220 seat=0 who=1 vis=1 base_x=12441 base_y=9400 est_x=12069 est_y=9500 now_x=12149 now_y=9400 self_x=8456 self_y=6511 true_self_x=8456 true_self_y=6511 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12149 now_dy=9400 now_dvx=-73 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=220 seat=0 who=1 vis=1 ex=12069 ey=9500 nx=12149 ny=9400 evx=-73 evy=0 nvx=-73 nvy=0 pre=2
+TRUE t=221 seat=0 who=1 x=12257 y=9891 vx=197 vy=-154 st=0 timer=0 cd=0 dst=0 dx=12257 dy=9891 dvx=197 dvy=-154 dage=0 alive=1
+BELIEF t=221 seat=0 who=1 vis=1 base_x=12290 base_y=9599 est_x=11945 est_y=9714 now_x=11686 now_y=10395 self_x=8529 self_y=6446 true_self_x=8529 true_self_y=6446 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11686 now_dy=10395 now_dvx=-151 now_dvy=199 now_dage=0 teacher=1
+FORECAST t=221 seat=0 who=1 vis=1 ex=11945 ey=9714 nx=11686 ny=10395 evx=-151 evy=199 nvx=-151 nvy=199 pre=2
+TRUE t=222 seat=0 who=1 x=12238 y=9863 vx=-19 vy=-28 st=0 timer=0 cd=0 dst=0 dx=12238 dy=9863 dvx=-19 dvy=-28 dage=0 alive=1
+BELIEF t=222 seat=0 who=1 vis=1 base_x=12149 base_y=9806 est_x=12087 est_y=9681 now_x=11585 now_y=10634 self_x=8459 self_y=6522 true_self_x=8459 true_self_y=6522 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11585 now_dy=10634 now_dvx=-141 now_dvy=207 now_dage=0 teacher=1
+FORECAST t=222 seat=0 who=1 vis=1 ex=12087 ey=9681 nx=11585 ny=10634 evx=-141 evy=207 nvx=-141 nvy=207 pre=2
+TRUE t=223 seat=0 who=1 x=12007 y=9959 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=12007 dy=9959 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=223 seat=0 who=1 vis=1 base_x=12030 base_y=10026 est_x=11831 est_y=9829 now_x=11554 now_y=10906 self_x=8285 self_y=6701 true_self_x=8285 true_self_y=6701 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11554 now_dy=10906 now_dvx=-119 now_dvy=220 now_dage=0 teacher=1
+FORECAST t=223 seat=0 who=1 vis=1 ex=11831 ey=9829 nx=11554 ny=10906 evx=-119 evy=220 nvx=-119 nvy=220 pre=2
+TRUE t=224 seat=0 who=1 x=11982 y=9912 vx=-25 vy=-47 st=0 timer=0 cd=0 dst=0 dx=11982 dy=9912 dvx=-25 dvy=-47 dage=0 alive=1
+BELIEF t=224 seat=0 who=1 vis=1 base_x=12060 base_y=10045 est_x=12076 est_y=9853 now_x=12180 now_y=10121 self_x=8287 self_y=6702 true_self_x=8287 true_self_y=6702 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12180 now_dy=10121 now_dvx=30 now_dvy=19 now_dage=0 teacher=1
+FORECAST t=224 seat=0 who=1 vis=1 ex=12076 ey=9853 nx=12180 ny=10121 evx=30 evy=19 nvx=30 nvy=19 pre=2
+TRUE t=225 seat=0 who=1 x=12182 y=9762 vx=200 vy=-150 st=0 timer=0 cd=0 dst=0 dx=12182 dy=9762 dvx=200 dvy=-150 dage=0 alive=1
+BELIEF t=225 seat=0 who=1 vis=1 base_x=12257 base_y=9891 est_x=12622 est_y=9421 now_x=13065 now_y=9395 self_x=8403 self_y=6589 true_self_x=8403 true_self_y=6589 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=13065 now_dy=9395 now_dvx=217 now_dvy=-34 now_dage=0 teacher=1
+FORECAST t=225 seat=0 who=1 vis=1 ex=12622 ey=9421 nx=13065 ny=9395 evx=197 evy=-154 nvx=216 nvy=-35 pre=2
+TRUE t=226 seat=0 who=1 x=12278 y=9531 vx=96 vy=-231 st=0 timer=0 cd=0 dst=0 dx=12278 dy=9531 dvx=96 dvy=-231 dage=0 alive=1
+BELIEF t=226 seat=0 who=1 vis=1 base_x=12238 base_y=9863 est_x=12406 est_y=9260 now_x=12162 now_y=9751 self_x=8342 self_y=6653 true_self_x=8342 true_self_y=6653 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12162 now_dy=9751 now_dvx=-19 now_dvy=-28 now_dage=0 teacher=1
+FORECAST t=226 seat=0 who=1 vis=1 ex=12406 ey=9260 nx=12162 ny=9751 evx=-19 evy=-28 nvx=-19 nvy=-28 pre=2
+TRUE t=227 seat=0 who=1 x=12407 y=9400 vx=129 vy=0 st=0 timer=0 cd=0 dst=0 dx=12407 dy=9400 dvx=129 dvy=-131 dage=0 alive=1
+BELIEF t=227 seat=0 who=1 vis=1 base_x=12007 base_y=9959 est_x=11982 est_y=9679 now_x=11083 now_y=10343 self_x=8444 self_y=6553 true_self_x=8444 true_self_y=6553 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11083 now_dy=10343 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=227 seat=0 who=1 vis=1 ex=11982 ey=9679 nx=11083 ny=10343 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=228 seat=0 who=1 x=12373 y=9590 vx=-34 vy=190 st=0 timer=0 cd=0 dst=0 dx=12373 dy=9590 dvx=-34 dvy=190 dage=0 alive=1
+BELIEF t=228 seat=0 who=1 vis=1 base_x=11982 base_y=9912 est_x=12591 est_y=9438 now_x=11882 now_y=9724 self_x=8521 self_y=6477 true_self_x=8521 true_self_y=6477 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11882 now_dy=9724 now_dvx=-25 now_dvy=-47 now_dage=0 teacher=1
+FORECAST t=228 seat=0 who=1 vis=1 ex=12591 ey=9438 nx=11882 ny=9724 evx=-25 evy=-47 nvx=-25 nvy=-47 pre=2
+TRUE t=229 seat=0 who=1 x=12443 y=9552 vx=70 vy=-38 st=0 timer=0 cd=0 dst=0 dx=12443 dy=9552 dvx=70 dvy=-38 dage=0 alive=1
+BELIEF t=229 seat=0 who=1 vis=1 base_x=12182 base_y=9762 est_x=12964 est_y=8950 now_x=12982 now_y=9400 self_x=8453 self_y=6545 true_self_x=8453 true_self_y=6545 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12982 now_dy=9400 now_dvx=200 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=229 seat=0 who=1 vis=1 ex=12964 ey=8950 nx=12982 ny=9400 evx=200 evy=-150 nvx=200 nvy=0 pre=2
+TRUE t=230 seat=0 who=1 x=12319 y=9672 vx=-124 vy=120 st=0 timer=0 cd=0 dst=0 dx=12319 dy=9672 dvx=-124 dvy=120 dage=0 alive=1
+BELIEF t=230 seat=0 who=1 vis=1 base_x=12278 base_y=9531 est_x=12844 est_y=8615 now_x=12662 now_y=9400 self_x=8527 self_y=6471 true_self_x=8527 true_self_y=6471 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12662 now_dy=9400 now_dvx=96 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=230 seat=0 who=1 vis=1 ex=12844 ey=8615 nx=12662 ny=9400 evx=96 evy=-231 nvx=96 nvy=0 pre=2
+TRUE t=231 seat=0 who=1 x=12142 y=9849 vx=-177 vy=177 st=0 timer=0 cd=0 dst=0 dx=12142 dy=9849 dvx=-177 dvy=177 dage=0 alive=1
+BELIEF t=231 seat=0 who=1 vis=1 base_x=12407 base_y=9400 est_x=12547 est_y=9095 now_x=12923 now_y=9400 self_x=8704 self_y=6294 true_self_x=8704 true_self_y=6294 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12923 now_dy=9400 now_dvx=129 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=231 seat=0 who=1 vis=1 ex=12547 ey=9095 nx=12923 ny=9400 evx=129 evy=0 nvx=129 nvy=0 pre=2
+TRUE t=232 seat=0 who=1 x=11946 y=10004 vx=-196 vy=155 st=0 timer=0 cd=0 dst=0 dx=11946 dy=10004 dvx=-196 dvy=155 dage=0 alive=1
+BELIEF t=232 seat=0 who=1 vis=1 base_x=12373 base_y=9590 est_x=11995 est_y=9667 now_x=12237 now_y=10350 self_x=8841 self_y=6158 true_self_x=8841 true_self_y=6158 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12237 now_dy=10350 now_dvx=-34 now_dvy=190 now_dage=0 teacher=1
+FORECAST t=232 seat=0 who=1 vis=1 ex=11995 ey=9667 nx=12237 ny=10350 evx=-34 evy=190 nvx=-34 nvy=190 pre=2
+TRUE t=233 seat=0 who=1 x=11745 y=10153 vx=-201 vy=149 st=0 timer=0 cd=0 dst=0 dx=11745 dy=10153 dvx=-201 dvy=149 dage=0 alive=1
+BELIEF t=233 seat=0 who=1 vis=1 base_x=12443 base_y=9552 est_x=12641 est_y=9339 now_x=12723 now_y=9400 self_x=8943 self_y=6056 true_self_x=8943 true_self_y=6056 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12723 now_dy=9400 now_dvx=70 now_dvy=-38 now_dage=0 teacher=1
+FORECAST t=233 seat=0 who=1 vis=1 ex=12641 ey=9339 nx=12723 ny=9400 evx=70 evy=-38 nvx=70 nvy=-38 pre=2
+TRUE t=234 seat=0 who=1 x=11514 y=10249 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=11514 dy=10249 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=234 seat=0 who=1 vis=1 base_x=12319 base_y=9672 est_x=12003 est_y=9661 now_x=11823 now_y=10152 self_x=9019 self_y=5980 true_self_x=9019 true_self_y=5980 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11823 now_dy=10152 now_dvx=-124 now_dvy=120 now_dage=0 teacher=1
+FORECAST t=234 seat=0 who=1 vis=1 ex=12003 ey=9661 nx=11823 ny=10152 evx=-124 evy=120 nvx=-124 nvy=120 pre=2
+TRUE t=235 seat=0 who=1 x=11283 y=10345 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=11283 dy=10345 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=235 seat=0 who=1 vis=1 base_x=12142 base_y=9849 est_x=11823 est_y=9907 now_x=11434 now_y=10557 self_x=8952 self_y=6047 true_self_x=8952 true_self_y=6047 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11434 now_dy=10557 now_dvx=-177 now_dvy=177 now_dage=0 teacher=1
+FORECAST t=235 seat=0 who=1 vis=1 ex=11823 ey=9907 nx=11434 ny=10557 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=236 seat=0 who=1 x=11033 y=10345 vx=-250 vy=0 st=0 timer=0 cd=0 dst=0 dx=11033 dy=10345 dvx=-250 dvy=0 dage=0 alive=1
+BELIEF t=236 seat=0 who=1 vis=1 base_x=11946 base_y=10004 est_x=11823 est_y=9860 now_x=11162 now_y=10624 self_x=8777 self_y=6222 true_self_x=8777 true_self_y=6222 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11162 now_dy=10624 now_dvx=-196 now_dvy=155 now_dage=0 teacher=1
+FORECAST t=236 seat=0 who=1 vis=1 ex=11823 ey=9860 nx=11162 ny=10624 evx=-196 evy=155 nvx=-196 nvy=155 pre=2
+TRUE t=237 seat=0 who=1 x=10802 y=10441 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=10802 dy=10441 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=237 seat=0 who=1 vis=1 base_x=11745 base_y=10153 est_x=11394 est_y=10174 now_x=10941 now_y=10749 self_x=8646 self_y=6354 true_self_x=8646 true_self_y=6354 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=10941 now_dy=10749 now_dvx=-201 now_dvy=149 now_dage=0 teacher=1
+FORECAST t=237 seat=0 who=1 vis=1 ex=11394 ey=10174 nx=10941 ny=10749 evx=-201 evy=149 nvx=-201 nvy=149 pre=2
+TRUE t=238 seat=0 who=1 x=10559 y=10502 vx=-243 vy=61 st=0 timer=0 cd=0 dst=0 dx=10559 dy=10502 dvx=-243 dvy=61 dage=0 alive=1
+BELIEF t=238 seat=0 who=1 vis=1 base_x=11514 base_y=10249 est_x=11352 est_y=10140 now_x=10590 now_y=10633 self_x=8547 self_y=6453 true_self_x=8547 true_self_y=6453 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=10590 now_dy=10633 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=238 seat=0 who=1 vis=1 ex=11352 ey=10140 nx=10590 ny=10633 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=239 seat=0 who=1 x=10328 y=10598 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=10328 dy=10598 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=239 seat=0 who=1 vis=1 base_x=11283 base_y=10345 est_x=10992 est_y=10156 now_x=10359 now_y=10729 self_x=8473 self_y=6527 true_self_x=8473 true_self_y=6527 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=10359 now_dy=10729 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=239 seat=0 who=1 vis=1 ex=10992 ey=10156 nx=10359 ny=10729 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=240 seat=0 who=1 x=10151 y=10775 vx=-177 vy=177 st=0 timer=0 cd=0 dst=0 dx=10151 dy=10775 dvx=-177 dvy=177 dage=0 alive=1
+BELIEF t=240 seat=0 who=1 vis=1 base_x=11033 base_y=10345 est_x=11087 est_y=10200 now_x=10033 now_y=10345 self_x=8296 self_y=6704 true_self_x=8296 true_self_y=6704 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=10033 now_dy=10345 now_dvx=-250 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=240 seat=0 who=1 vis=1 ex=11087 ey=10200 nx=10033 ny=10345 evx=-250 evy=0 nvx=-250 nvy=0 pre=2
+TRUE t=241 seat=0 who=1 x=10220 y=10903 vx=69 vy=128 st=0 timer=0 cd=0 dst=0 dx=10220 dy=10903 dvx=69 dvy=128 dage=0 alive=1
+BELIEF t=241 seat=0 who=1 vis=1 base_x=10802 base_y=10441 est_x=11042 est_y=10208 now_x=9878 now_y=10825 self_x=8296 self_y=6704 true_self_x=8296 true_self_y=6704 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9878 now_dy=10825 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=241 seat=0 who=1 vis=1 ex=11042 ey=10208 nx=9878 ny=10825 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=242 seat=0 who=1 x=10451 y=10999 vx=231 vy=96 st=0 timer=0 cd=0 dst=0 dx=10451 dy=10999 dvx=231 dvy=96 dage=0 alive=1
+BELIEF t=242 seat=0 who=1 vis=1 base_x=10559 base_y=10502 est_x=11203 est_y=10197 now_x=9591 now_y=10746 self_x=8410 self_y=6590 true_self_x=8410 true_self_y=6590 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9591 now_dy=10746 now_dvx=-242 now_dvy=61 now_dage=0 teacher=1
+FORECAST t=242 seat=0 who=1 vis=1 ex=11203 ey=10197 nx=9591 ny=10746 evx=-243 evy=61 nvx=-242 nvy=61 pre=2
+TRUE t=243 seat=0 who=1 x=10633 y=10849 vx=182 vy=-150 st=0 timer=0 cd=0 dst=0 dx=10633 dy=10849 dvx=182 dvy=-150 dage=0 alive=1
+BELIEF t=243 seat=0 who=1 vis=1 base_x=10328 base_y=10598 est_x=11150 est_y=10338 now_x=9404 now_y=10982 self_x=8347 self_y=6653 true_self_x=8347 true_self_y=6653 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9404 now_dy=10982 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=243 seat=0 who=1 vis=1 ex=11150 ey=10338 nx=9404 ny=10982 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=244 seat=0 who=1 x=10810 y=10672 vx=177 vy=-177 st=0 timer=0 cd=0 dst=0 dx=10810 dy=10672 dvx=177 dvy=-177 dage=0 alive=1
+BELIEF t=244 seat=0 who=1 vis=1 base_x=10151 base_y=10775 est_x=11272 est_y=10548 now_x=9443 now_y=11483 self_x=8198 self_y=6802 true_self_x=8198 true_self_y=6802 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9443 now_dy=11483 now_dvx=-177 now_dvy=177 now_dage=0 teacher=1
+FORECAST t=244 seat=0 who=1 vis=1 ex=11272 ey=10548 nx=9443 ny=11483 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=245 seat=0 who=1 x=11041 y=10576 vx=231 vy=-96 st=0 timer=0 cd=0 dst=0 dx=11041 dy=10576 dvx=231 dvy=-96 dage=0 alive=1
+BELIEF t=245 seat=0 who=1 vis=1 base_x=10220 base_y=10903 est_x=11460 est_y=10392 now_x=10496 now_y=11415 self_x=8226 self_y=6774 true_self_x=8226 true_self_y=6774 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=10496 now_dy=11415 now_dvx=69 now_dvy=128 now_dage=0 teacher=1
+FORECAST t=245 seat=0 who=1 vis=1 ex=11460 ey=10392 nx=10496 ny=11415 evx=69 evy=128 nvx=69 nvy=128 pre=2
+TRUE t=246 seat=0 who=1 x=11245 y=10431 vx=204 vy=-145 st=0 timer=0 cd=0 dst=0 dx=11245 dy=10431 dvx=204 dvy=-145 dage=0 alive=1
+BELIEF t=246 seat=0 who=1 vis=1 base_x=10451 base_y=10999 est_x=11561 est_y=10390 now_x=11375 now_y=11383 self_x=8357 self_y=6643 true_self_x=8357 true_self_y=6643 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11375 now_dy=11383 now_dvx=231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=246 seat=0 who=1 vis=1 ex=11561 ey=10390 nx=11375 ny=11383 evx=231 evy=96 nvx=231 nvy=96 pre=2
+TRUE t=247 seat=0 who=1 x=11422 y=10254 vx=177 vy=-177 st=0 timer=0 cd=0 dst=0 dx=11422 dy=10254 dvx=177 dvy=-177 dage=0 alive=1
+BELIEF t=247 seat=0 who=1 vis=1 base_x=10633 base_y=10849 est_x=11673 est_y=10051 now_x=11361 now_y=10249 self_x=8311 self_y=6689 true_self_x=8311 true_self_y=6689 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11361 now_dy=10249 now_dvx=182 now_dvy=-150 now_dage=0 teacher=1
+FORECAST t=247 seat=0 who=1 vis=1 ex=11673 ey=10051 nx=11361 ny=10249 evx=182 evy=-150 nvx=182 nvy=-150 pre=2
+TRUE t=248 seat=0 who=1 x=11593 y=10071 vx=171 vy=-183 st=0 timer=0 cd=0 dst=0 dx=11593 dy=10071 dvx=171 dvy=-183 dage=0 alive=1
+BELIEF t=248 seat=0 who=1 vis=1 base_x=10810 base_y=10672 est_x=11777 est_y=9753 now_x=11518 now_y=9964 self_x=8421 self_y=6579 true_self_x=8421 true_self_y=6579 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11518 now_dy=9964 now_dvx=177 now_dvy=-177 now_dage=0 teacher=1
+FORECAST t=248 seat=0 who=1 vis=1 ex=11777 ey=9753 nx=11518 ny=9964 evx=177 evy=-177 nvx=177 nvy=-177 pre=2
+TRUE t=249 seat=0 who=1 x=11689 y=9840 vx=96 vy=-231 st=0 timer=0 cd=0 dst=0 dx=11689 dy=9840 dvx=96 dvy=-231 dage=0 alive=1
+BELIEF t=249 seat=0 who=1 vis=1 base_x=11041 base_y=10576 est_x=11503 est_y=10133 now_x=11965 now_y=10192 self_x=8503 self_y=6497 true_self_x=8503 true_self_y=6497 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11965 now_dy=10192 now_dvx=231 now_dvy=-96 now_dage=0 teacher=1
+FORECAST t=249 seat=0 who=1 vis=1 ex=11503 ey=10133 nx=11965 ny=10192 evx=231 evy=-96 nvx=231 nvy=-96 pre=2
+TRUE t=250 seat=0 who=1 x=11864 y=9661 vx=175 vy=-179 st=0 timer=0 cd=0 dst=0 dx=11864 dy=9661 dvx=175 dvy=-179 dage=0 alive=1
+BELIEF t=250 seat=0 who=1 vis=1 base_x=11245 base_y=10431 est_x=11333 est_y=9931 now_x=12061 now_y=9851 self_x=8442 self_y=6621 true_self_x=8442 true_self_y=6621 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12061 now_dy=9851 now_dvx=204 now_dvy=-145 now_dage=0 teacher=1
+FORECAST t=250 seat=0 who=1 vis=1 ex=11333 ey=9931 nx=12061 ny=9851 evx=204 evy=-145 nvx=204 nvy=-145 pre=2
+TRUE t=251 seat=0 who=1 x=12041 y=9484 vx=177 vy=-177 st=0 timer=0 cd=0 dst=0 dx=12041 dy=9484 dvx=177 dvy=-177 dage=0 alive=1
+BELIEF t=251 seat=0 who=1 vis=1 base_x=11422 base_y=10254 est_x=11747 est_y=9481 now_x=12130 now_y=9546 self_x=8515 self_y=6534 true_self_x=8515 true_self_y=6534 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12130 now_dy=9546 now_dvx=177 now_dvy=-177 now_dage=0 teacher=1
+FORECAST t=251 seat=0 who=1 vis=1 ex=11747 ey=9481 nx=12130 ny=9546 evx=177 evy=-177 nvx=177 nvy=-177 pre=2
+TRUE t=252 seat=0 who=1 x=12174 y=9400 vx=133 vy=0 st=0 timer=0 cd=0 dst=0 dx=12174 dy=9400 dvx=133 dvy=-84 dage=0 alive=1
+BELIEF t=252 seat=0 who=1 vis=1 base_x=11593 base_y=10071 est_x=11404 est_y=9645 now_x=12277 now_y=9400 self_x=8574 self_y=6463 true_self_x=8574 true_self_y=6463 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12277 now_dy=9400 now_dvx=171 now_dvy=-122 now_dage=0 teacher=1
+FORECAST t=252 seat=0 who=1 vis=1 ex=11404 ey=9645 nx=12277 ny=9400 evx=171 evy=-183 nvx=171 nvy=0 pre=2
+TRUE t=253 seat=0 who=1 x=12270 y=9400 vx=96 vy=0 st=0 timer=0 cd=0 dst=0 dx=12270 dy=9400 dvx=96 dvy=0 dage=0 alive=1
+BELIEF t=253 seat=0 who=1 vis=1 base_x=11689 base_y=9840 est_x=11547 est_y=9366 now_x=12073 now_y=9400 self_x=8743 self_y=6284 true_self_x=8743 true_self_y=6284 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12073 now_dy=9400 now_dvx=96 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=253 seat=0 who=1 vis=1 ex=11547 ey=9366 nx=12073 ny=9400 evx=96 evy=-231 nvx=96 nvy=0 pre=2
+TRUE t=254 seat=0 who=1 x=12366 y=9400 vx=96 vy=0 st=0 timer=0 cd=0 dst=0 dx=12366 dy=9400 dvx=96 dvy=0 dage=0 alive=1
+BELIEF t=254 seat=0 who=1 vis=1 base_x=11864 base_y=9661 est_x=12254 est_y=9118 now_x=12564 now_y=9400 self_x=8870 self_y=6151 true_self_x=8870 true_self_y=6151 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12564 now_dy=9400 now_dvx=175 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=254 seat=0 who=1 vis=1 ex=12254 ey=9118 nx=12564 ny=9400 evx=175 evy=-179 nvx=175 nvy=0 pre=2
+TRUE t=255 seat=0 who=1 x=12295 y=9586 vx=-71 vy=186 st=0 timer=0 cd=0 dst=0 dx=12295 dy=9586 dvx=-71 dvy=186 dage=0 alive=1
+BELIEF t=255 seat=0 who=1 vis=1 base_x=12041 base_y=9484 est_x=12389 est_y=8969 now_x=12749 now_y=9400 self_x=8965 self_y=6051 true_self_x=8965 true_self_y=6051 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12749 now_dy=9400 now_dvx=177 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=255 seat=0 who=1 vis=1 ex=12389 ey=8969 nx=12749 ny=9400 evx=177 evy=-177 nvx=177 nvy=0 pre=2
+TRUE t=256 seat=0 who=1 x=12118 y=9763 vx=-177 vy=177 st=0 timer=0 cd=0 dst=0 dx=12118 dy=9763 dvx=-177 dvy=177 dage=0 alive=1
+BELIEF t=256 seat=0 who=1 vis=1 base_x=12174 base_y=9400 est_x=12033 est_y=9430 now_x=12706 now_y=9400 self_x=9037 self_y=5975 true_self_x=9037 true_self_y=5975 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12706 now_dy=9400 now_dvx=133 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=256 seat=0 who=1 vis=1 ex=12033 ey=9430 nx=12706 ny=9400 evx=133 evy=0 nvx=133 nvy=0 pre=2
+TRUE t=257 seat=0 who=1 x=11941 y=9940 vx=-177 vy=177 st=0 timer=0 cd=0 dst=0 dx=11941 dy=9940 dvx=-177 dvy=177 dage=0 alive=1
+BELIEF t=257 seat=0 who=1 vis=1 base_x=12270 base_y=9400 est_x=12167 est_y=9309 now_x=12654 now_y=9400 self_x=8966 self_y=6043 true_self_x=8966 true_self_y=6043 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12654 now_dy=9400 now_dvx=96 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=257 seat=0 who=1 vis=1 ex=12167 ey=9309 nx=12654 ny=9400 evx=96 evy=0 nvx=96 nvy=0 pre=2
+TRUE t=258 seat=0 who=1 x=11714 y=10045 vx=-227 vy=105 st=0 timer=0 cd=0 dst=0 dx=11714 dy=10045 dvx=-227 dvy=105 dage=0 alive=1
+BELIEF t=258 seat=0 who=1 vis=1 base_x=12366 base_y=9400 est_x=12221 est_y=9248 now_x=12750 now_y=9400 self_x=9037 self_y=5970 true_self_x=9037 true_self_y=5970 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12750 now_dy=9400 now_dvx=96 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=258 seat=0 who=1 vis=1 ex=12221 ey=9248 nx=12750 ny=9400 evx=96 evy=0 nvx=96 nvy=0 pre=2
+TRUE t=259 seat=0 who=1 x=11483 y=10141 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=11483 dy=10141 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=259 seat=0 who=1 vis=1 base_x=12295 base_y=9586 est_x=11937 est_y=9538 now_x=12011 now_y=10330 self_x=8965 self_y=6040 true_self_x=8965 true_self_y=6040 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=12011 now_dy=10330 now_dvx=-71 now_dvy=186 now_dage=0 teacher=1
+FORECAST t=259 seat=0 who=1 vis=1 ex=11937 ey=9538 nx=12011 ny=10330 evx=-71 evy=186 nvx=-71 nvy=186 pre=2
+TRUE t=260 seat=0 who=1 x=11233 y=10141 vx=-250 vy=0 st=0 timer=0 cd=0 dst=0 dx=11233 dy=10141 dvx=-250 dvy=0 dage=0 alive=1
+BELIEF t=260 seat=0 who=1 vis=1 base_x=12118 base_y=9763 est_x=11957 est_y=9755 now_x=11410 now_y=10471 self_x=9036 self_y=5967 true_self_x=9036 true_self_y=5967 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11410 now_dy=10471 now_dvx=-177 now_dvy=177 now_dage=0 teacher=1
+FORECAST t=260 seat=0 who=1 vis=1 ex=11957 ey=9755 nx=11410 ny=10471 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=261 seat=0 who=1 x=10983 y=10141 vx=-250 vy=0 st=0 timer=0 cd=0 dst=0 dx=10983 dy=10141 dvx=-250 dvy=0 dage=0 alive=1
+BELIEF t=261 seat=0 who=1 vis=1 base_x=11941 base_y=9940 est_x=11324 est_y=10031 now_x=11233 now_y=10648 self_x=8964 self_y=6038 true_self_x=8964 true_self_y=6038 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=11233 now_dy=10648 now_dvx=-177 now_dvy=177 now_dage=0 teacher=1
+FORECAST t=261 seat=0 who=1 vis=1 ex=11324 ey=10031 nx=11233 ny=10648 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=262 seat=0 who=1 x=10752 y=10237 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=10752 dy=10237 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=262 seat=0 who=1 vis=1 base_x=11714 base_y=10045 est_x=11280 est_y=9936 now_x=10806 now_y=10465 self_x=8787 self_y=6215 true_self_x=8787 true_self_y=6215 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=10806 now_dy=10465 now_dvx=-227 now_dvy=105 now_dage=0 teacher=1
+FORECAST t=262 seat=0 who=1 vis=1 ex=11280 ey=9936 nx=10806 ny=10465 evx=-227 evy=105 nvx=-227 nvy=105 pre=2
+TRUE t=263 seat=0 who=1 x=10502 y=10237 vx=-250 vy=0 st=0 timer=0 cd=0 dst=0 dx=10502 dy=10237 dvx=-250 dvy=0 dage=0 alive=1
+BELIEF t=263 seat=0 who=1 vis=1 base_x=11483 base_y=10141 est_x=10969 est_y=10026 now_x=10559 now_y=10525 self_x=8652 self_y=6349 true_self_x=8652 true_self_y=6349 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=10559 now_dy=10525 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=263 seat=0 who=1 vis=1 ex=10969 ey=10026 nx=10559 ny=10525 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=264 seat=0 who=1 x=10271 y=10333 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=10271 dy=10333 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=264 seat=0 who=1 vis=1 base_x=11233 base_y=10141 est_x=11198 est_y=10091 now_x=10233 now_y=10141 self_x=8435 self_y=6474 true_self_x=8435 true_self_y=6474 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=10233 now_dy=10141 now_dvx=-250 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=264 seat=0 who=1 vis=1 ex=11198 ey=10091 nx=10233 ny=10141 evx=-250 evy=0 nvx=-250 nvy=0 pre=2
+TRUE t=265 seat=0 who=1 x=10040 y=10429 vx=-231 vy=96 st=0 timer=0 cd=0 dst=0 dx=10040 dy=10429 dvx=-231 dvy=96 dage=0 alive=1
+BELIEF t=265 seat=0 who=1 vis=1 base_x=10983 base_y=10141 est_x=11023 est_y=9788 now_x=9983 now_y=10141 self_x=8218 self_y=6599 true_self_x=8218 true_self_y=6599 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9983 now_dy=10141 now_dvx=-250 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=265 seat=0 who=1 vis=1 ex=11023 ey=9788 nx=9983 ny=10141 evx=-250 evy=0 nvx=-250 nvy=0 pre=2
+TRUE t=266 seat=0 who=1 x=9992 y=10544 vx=-48 vy=115 st=1 timer=1 cd=0 dst=0 dx=9992 dy=10544 dvx=-48 dvy=115 dage=0 alive=1
+BELIEF t=266 seat=0 who=1 vis=1 base_x=10752 base_y=10237 est_x=11496 est_y=10084 now_x=9828 now_y=10621 self_x=8215 self_y=6594 true_self_x=8215 true_self_y=6594 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9828 now_dy=10621 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=266 seat=0 who=1 vis=1 ex=11496 ey=10084 nx=9828 ny=10621 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=267 seat=0 who=1 x=10040 y=10429 vx=48 vy=-115 st=2 timer=2 cd=0 dst=1 dx=10040 dy=10429 dvx=-337 dvy=-942 dage=0 alive=1
+BELIEF t=267 seat=0 who=1 vis=1 base_x=10502 base_y=10237 est_x=11361 est_y=9882 now_x=9502 now_y=10237 self_x=8349 self_y=6508 true_self_x=8349 true_self_y=6508 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9502 now_dy=10237 now_dvx=-250 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=267 seat=0 who=1 vis=1 ex=11361 ey=9882 nx=9502 ny=10237 evx=-250 evy=0 nvx=-250 nvy=0 pre=2
+TRUE t=268 seat=0 who=1 x=10144 y=10359 vx=104 vy=-70 st=2 timer=1 cd=0 dst=1 dx=9737 dy=9581 dvx=-337 dvy=-942 dage=1 alive=1
+BELIEF t=268 seat=0 who=1 vis=1 base_x=10271 base_y=10333 est_x=11301 est_y=10388 now_x=9347 now_y=10717 self_x=8449 self_y=6444 true_self_x=8449 true_self_y=6444 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9347 now_dy=10717 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=268 seat=0 who=1 vis=1 ex=11301 ey=10388 nx=9347 ny=10717 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=269 seat=0 who=1 x=10234 y=10272 vx=90 vy=-87 st=0 timer=0 cd=0 dst=1 dx=9451 dy=8780 dvx=-337 dvy=-942 dage=2 alive=1
+BELIEF t=269 seat=0 who=1 vis=1 base_x=10040 base_y=10429 est_x=11011 est_y=10250 now_x=9116 now_y=10813 self_x=8334 self_y=6508 true_self_x=8334 true_self_y=6508 now_st=0 now_timer=0 now_cd=0 now_dst=0 now_dx=9116 now_dy=10813 now_dvx=-231 now_dvy=96 now_dage=0 teacher=1
+FORECAST t=269 seat=0 who=1 vis=1 ex=11011 ey=10250 nx=9116 ny=10813 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=270 seat=0 who=1 x=10330 y=10041 vx=96 vy=-231 st=0 timer=0 cd=0 dst=1 dx=9181 dy=8026 dvx=-337 dvy=-942 dage=3 alive=1
+BELIEF t=270 seat=0 who=1 vis=1 base_x=9992 base_y=10544 est_x=11668 est_y=10060 now_x=9944 now_y=10660 self_x=8117 self_y=6633 true_self_x=8117 true_self_y=6633 now_st=0 now_timer=0 now_cd=0 now_dst=1 now_dx=9109 now_dy=8198 now_dvx=-337 now_dvy=-942 now_dage=3 teacher=1
+FORECAST t=270 seat=0 who=1 vis=1 ex=11668 ey=10060 nx=9944 ny=10660 evx=-48 evy=115 nvx=-6 nvy=15 pre=2
+TRUE t=271 seat=0 who=1 x=10561 y=9945 vx=231 vy=-96 st=0 timer=0 cd=0 dst=1 dx=8928 dy=7319 dvx=-337 dvy=-942 dage=4 alive=1
+BELIEF t=271 seat=0 who=1 vis=1 base_x=10040 base_y=10429 est_x=11525 est_y=10045 now_x=10100 now_y=10285 self_x=8117 self_y=6633 true_self_x=8117 true_self_y=6633 now_st=0 now_timer=0 now_cd=0 now_dst=1 now_dx=8928 now_dy=7319 now_dvx=-337 now_dvy=-942 now_dage=4 teacher=1
+FORECAST t=271 seat=0 who=1 vis=1 ex=11525 ey=10045 nx=10100 ny=10285 evx=48 evy=-115 nvx=12 nvy=-29 pre=2
+TRUE t=272 seat=0 who=1 x=10559 y=9939 vx=-2 vy=-6 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=272 seat=0 who=1 vis=1 base_x=10144 base_y=10359 est_x=11610 est_y=10271 now_x=10352 now_y=10219 self_x=8117 self_y=6633 true_self_x=8117 true_self_y=6633 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=272 seat=0 who=1 vis=1 ex=11610 ey=10271 nx=10352 ny=10219 evx=104 evy=-70 nvx=52 nvy=-35 pre=2
+TRUE t=273 seat=0 who=1 x=10807 y=9939 vx=248 vy=0 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=273 seat=0 who=1 vis=1 base_x=10234 base_y=10272 est_x=11505 est_y=9882 now_x=10594 now_y=9924 self_x=8117 self_y=6633 true_self_x=8117 true_self_y=6633 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=273 seat=0 who=1 vis=1 ex=11505 ey=9882 nx=10594 ny=9924 evx=90 evy=-87 nvx=90 nvy=-87 pre=2
+TRUE t=274 seat=0 who=1 x=10984 y=9762 vx=177 vy=-177 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=274 seat=0 who=1 vis=1 base_x=10330 base_y=10041 est_x=10865 est_y=10222 now_x=10629 now_y=9151 self_x=8117 self_y=6633 true_self_x=8117 true_self_y=6633 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=274 seat=0 who=1 vis=1 ex=10865 ey=10222 nx=10629 ny=9151 evx=96 evy=-231 nvx=-67 nvy=-164 pre=2
+TRUE t=275 seat=0 who=1 x=11108 y=9545 vx=124 vy=-217 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=275 seat=0 who=1 vis=1 base_x=10561 base_y=9945 est_x=10537 est_y=9537 now_x=11485 now_y=9561 self_x=8117 self_y=6633 true_self_x=8117 true_self_y=6633 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=275 seat=0 who=1 vis=1 ex=10537 ey=9537 nx=11485 ny=9561 evx=231 evy=-96 nvx=231 nvy=-96 pre=2
+TRUE t=276 seat=0 who=1 x=11285 y=9400 vx=177 vy=0 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=276 seat=0 who=1 vis=1 base_x=10559 base_y=9939 est_x=10734 est_y=9677 now_x=10551 now_y=9915 self_x=8117 self_y=6633 true_self_x=8117 true_self_y=6633 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=276 seat=0 who=1 vis=1 ex=10734 ey=9677 nx=10551 ny=9915 evx=-2 evy=-6 nvx=-2 nvy=-6 pre=2
+TRUE t=277 seat=0 who=1 x=11238 y=9512 vx=-47 vy=112 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=277 seat=0 who=1 vis=1 base_x=10807 base_y=9939 est_x=11381 est_y=9219 now_x=11799 now_y=9939 self_x=8117 self_y=6633 true_self_x=8117 true_self_y=6633 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=277 seat=0 who=1 vis=1 ex=11381 ey=9219 nx=11799 ny=9939 evx=248 evy=0 nvx=248 nvy=0 pre=2
+TRUE t=278 seat=0 who=1 x=11007 y=9608 vx=-231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=278 seat=0 who=1 vis=1 base_x=10984 base_y=9762 est_x=11386 est_y=8929 now_x=11692 now_y=9400 self_x=8117 self_y=6633 true_self_x=8117 true_self_y=6633 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=278 seat=0 who=1 vis=1 ex=11386 ey=8929 nx=11692 ny=9400 evx=177 evy=-177 nvx=177 nvy=0 pre=2
+TRUE t=279 seat=0 who=1 x=10830 y=9785 vx=-177 vy=177 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=279 seat=0 who=1 vis=1 base_x=11108 base_y=9545 est_x=11162 est_y=9173 now_x=11604 now_y=9400 self_x=8322 self_y=6777 true_self_x=8322 true_self_y=6777 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=279 seat=0 who=1 vis=1 ex=11162 ey=9173 nx=11604 ny=9400 evx=124 evy=-217 nvx=124 nvy=0 pre=2
+TRUE t=280 seat=0 who=1 x=10653 y=9962 vx=-177 vy=177 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=280 seat=0 who=1 vis=1 base_x=11285 base_y=9400 est_x=10322 est_y=9440 now_x=11993 now_y=9400 self_x=8429 self_y=6895 true_self_x=8429 true_self_y=6895 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=280 seat=0 who=1 vis=1 ex=10322 ey=9440 nx=11993 ny=9400 evx=177 evy=0 nvx=177 nvy=0 pre=2
+TRUE t=281 seat=0 who=1 x=10476 y=10139 vx=-177 vy=177 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=281 seat=0 who=1 vis=1 base_x=11238 base_y=9512 est_x=10121 est_y=9471 now_x=11050 now_y=9960 self_x=8384 self_y=6983 true_self_x=8384 true_self_y=6983 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=281 seat=0 who=1 vis=1 ex=10121 ey=9471 nx=11050 ny=9960 evx=-47 evy=112 nvx=-47 nvy=112 pre=2
+TRUE t=282 seat=0 who=1 x=10476 y=10139 vx=0 vy=0 st=9 timer=11 cd=0 dst=4 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=282 seat=0 who=1 vis=1 base_x=11007 base_y=9608 est_x=9831 est_y=9204 now_x=10083 now_y=9992 self_x=8350 self_y=7050 true_self_x=8350 true_self_y=7050 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=282 seat=0 who=1 vis=1 ex=9831 ey=9204 nx=10083 ny=9992 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=283 seat=0 who=1 x=10707 y=10043 vx=231 vy=-96 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=283 seat=0 who=1 vis=1 base_x=10830 base_y=9785 est_x=10584 est_y=9703 now_x=10122 now_y=10493 self_x=8325 self_y=7225 true_self_x=8325 true_self_y=7225 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=283 seat=0 who=1 vis=1 ex=10584 ey=9703 nx=10122 ny=10493 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=284 seat=0 who=1 x=10710 y=10049 vx=3 vy=6 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=284 seat=0 who=1 vis=1 base_x=10653 base_y=9962 est_x=10935 est_y=10116 now_x=9945 now_y=10670 self_x=8431 self_y=7356 true_self_x=8431 true_self_y=7356 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=284 seat=0 who=1 vis=1 ex=10935 ey=10116 nx=9945 ny=10670 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=285 seat=0 who=1 x=10479 y=10145 vx=-231 vy=96 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=285 seat=0 who=1 vis=1 base_x=10476 base_y=10139 est_x=11072 est_y=10499 now_x=9768 now_y=10847 self_x=8386 self_y=7454 true_self_x=8386 true_self_y=7454 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=285 seat=0 who=1 vis=1 ex=11072 ey=10499 nx=9768 ny=10847 evx=-177 evy=177 nvx=-177 nvy=177 pre=2
+TRUE t=286 seat=0 who=1 x=10479 y=10145 vx=0 vy=0 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=286 seat=0 who=1 vis=1 base_x=10476 base_y=10139 est_x=11656 est_y=10011 now_x=10476 now_y=10139 self_x=8477 self_y=7528 true_self_x=8477 true_self_y=7528 now_st=9 now_timer=7 now_cd=0 now_dst=4 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=286 seat=0 who=1 vis=1 ex=11656 ey=10011 nx=10476 ny=10139 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=287 seat=0 who=1 x=10710 y=10049 vx=231 vy=-96 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=287 seat=0 who=1 vis=1 base_x=10707 base_y=10043 est_x=12670 est_y=9608 now_x=11631 now_y=9659 self_x=8727 self_y=7528 true_self_x=8727 true_self_y=7528 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=287 seat=0 who=1 vis=1 ex=12670 ey=9608 nx=11631 ny=9659 evx=231 evy=-96 nvx=231 nvy=-96 pre=2
+TRUE t=288 seat=0 who=1 x=10733 y=9814 vx=23 vy=-235 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=288 seat=0 who=1 vis=1 base_x=10710 base_y=10049 est_x=12281 est_y=9899 now_x=10722 now_y=10073 self_x=8858 self_y=7583 true_self_x=8858 true_self_y=7583 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=288 seat=0 who=1 vis=1 ex=12281 ey=9899 nx=10722 ny=10073 evx=3 evy=6 nvx=3 nvy=6 pre=2
+TRUE t=289 seat=0 who=1 x=10964 y=9718 vx=231 vy=-96 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=289 seat=0 who=1 vis=1 base_x=10479 base_y=10145 est_x=11109 est_y=10040 now_x=9555 now_y=10529 self_x=8956 self_y=7625 true_self_x=8956 true_self_y=7625 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=289 seat=0 who=1 vis=1 ex=11109 ey=10040 nx=9555 ny=10529 evx=-231 evy=96 nvx=-231 nvy=96 pre=2
+TRUE t=290 seat=0 who=1 x=11141 y=9541 vx=177 vy=-177 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=290 seat=0 who=1 vis=1 base_x=10479 base_y=10145 est_x=11072 est_y=9918 now_x=10479 now_y=10145 self_x=9030 self_y=7782 true_self_x=9030 true_self_y=7782 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=290 seat=0 who=1 vis=1 ex=11072 ey=9918 nx=10479 ny=10145 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=291 seat=0 who=1 x=11372 y=9445 vx=231 vy=-96 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=291 seat=0 who=1 vis=1 base_x=10710 base_y=10049 est_x=11837 est_y=9955 now_x=11634 now_y=9665 self_x=9210 self_y=7899 true_self_x=9210 true_self_y=7899 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=291 seat=0 who=1 vis=1 ex=11837 ey=9955 nx=11634 ny=9665 evx=231 evy=-96 nvx=231 nvy=-96 pre=2
+TRUE t=292 seat=0 who=1 x=11372 y=9445 vx=0 vy=0 st=9 timer=11 cd=0 dst=4 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=292 seat=0 who=1 vis=1 base_x=10733 base_y=9814 est_x=11290 est_y=9446 now_x=10555 now_y=9022 self_x=9345 self_y=7987 true_self_x=9345 true_self_y=7987 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=292 seat=0 who=1 vis=1 ex=11290 ey=9446 nx=10555 ny=9022 evx=23 evy=-235 nvx=-94 nvy=-171 pre=2
+TRUE t=293 seat=0 who=1 x=11603 y=9400 vx=231 vy=0 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=293 seat=0 who=1 vis=1 base_x=10964 base_y=9718 est_x=12055 est_y=9535 now_x=11888 now_y=9400 self_x=9345 self_y=7987 true_self_x=9345 true_self_y=7987 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=293 seat=0 who=1 vis=1 ex=12055 ey=9535 nx=11888 ny=9400 evx=231 evy=-96 nvx=231 nvy=0 pre=2
+TRUE t=294 seat=0 who=1 x=11834 y=9400 vx=231 vy=0 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=294 seat=0 who=1 vis=1 base_x=11141 base_y=9541 est_x=12245 est_y=8665 now_x=11849 now_y=9400 self_x=9395 self_y=8020 true_self_x=9395 true_self_y=8020 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=294 seat=0 who=1 vis=1 ex=12245 ey=8665 nx=11849 ny=9400 evx=177 evy=-177 nvx=177 nvy=0 pre=2
+TRUE t=295 seat=0 who=1 x=11820 y=9451 vx=-14 vy=51 st=0 timer=0 cd=0 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=295 seat=0 who=1 vis=1 base_x=11372 base_y=9445 est_x=12497 est_y=8837 now_x=12296 now_y=9400 self_x=9285 self_y=7960 true_self_x=9285 true_self_y=7960 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=295 seat=0 who=1 vis=1 ex=12497 ey=8837 nx=12296 ny=9400 evx=231 evy=-96 nvx=231 nvy=0 pre=2
+TRUE t=296 seat=0 who=1 x=11820 y=9451 vx=0 vy=0 st=7 timer=7 cd=19 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=296 seat=0 who=1 vis=1 base_x=11372 base_y=9445 est_x=12083 est_y=9285 now_x=11372 now_y=9445 self_x=9177 self_y=7897 true_self_x=9177 true_self_y=7897 now_st=9 now_timer=7 now_cd=0 now_dst=4 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=296 seat=0 who=1 vis=1 ex=12083 ey=9285 nx=11372 ny=9445 evx=0 evy=0 nvx=0 nvy=0 pre=2
+TRUE t=297 seat=0 who=1 x=11820 y=9451 vx=0 vy=0 st=7 timer=6 cd=18 dst=3 dx=8928 dy=7319 dvx=0 dvy=0 dage=0 alive=1
+BELIEF t=297 seat=0 who=1 vis=1 base_x=11603 base_y=9400 est_x=11844 est_y=9169 now_x=12527 now_y=9400 self_x=9070 self_y=7735 true_self_x=9070 true_self_y=7735 now_st=0 now_timer=0 now_cd=0 now_dst=3 now_dx=8928 now_dy=7319 now_dvx=0 now_dvy=0 now_dage=0 teacher=1
+FORECAST t=297 seat=0 who=1 vis=1 ex=11844 ey=9169 nx=12527 ny=9400 evx=231 evy=0 nvx=231 nvy=0 pre=2
+END winner=0 steps=298

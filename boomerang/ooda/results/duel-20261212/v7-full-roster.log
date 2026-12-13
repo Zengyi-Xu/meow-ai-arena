@@ -1,0 +1,8 @@
+# 2964 games/config x 1 configs = 2964 runs
+
+config         field   astra |   fable    opus     sol  carbon hydroge    grok     glm deepsee    kimi    qwen    mimo  doubao
+v7             75.1%   55.0% |   57.9    80.0    64.9    66.2    71.3    88.6    60.7    78.5    74.3    70.2    96.3    91.9 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+
+wrote ../results/duel-20261212/v7-full-roster.json

@@ -1,0 +1,10 @@
+# 1140 games/config x 2 configs = 2280 runs
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.1%   54.2% |   57.9    80.0    64.9    65.4 
+retreatthrow   67.2%   52.4% |   57.5    79.6    64.5    67.1 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  retreatthrow delta  -0.3pt  base_only  21 cfg_only  18  p=0.7493
+
+wrote ../results/duel-20261212/retreatthrow-official.json

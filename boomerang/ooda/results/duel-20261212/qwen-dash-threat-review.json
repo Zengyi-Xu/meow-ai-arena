@@ -1,0 +1,47 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## 审查结论\n\n### 1. 未覆盖的合法分支\n\n**确认存在缺口。** safety 反扔模型（行 746-753）创建 Opp 时：\n\n```\nop.react = 0;       // 行 748\nop.ex = op.ey = 0;  // 行 749\nop.atk = at;         // 行 750\n// op.dash 从未赋值 → 默认 false（行 480）\n```\n\n`op.dash` 始终为 `false`，roll 中行 610 的冲刺分支 `if (op.dash && ...)` 永远不触发。反扔模型只推演\"站定→出手\"，不推演\"先冲刺换位→恢复→再出手\"。\n\ncoverage 评分（行 816-830）同样未设 `op.dash`，且其用途是评估我方镖命中率，不是防御威胁。两者用途不同，不能互替。\n\n### 2. 最小新增反事实\n\n在行 764 之后（反扔循环结束处）新增一段，结构仿照反扔但加 dash：\n\n```cpp\n// 冲刺换位后出手威胁\nif (use_counter && P.counter && E.alive && ...) {  // 同 730 行条件\n    if (!have_traj) { traj(pl, H+40, tx, ty, free_at); have_traj = true; }\n    for (int at = 4; at <= N + 6; at += 2) {  // atk 至少 4 步后，给冲刺+恢复留空间\n        Plan q = pl;\n        q.dodge = la + 9000;\n        q.dodge_at = imax(free_at, at + clag);\n        Opp op;\n        op.who = who;\n        op.react = 0;\n        op.run = 8;\n        op.ex = cosd(la + 9000);  // 横向（垂直于我方方向）\n        op.ey = sind(la + 9000);\n        op.dash = true;           // 关键：触发行 610 冲刺\n        op.atk = at;              // atk >= 4，roll 行 617 要求 s >= op.atk\n        op.tx = &tx; op.ty = &ty;\n        op.lead = -1;\n        // roll 执行顺序：行 610 先检查 dash（s >= react 且 S_FREE 时冲刺），\n        // 行 617 再检查 atk（s >= atk 且 S_FREE 且 lateatk 时出手）。\n        // 冲刺占 dash_t 步，cd 后恢复 S_FREE，atk 设 4 保证冲刺完成后才出手。\n        // 若 P.lateatk=false，行 617 要求 s == op.atk 精确匹配，\n        // 冲刺若恰好在 atk 步占用 S_FREE 则该步跳过，下一步 s > atk 不再满足 ==，\n        // 所以 lateatk=false 时需 atk 设更大值（如 6）或强制 lateatk=true。\n        const Res r = roll(q, op, H);\n        // ... 同 756-763 行处理 bestd/soft\n    }\n}\n```\n\n**关键约束**：`op.atk` 必须 > `dash_t + cd`（冲刺持续时间+冷却），否则 roll 行 617 的 `Q.st == S_FREE` 在冲刺中不满足，出手被跳过。若 `P.lateatk == false`，行 617 要求 `s == op.atk` 精确一步，冲刺若恰好占该步则永久错过——此时需 `op.atk >= dash_t + cd + 1`。\n\n### 3. 归入 soft 风险\n\n**理由**：冲刺换位后出手是合法但非必然的行为链——对手可能不冲刺、冲刺方向不同、或冲刺后不投。将其作为硬死亡会导致过度保守（观察线索：Astra dash 2.70 次/局，我方 0.53 次，说明这是风格差异而非普适威胁）。\n\n**否决条件**：若 `ilen(E.x - Me.x, E.y - Me.y) > cf.range + 800`（对手冲刺后已超出有效投掷距离），则该反事实不计入 soft，因为冲刺拉开的距离使镖无法命中。这避免了\"远距离冲刺换位\"被误判为威胁。",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797101959,
+  "id": "chatcmpl-8",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 13,
+    "predicted_ms": 20477.3652,
+    "predicted_n": 1032,
+    "predicted_per_second": 50.39710870615327,
+    "predicted_per_token_ms": 19.842408139534882,
+    "prompt_ms": 9412.2058,
+    "prompt_n": 4780,
+    "prompt_per_second": 507.8511989187487,
+    "prompt_per_token_ms": 1.969080711297071
+  },
+  "usage": {
+    "completion_tokens": 1032,
+    "prompt_tokens": 4793,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    },
+    "total_tokens": 5825
+  },
+  "wall_seconds": 29.99,
+  "delegation": {
+    "prompt_file": "../results/duel-20261212/qwen-dash-threat-prompt.md",
+    "context": [
+      "../player.cpp:465:480",
+      "../player.cpp:585:630",
+      "../player.cpp:680:785",
+      "../player.cpp:805:850"
+    ],
+    "reasoning": "off",
+    "role": "independent_review_not_acceptance"
+  }
+}

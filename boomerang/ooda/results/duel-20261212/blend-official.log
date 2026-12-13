@@ -1,0 +1,10 @@
+# 1140 games/config x 2 configs = 2280 runs
+
+config         field   astra |   fable    opus     sol  carbon
+v7             67.3%   54.6% |   57.9    80.0    64.9    66.2 
+blend          70.7%   52.9% |   63.2    80.9    65.1    73.5 
+
+# paired vs base (McNemar on wins; draws folded toward loss):
+  blend        delta  +1.9pt  base_only 207 cfg_only 229  p=0.3146
+
+wrote ../results/duel-20261212/blend-official.json

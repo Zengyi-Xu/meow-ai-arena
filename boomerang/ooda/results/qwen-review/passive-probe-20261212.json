@@ -1,0 +1,46 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## 审查结果\n\n未发现可由给定证据确认的硬实现错误。\n\n以下为一项功能偏差观察：\n\n---\n\n### B1. `adaptPassive` 触发后无退出路径，且 `nThrowKill` 在窗口外不可见\n\n- **位置**：`player.cpp:1198–1207`\n- **问题**：`adaptPassive` 在第 1207 行被置 `true` 后，仅在 `o.t == 0`（新局）时重置。触发条件要求 `nThrowKill == 0`，但 `nThrowKill` 的递增（第 1205 行）被包裹在 `o.t - lastThrowT <= 30` 窗口内。若一次击杀恰好在第 31 帧才被观测到（引擎延迟、帧丢失），该击杀永远不会被计入，导致 `adaptPassive` 在\"实际上已有击杀\"的情况下仍然保持激活，持续抑制投掷（第 2036 行 `!adaptPassive`）。此外，一旦激活，即使后续连续成功击杀也无法退出被动模式直到局末。\n- **最小反例**：在 FFA 中制造一次投掷→击杀但击杀帧落在 `lastThrowT + 31` 的场景（可通过日志 `OODA_STATS=1` 对比 `pass` 计数与实际击杀数验证）。\n- **置信度**：待验证假设——需要确认引擎是否保证击杀事件在 30 帧内可见，以及 `lastThrowT` 的更新时机是否与此窗口对齐。\n\n---\n\n**需要补充的信息**：\n1. `lastThrowT` 的赋值位置（确认是出手帧还是镖飞行帧）。\n2. 引擎 `o.p[k].killer` / `o.p[k].cause` 的更新延迟（是否可能在 30 帧窗口外才反映击杀）。\n3. `DS.pass` 统计字段与 `adaptPassive` 的对应关系（确认 `passive_probe.py` 第 66 行的 `pass` 是否仅统计 `w_passive`，还是也包含其他被动原因）。",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797109125,
+  "id": "chatcmpl-14",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 13,
+    "predicted_ms": 32451.102400000003,
+    "predicted_n": 471,
+    "predicted_per_second": 14.514144826093796,
+    "predicted_per_token_ms": 68.89830658174098,
+    "prompt_ms": 5438.9966,
+    "prompt_n": 3141,
+    "prompt_per_second": 577.4962242116496,
+    "prompt_per_token_ms": 1.7316130531677811
+  },
+  "usage": {
+    "completion_tokens": 471,
+    "prompt_tokens": 3154,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    },
+    "total_tokens": 3625
+  },
+  "wall_seconds": 37.93,
+  "delegation": {
+    "prompt_file": "qwen_review_checklist.md",
+    "context": [
+      "passive_probe.py:1:150",
+      "../player.cpp:1170:1210",
+      "../player.cpp:2030:2048"
+    ],
+    "reasoning": "off",
+    "role": "independent_review_not_acceptance"
+  }
+}

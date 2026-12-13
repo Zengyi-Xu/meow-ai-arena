@@ -1,0 +1,65 @@
+{
+ "jobs": 4,
+ "seeds": "11001-11002",
+ "opps": [
+  "fable"
+ ],
+ "sim": "D:\\kimi_workspace\\AI-games\\arena006\\_worktrees\\ooda-duel\\boomerang\\ooda\\oracle\\sim_blend.exe",
+ "sim_sha256": "c7053d76dad819b76a7d9e4dfc373ef764d1d34f45ae92ea9579d88c4fe5b1c9",
+ "configs": [
+  {
+   "name": "v7",
+   "env": {
+    "OODA_VFIX": "2",
+    "OODA_PITKICK": "150000",
+    "OODA_COVER": "50"
+   }
+  }
+ ],
+ "schedule": [
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 11001,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 11001,
+   "seat": 1
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 11002,
+   "seat": 0
+  },
+  {
+   "opponent": "fable",
+   "map": "twinlakes.txt",
+   "seed": 11002,
+   "seat": 1
+  }
+ ],
+ "results": {
+  "v7": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "paired_by_opponent": {},
+ "summary": {
+  "v7": {
+   "fable": {
+    "w": 2,
+    "d": 0,
+    "l": 2,
+    "s": 2.0,
+    "n": 4
+   }
+  }
+ }
+}

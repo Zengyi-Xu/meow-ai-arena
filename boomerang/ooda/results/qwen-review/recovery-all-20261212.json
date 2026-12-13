@@ -1,0 +1,47 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## 审查结果\n\n未发现可由给定证据确认的硬实现错误。\n\n---\n\n### B. 功能缺口或偏差\n\n**1. `free_lead` 参数声明与使用不可见**\n\n- **位置**：`player.cpp:121` 声明 `free_lead`，`sim.cpp:240` 从环境变量加载。\n- **问题**：注释明确描述\"瞄准点加镖飞行提前量\"，但提供的代码片段中（出手逻辑 2050-2058）仅展示了 `tgt_committed` 分支对提前量的抑制，未见 `free_lead` 被实际读取或参与瞄准计算。若该参数从未在执行路径中被消费，则设置 `OODA_FREE_LEAD>0` 不会产生任何行为变化。\n- **最小验证**：在 `player.cpp` 中全文搜索 `free_lead`，确认除声明和环境变量加载外是否存在读取点；或在引擎中设 `OODA_FREE_LEAD=500` 与 `=0` 各跑一局，对比出手坐标日志。\n- **置信度**：待验证假设（代码片段不完整，可能在未展示的行中使用）。\n\n**2. `recovery_all` 开关的执行路径不可见**\n\n- **位置**：`player.cpp:120` 声明 `recovery_all`，`sim.cpp:239` 加载。\n- **问题**：注释称\"1 = 同样评估其它主动投镖\"，但 `consider` lambda（1901-1915）的 `recovery_penalty` 参数虽有默认值 `false`，在可见代码中未见任何调用点将其设为 `true`。若所有调用均使用默认值，则 `recovery_all=1` 名存实亡。\n- **最小验证**：全文搜索 `recovery_penalty` 或 `recovery_all` 的读取点，确认是否存在 `consider(a, need, false, true)` 形式的调用；或在 `recovery_all=0/1` 下对比 `DS.atk_gen` 统计。\n- **置信度**：待验证假设（代码片段截断，可能在后续行中接入）。",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797110309,
+  "id": "chatcmpl-20",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 13,
+    "predicted_ms": 22791.4796,
+    "predicted_n": 474,
+    "predicted_per_second": 20.79724565139685,
+    "predicted_per_token_ms": 48.083290295358644,
+    "prompt_ms": 5967.1326,
+    "prompt_n": 2811,
+    "prompt_per_second": 471.0805320464975,
+    "prompt_per_token_ms": 2.122779295624333
+  },
+  "usage": {
+    "completion_tokens": 474,
+    "prompt_tokens": 2824,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    },
+    "total_tokens": 3298
+  },
+  "wall_seconds": 28.83,
+  "delegation": {
+    "prompt_file": "qwen_review_checklist.md",
+    "context": [
+      "../player.cpp:110:125",
+      "../player.cpp:1885:1915",
+      "../player.cpp:2040:2058",
+      "sim.cpp:234:244"
+    ],
+    "reasoning": "off",
+    "role": "independent_review_not_acceptance"
+  }
+}

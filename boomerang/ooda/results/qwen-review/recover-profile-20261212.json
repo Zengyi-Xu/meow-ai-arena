@@ -1,0 +1,46 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "## 审查结果\n\n未发现可由给定证据确认的硬错误。\n\n---\n\n### B. 功能缺口或偏差\n\n**1. `OODA_FFA_*` 系列宏在 build_profile.py 中无对应 profile 入口**\n\n- **位置：** `build_profile.py` 第 6-22 行 vs `player.cpp` 第 46-54 行。\n- **问题：** `player.cpp` 定义了 `OODA_FFA_LAG_DEFAULT`、`OODA_FFA_HARD_DEFAULT`、`OODA_FFA_HUNT_STOP_DEFAULT` 三个开关，但 `build_profile.py` 的任何 profile 均未包含它们，也没有 CLI 参数暴露。若需对 FFA 行为做对照实验，只能手动编辑 profile 字典或绕过脚本。\n- **最小反例：** `python build_profile.py --profile v7 --out test.cpp && grep FFA test.cpp` → 三个宏均走 `#ifndef` 默认值 0，无法通过脚本开启。\n- **置信度：** 源码事实。\n\n**2. `recover` profile 与 `v7` profile 共享的键值完全相同，差异仅在 FREE/RECOVERY 系列——但 `v7` 的 `OODA_COVER_DEFAULT=50` 与源码默认值 60 不同，而 `recover` 同样写 50**\n\n- **位置：** `build_profile.py` 第 8-10 行 vs `player.cpp` 第 17 行。\n- **问题：** 源码 `#ifndef` 默认 `OODA_COVER_DEFAULT 60`，两个 profile 都覆盖为 50。如果实验目的是对比\"v7 结构\"与\"recover 扩展\"，则 cover 从 60→50 的变量被同时注入两组，无法区分 cover 降低本身的效果与 recover 功能的效果。若这是有意设计（两组都用 50 作为公平基线），则无问题；若意图是 recover 组单独降低 cover，则 profile 写反了。\n- **最小反例：** 用 `v7` profile 编译一局，记录 cover=50 生效；再用源码直接编译（无 profile），cover=60。若实验结论声称\"recover 优于 v7\"，需排除 cover 差异的混淆。\n- **置信度：** 待验证假设——需要实验设计说明确认 cover=50 是否为两组共同的有意基线。",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797110457,
+  "id": "chatcmpl-21",
+  "model": "Qwen4-35B-A3B-UD-IQ4_XS",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 13,
+    "predicted_ms": 34874.7303,
+    "predicted_n": 538,
+    "predicted_per_second": 15.426642596860454,
+    "predicted_per_token_ms": 64.8229187732342,
+    "prompt_ms": 5638.2536,
+    "prompt_n": 2449,
+    "prompt_per_second": 434.35435397939534,
+    "prompt_per_token_ms": 2.302267701102491
+  },
+  "usage": {
+    "completion_tokens": 538,
+    "prompt_tokens": 2462,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    },
+    "total_tokens": 3000
+  },
+  "wall_seconds": 40.55,
+  "delegation": {
+    "prompt_file": "qwen_review_checklist.md",
+    "context": [
+      "build_profile.py:1:80",
+      "../player.cpp:15:60",
+      "../player.cpp:125:140"
+    ],
+    "reasoning": "off",
+    "role": "independent_review_not_acceptance"
+  }
+}
