@@ -128,16 +128,10 @@ struct Params {
     int nreact = 8;        // 对手反应的方向数（另加站着）
     int naim = 7;          // 瞄准个数
     int cover = OODA_COVER_DEFAULT; // 扔镖要求的覆盖率（百分比，1v1）
-    // v7（结构实验）：对手行为模型"自然延续"权重（0=关，旧行为）。
-    // Astra 源码实测：quality = .44*自然延续 + .29*早反应 + .27*反应躲闪，阈值 0.38；
-    // 旧 coverage 是"9 个方向+4 个冲刺躲闪"的等权最坏情况，等于假设对手一定最优躲闪 → 出手极少。
-    // natw>0 时 coverage = (natw*自然延续命中 + (100-natw)*旧 coverage)/100。
-    int natw = 0;
     int free_throw_d = OODA_FREE_D_DEFAULT;  // >0：对"自由、手里有镖"的对手也开扔镖窗口（<= 这个距离）。0=旧行为（只有硬直/贴身/空手）
     int cover_free = OODA_COVER_FREE_DEFAULT;   // free_throw_d>0 时，自由对手的出手门槛（百分比）
     int free_recovery = OODA_FREE_RECOVERY_DEFAULT; // free_case 中每个推演空手步扣多少覆盖分（0=不计武器经济）
     int free_lead = OODA_FREE_LEAD_DEFAULT;     // >0：自由对手出手时，瞄准点加"镖飞到你身上"这段的提前量（旧版瞄准等于瞄"现在"，对移动目标必空）
-    int jit = 0;           // 走位随机化幅度（0=关）：同安全度走法之间的 tie-break，打乱对手按速度外推的预判
     // v7 修复：引擎的移动输入是"方向"（|M|>=1000 才全速），把观察到的速度 vx（mm/步，<=250）直接当
     // 方向喂进去，推演里的对手只走 1/4 速度。旧代码在 3 处这么做：
     //   1) 把 base 回放到"现在"（nowX/nowY，用于出手窗口的 dNow）；2) roll() 里对手"保持速度"；
@@ -156,17 +150,7 @@ struct Params {
     bool predict = true;   // 用"DELAY 步以前的世界 + 我做过的动作"推演；false = 把观察当成现在
     int pref = 4800;       // 都有镖时想保持的距离（实测 4.5~5.5 米比 3.5 米更能躲开强队的 4 米镖）
     int pref_ffa = 5200;   // 四人局站远一点，少挨第三方冷镖
-    // E1：对手"有镖且自由"（随时能扔）时，不要主动压进 floor_d 以内。
-    // 数据：Astra 在 2~3 米命中 78%、3~4 米 38%、4~5 米 20%、5~6 米 0/14；我们的死亡几乎全在 4 米内。
-    // floor_w = 每多压近 1 毫米扣的分；floor_abs = true 时在距离内就按深度扣分（含横移），
-    // false 时只罚"比当前更近"的走法（横移躲镖不罚）。
     int floor_d = 4200;
-    int floor_w = 0;
-    bool floor_abs = false;
-    // E1b：冲刺是 2 前摇 + 4 移动 + 2 收势 = 8 步锁死。朝"有镖的对手"冲刺时，落点离他太近，
-    // 等于把自己钉在 2~3 米的死亡带上（实测很多死亡发生在冲刺锁死期间）。冲刺候选按落点距离扣分。
-    int dash_floor_d = 4200;
-    int dash_floor_w = 0;  // 每压进 1 毫米扣多少分（0 = 关）
     // v5（候选）：对手空手且能动（S_FREE/S_DASH）时不冲刺近战——冲刺锁死 8 步，正撞他踢。
     // 2400 局配对 +1.92pt（p=0.043），但 G1 反向，属弱候选。
     int dashml_unarmed = 1;
@@ -176,11 +160,6 @@ struct Params {
     int ghost_mem = 60;
     int blind_zig = 20000;  // 看不见对手时的横移加分（v5 晋级：两组独立种子 600 局配对 +3.8/+3.3pt，yinyang 图上收益最大）
     int blind_zig_period = 4;
-    // E3：对手有镖且在 5.5 米内时，按 3 步周期左右换向横移。他的观察延迟 4 步，
-    // 任何"按 4 步前的速度线性外推"的提前量都会被打乱（回放反事实：从出手那步开始全速横移，20 次死亡能躲 19 次）。
-    int evade_zig = 0;         // 横移方向的加分（0 = 关）
-    int evade_zig_period = 3;  // 每几步换向（要 <= 4）
-    int evade_zig_far = 5500;  // 对手在这个距离内才横移
     int est_gate = 0;     // 教师预测位置只在"对手最近抖动大"时使用（0=总是用）
     int dash_pen = 25000;      // 走位时"冲刺有冷却、锁死 8 步"的固定扣分（越大越少冲刺；300 局：25000 比 2500 高 +2.7 点，Astra 24.2%→30.0%）
     bool team = true;      // 照顾队友
@@ -190,7 +169,6 @@ struct Params {
     long long budget = 7000;  // 每步大约最多推演多少个 Game::step（超过就不再看新的候选；4v4 实测单步最多约 8 毫秒）
     int commit_kick = 0;   // 1 = 格挡也用真实近战链检查承诺后的踢击/落坑风险（Qwen 实验开关，默认关）
     bool intercept = true; // 躲不开时朝飞来的镖扔镖，把它撞下来（镖撞镖，第三版）
-    bool passive = false;  // 只为了拦镖才扔（从不主动扔镖；对照用的"消极打法"）
     bool kickstun = true;  // 踢：把"踢中、对手进入被踢硬直"也算成功（之后捡镖补刀）
     int close_d = 0;       // 离对手不到这么远、覆盖率够 close_c 时，出手不看软风险（0 = 关）
     int close_c = 60;
@@ -212,12 +190,6 @@ struct Params {
     int ffa_dodge_lag = OODA_FFA_LAG_DEFAULT;
     // 四人局专用：1 = "近距离朝我扔的镖"在躲闪来不及时算硬死亡（不只是软风险）
     int ffa_counter_hard = OODA_FFA_HARD_DEFAULT;
-    // v9 候选"安全刷分"（默认 0=关）：满足条件时把空手目标窗口放宽到 ffa_safe_farm_range，
-    // 并且用 ffa_safe_farm_cover 作为该窗口的覆盖率门槛。条件：无镖且自由、不朝我冲、第三人在 d3 外。
-    int ffa_safe_farm = 0;
-    int ffa_safe_farm_range = 5000;
-    int ffa_safe_farm_d3 = 5000;
-    int ffa_safe_farm_cover = 22;
     // 四人局：追"空手且自由"的对手时，只走到离他这么远（毫米）就停；0 = 关（走到底）。
     int ffa_hunt_stop = OODA_FFA_HUNT_STOP_DEFAULT;
     int ffa_pct = 150;     // 四人局推演量（占 budget 的百分比）。四人局有 3 个对手，60% 时走位候选被预算截断；
@@ -234,18 +206,11 @@ struct Params {
                                // 关掉后 1920 局 +0.35（t=5.2），是单项最大的结构收益（顺带腾出推演量给扔镖）
     int ffa_maxfoes = 3;       // 安全度里按最坏情况考虑几个对手
     int ffa_push = -1;         // 四人局“往前压”的风险权重（-1 = 用 push）
-    int ffa_floors = 0;        // >0：四人局里离所有对手至少这么远（软约束，按每毫米扣分；实测收益被击杀损失抵消）
-    int ffa_floor_w = 100;     // 上面这条底线每压进 1 毫米扣多少分
-    int ffa_busy = 0;          // >0：四人局扔镖时，目标正忙着和第三人交手（朝第三人跑）→ 反应慢这么多步（实测+0.02，噪声级）
     int ffa_H = 14;            // >0：四人局用这个推演步数（1v1 仍是 H=18）。1920 局：14 比 18 略好（+0.05~0.11）
     // —— v7 候选（2026-12-10，L2/L3 回放分析后新增；默认值 = 不改动 v6 行为）
     // 回放证据（128 局 arena，ooda+astra+fable+X）：我们格挡 2.17 次/局，Astra 0.26、Fable 0.13；格挡有 2+6 步不能动，
     // 而格挡后 30 步内死亡占我们全部死亡的 20%。四人局里第三个对手/镖主人会趁这 8 步冲上来补刀。
     int ffa_block = -1;        // 四人局格挡：-1 = 原行为；0 = 不主动格挡（只保留"站着必死"以外的情况也不挡）；2 = 严格（还要求镖落点离主人 ≥3.5m 且身边 3.5m 内没有第三个对手）
-    // 回放证据：被踢 30 次/128 局，踢中时我们离对方中位 1.26m；被踢后 40 步内死亡 21 次（= 全部死亡的 24%）。
-    // 空手且自由的对手 2 步就能起脚，而我们观察延迟 4 步——进了 1.5m 基本躲不开。
-    int ffa_keepkick = 0;      // >0：四人局走位时，落点别进"空手且自由"的对手这么近（毫米），每压进 1mm 扣 ffa_floor_w
-    int ffa_endgame = 0;       // 1 = 四人局只剩 2 人时切成 1v1 参数（H=P.H、cover/pref 用 1v1 值、格挡/冲刺近战按 1v1）
     // 回放证据（128 局 arena 强敌场 + 官方混合场）：我们的死亡里 61% 在 4.4m 内被镖打中，95% 的凶手=最近对手；
     // E1 距离底线（floor_d=4200）在 1v1 里被关掉（floor_w=0），但四人局的死亡分布显示它在这里才对。
     // 官方场 960 局配对：floor_w 60/150 局分 +0.02/+0.09，死亡 0.551→0.539→0.520、击杀不降（剂量响应成立）。
@@ -913,37 +878,6 @@ struct Core {
             if ((r.foe_death >= 0 || (stun_ok && r.foe_stun >= 0)) && r.my_death < 0) ++hit;
             if (r.mate_hit) mate_risk = true;
         }
-        // 四人局：目标正忙着跟第三个人交手（朝另一个对手跑），对我们的出手反应会慢几拍。
-        // 这是"对手行为模型"类修正（同类于 1v1 的 react0/dashdodge）；Astra 手记也写"对方正忙着和第三人交手，这一镖更值得出手"。
-        if (P.ffa_busy > 0 && gi && gi->cfg.mode == M_FFA && pl.first.act == A_THROW && !committed(E)) {
-            const i64 sp = ilen(E.vx, E.vy);
-            int other = -1;
-            i64 od = 0;
-            for (int k = 0; k < base.n; ++k) {
-                if (k == me || k == who || !base.p[k].alive) continue;
-                if (base.p[k].team == base.p[me].team) continue;
-                const i64 dd = ilen(base.p[k].x - E.x, base.p[k].y - E.y);
-                if (other < 0 || dd < od) { other = k; od = dd; }
-            }
-            if (other >= 0 && sp >= 80 && od < gi->cfg.range + 1500) {
-                const i64 ua = iatan2(E.vx, E.vy);
-                const i64 ta = iatan2(base.p[other].x - E.x, base.p[other].y - E.y);
-                const i64 da = iabs(norm_angle(ta - ua + 18000) - 18000);
-                if (da <= 6000) {  // 速度方向和他→第三人的方向差不到 60°
-                    Opp op;
-                    op.who = who;
-                    op.react = react + P.ffa_busy;   // 忙着打别人：晚这么久才开始躲
-                    op.run = curH + 8;
-                    op.ex = E.vx;
-                    op.ey = E.vy;
-                    const Res r = roll(pl, op, curH + 8);
-                    ++tot;
-                    if (!r.invalid) empty_sum += r.empty_steps;
-                    if ((r.foe_death >= 0 || (stun_ok && r.foe_stun >= 0)) && r.my_death < 0) ++hit;
-                    if (r.mate_hit) mate_risk = true;
-                }
-            }
-        }
         const int dd = (gi && gi->cfg.mode == M_FFA) ? P.ffa_dashdodge : P.dashdodge;
         if (dd && (!gi || gi->cfg.mode == M_DUEL || (gi->cfg.mode == M_FFA && P.ffa_dashdodge)) && pl.first.act == A_THROW && (pl.first.ax || pl.first.ay)) {
             const i64 ang = iatan2(pl.first.ay, pl.first.ax);
@@ -968,16 +902,6 @@ struct Core {
         }
         if (empty) *empty = tot ? int(empty_sum / tot) : 0;
         int c = hit * 100 / tot;
-        // v7：自然延续假设——对手按当前速度继续走（不躲）。Astra 的实测模型里这条占 0.44 权重，
-        // 是它出手量的主来源。旧 coverage 里每个方向都是"全速最优躲闪"，对自由对手几乎不可能命中。
-        if (P.natw > 0 && pl.first.act == A_THROW) {
-            Opp op;
-            op.who = who;
-            op.react = curH + 8;  // 整个视野都保持当前速度
-            const Res r = roll(pl, op, curH + 8);
-            const int nat = ((r.foe_death >= 0 || (stun_ok && r.foe_stun >= 0)) && r.my_death < 0) ? 100 : 0;
-            c = (P.natw * nat + (100 - P.natw) * c) / 100;
-        }
         // 对手站着等、镖飞近了挥砍格挡：挡得住就打折扣
         if (c > 0 && pen_of(who) > 0 && gi->cfg.block && pl.first.act == A_THROW && base.d[who].st == D_HAND) {
             Opp op;
@@ -1178,12 +1102,6 @@ struct Core {
 
     Action think(const Obs& o) {
         const GameInfo& G = *gi;
-        if (P.jit > 0 && jseed == 0) {
-            u64 h = 0x9E3779B97F4A7C15ULL;
-            for (int k = 0; k < G.n; ++k) h = mix64(h ^ (u64(G.spx[k]) * 0x9E3779B1ULL) ^ (u64(G.spy[k]) * 0x85EBCA6BULL));
-            h = mix64(h ^ u64(G.seat) * 0x2545F4914F6CDD1DULL);
-            jseed = h | 1;
-        }
         const Config& cf = G.cfg;
         curH = (cf.mode == M_FFA && P.ffa_H > 0) ? P.ffa_H : int(P.H);  // 四人局可用单独的推演步数
         const Player& Me = o.me();
@@ -1361,45 +1279,12 @@ struct Core {
         const size_t maxfoes = cf.mode == M_FFA ? size_t(iclamp(i64(P.ffa_maxfoes), 1, 3)) : 2;
         for (size_t i = 0; i < fl.size() && i < maxfoes; ++i) foes.push_back(fl[i].second);
         const int tgt = foes.empty() ? -1 : foes[0];
-        // v7 候选：四人局残局（只剩 1 个对手）切 1v1 参数；以及"空手且自由"的对手（能起脚）列表
-        const bool ffa_eg = cf.mode == M_FFA && P.ffa_endgame && foes.size() == 1;
-        if (ffa_eg) curH = int(P.H);
-        const int cover_now = ffa_eg ? P.cover : (cf.mode == M_FFA ? P.cover_ffa : P.cover);
-        const i64 pref_now = ffa_eg ? P.pref : (cf.mode == M_FFA ? P.pref_ffa : P.pref);
-        std::vector<int> kickers;
-        if (cf.mode == M_FFA && P.ffa_keepkick > 0 && P.ffa_floor_w > 0)
-            for (int k : foes)
-                if (!foe_armed(k) && base.p[k].st == S_FREE) kickers.push_back(k);
+        // ffa_endgame 已删（batch3）：恒假
+        const bool ffa_eg = false;
         const Dart& md = o.my_dart();
         const bool ihave = md.st == D_HAND;
-        // E1：最近的"有镖且自由"的对手（他这一步就能起手扔），作为距离底线的参照。
-        const i64 e1w = (cf.mode == M_FFA && P.ffa_e1w > 0) ? i64(P.ffa_e1w) : i64(P.floor_w);
-        int floorWho = -1;
-        i64 floorD0 = 0;
-        if (e1w > 0) {
-            for (int k : foes) {
-                if (!foe_armed(k)) continue;
-                if (base.p[k].st != S_FREE) continue;  // 硬直 / 蓄势 / 冲刺中扔不出来
-                const i64 dd = ilen(nowX[k] - Me.x, nowY[k] - Me.y);
-                if (floorWho < 0 || dd < floorD0) {
-                    floorWho = k;
-                    floorD0 = dd;
-                }
-            }
-        }
-        // E1b：最近的"有镖"的对手（不管他此刻在不在硬直）——冲刺落点别落进他的 4.2 米
-        int armedWho = -1;
-        i64 armedD0 = 0;
-        if (P.dash_floor_w > 0) {
-            for (int k : foes) {
-                if (!foe_armed(k)) continue;
-                const i64 dd = ilen(nowX[k] - Me.x, nowY[k] - Me.y);
-                if (armedWho < 0 || dd < armedD0) {
-                    armedWho = k;
-                    armedD0 = dd;
-                }
-            }
-        }
+        const int cover_now = cf.mode == M_FFA ? P.cover_ffa : P.cover;
+        const i64 pref_now = cf.mode == M_FFA ? P.pref_ffa : P.pref;
         // 决策理由编码：why = 正在尝试的动作理由；whyAccepted/pickWhy = 最终选中它的理由
         const char* why = "MOVE";
         const char* whyAccepted = "MOVE";
@@ -1495,7 +1380,7 @@ struct Core {
         Action block_act2;
         int sv_stand2 = curH + 1;
         // 格挡（规则开了才有）：对着飞过来的镖
-        const int ffa_blk = (cf.mode == M_FFA) ? (ffa_eg ? -1 : P.ffa_block) : -1;
+        const int ffa_blk = (cf.mode == M_FFA) ? P.ffa_block : -1;
         if (free && P.block && cf.block && ihave && ffa_blk != 0) {
             // 用推演把别人的镖推到"我现在挥砍、下一步判定"那一刻（含观察里还在蓄势、其实已经出手的镖）
             Game g = base;
@@ -1840,61 +1725,11 @@ struct Core {
             if (L1 && L2) align = (c.mx * dx + c.my * dy) * 1000 / (L1 * L2);
             else if (!L1 && !L2) align = 1000;
             sc += far ? align * 3 : align;
-            // E3 危险距离带内横移：对手有镖且在 evade_zig_far 内，按周期换向，打乱他的线性预判
-            if (P.evade_zig && tgt >= 0 && foe_armed(tgt)) {
-                const i64 rx = nowX[tgt] - Me.x, ry = nowY[tgt] - Me.y, rl = imax(i64(1), ilen(rx, ry));
-                if (rl <= P.evade_zig_far) {
-                    const i64 tgv = (c.mx * ry - c.my * rx) / rl;  // 与"我→他"方向的叉积（切向分量）
-                    const i64 zs = ((o.t / imax(1, P.evade_zig_period)) & 1) ? 1 : -1;
-                    sc += zs * tgv * P.evade_zig / 1000;
-                }
-            }
             // E4 看不见对手时横移躲预判：按时间周期左右换向，落在他"按速度外推"的误差带里
             if (P.blind_zig && (tgt < 0 || !o.p[tgt].vis) && L2) {
                 const i64 zc = (c.mx * (-dy) + c.my * dx) / L2;  // 与目标方向的叉积（-1000..1000）
                 const i64 zs = ((o.t / imax(1, P.blind_zig_period)) & 1) ? 1 : -1;
                 sc += zs * zc * P.blind_zig / 1000;
-            }
-            // E1 距离底线：对手有镖且自由时，不主动压进 floor_d
-            if (floorWho >= 0) {
-                i64 ux = 0, uy = 0;
-                if (c.dash) scale_to(c.mx, c.my, dash_len, ux, uy);
-                else scale_to(c.mx, c.my, cf.run_v * 6, ux, uy);
-                const i64 nd = ilen(nowX[floorWho] - (Me.x + ux), nowY[floorWho] - (Me.y + uy));
-                if (nd < P.floor_d && (P.floor_abs || nd < floorD0)) sc -= (P.floor_d - nd) * e1w;
-            }
-            // E1b 冲刺落点底线：冲刺锁死 8 步，落点离有镖的对手太近 = 送到他镖口
-            if (c.dash && armedWho >= 0) {
-                i64 ux = 0, uy = 0;
-                scale_to(c.mx, c.my, dash_len, ux, uy);
-                const i64 nd = ilen(nowX[armedWho] - (Me.x + ux), nowY[armedWho] - (Me.y + uy));
-                if (nd < P.dash_floor_d) {
-                    sc -= (P.dash_floor_d - nd) * P.dash_floor_w;
-                    static const bool df_log = std::getenv("OODA_DF") != nullptr;
-                    if (df_log)
-                        std::fprintf(stderr, "DF t=%lld me=%d nd=%lld pen=%lld sv=%d sc=%lld\n", (long long)o.t, me,
-                                     (long long)nd, (long long)((P.dash_floor_d - nd) * P.dash_floor_w), sv, (long long)sc);
-                }
-            }
-            // E5 四人局：软底线——每条走法落点离每个对手都要有 ffa_floors 远（被两个方向夹住最容易挨冷镖）
-            if (cf.mode == M_FFA && P.ffa_floors > 0 && P.ffa_floor_w > 0) {
-                i64 ux = 0, uy = 0;
-                if (c.dash) scale_to(c.mx, c.my, dash_len, ux, uy);
-                else scale_to(c.mx, c.my, cf.run_v * 6, ux, uy);
-                for (int k : foes) {
-                    const i64 nd = ilen(nowX[k] - (Me.x + ux), nowY[k] - (Me.y + uy));
-                    if (nd < P.ffa_floors) sc -= (P.ffa_floors - nd) * P.ffa_floor_w;
-                }
-            }
-            // v7 候选：别落进"空手且自由"对手的踢击圈（他 2 步起手，我们观察延迟 4 步，进 1.5m 基本躲不开）
-            if (!kickers.empty()) {
-                i64 ux = 0, uy = 0;
-                if (c.dash) scale_to(c.mx, c.my, dash_len, ux, uy);
-                else scale_to(c.mx, c.my, cf.run_v * 6, ux, uy);
-                for (int k : kickers) {
-                    const i64 nd = ilen(nowX[k] - (Me.x + ux), nowY[k] - (Me.y + uy));
-                    if (nd < P.ffa_keepkick) sc -= (P.ffa_keepkick - nd) * P.ffa_floor_w;
-                }
             }
             if (c.dash) {
                 sc -= P.dash_pen;  // 冲刺有冷却、锁死 8 步：同样安全时不浪费
@@ -1924,10 +1759,6 @@ struct Core {
                     const i64 lx = px + rx * 2800 / rl, ly = py + ry * 2800 / rl;
                     if (!standable(G, lx, ly, o.t + 14)) sc -= P.pitkick;
                 }
-            }
-            if (P.jit > 0) {
-                const u64 h = mix64(jseed ^ (u64(o.t) << 24) ^ (u64(c.mx) * 0x9E3779B1ULL) ^ (u64(c.my) * 0x85EBCA6BULL));
-                sc += i64(h % u64(2 * P.jit + 1)) - P.jit;
             }
             if (dbg_on(o.t)) std::fprintf(stderr, "t %lld me %d cand mx %lld my %lld dash %d sv %d sc %lld\n", o.t, me, c.mx, c.my, int(c.dash), sv, sc);
             if (sc > bests) {
@@ -1963,7 +1794,7 @@ struct Core {
         if (free || dashm) {
             int bestc = -1;
             Action bestA;
-            if (free && P.throws && ihave && !P.passive) ++DS.open;  // 有镖+自由：扔镖的前提
+            if (free && P.throws && ihave) ++DS.open;  // 有镖+自由：扔镖的前提
             for (int who : foes) {
                 const Player& E = base.p[who];
                 i64 ex, ey;
@@ -2039,7 +1870,7 @@ struct Core {
                     dbg_sv = imin(hv, curH + 1);
                 };
                 bool melee_allowed = true;
-                if (cf.mode == M_FFA && !ffa_eg) {
+                if (cf.mode == M_FFA) {
                     if (P.ffa_melee <= 0) melee_allowed = false;
                     else if (P.ffa_melee == 1) melee_allowed = commitNow;
                 }
@@ -2053,7 +1884,7 @@ struct Core {
                 }
                 // 冲刺突进：朝他（预计的位置）冲刺，冲完立刻砍 / 踢（DASH_SLASH=1 时也试冲到一半就接近战）
                 const bool dml_deny = P.dashml_unarmed && foeCanKick;
-                const bool dml_ok = cf.mode != M_FFA || ffa_eg || (P.ffa_dashml == 1) || (P.ffa_dashml >= 2 && commitNow);
+                const bool dml_ok = cf.mode != M_FFA || (P.ffa_dashml == 1) || (P.ffa_dashml >= 2 && commitNow);
                 const bool dash_chain_wanted = free && dml_ok && !nokick && !dml_deny && P.dash && Me.cd == 0 &&
                                                d > 1500 && d < cf.dash_v * cf.dash_t + 1800 && !wall_between(G.M(), Me.x, Me.y, ex, ey);
                 if (dash_chain_wanted && work > bud && stats_on()) { ++DS.atk_gen[1]; ++DS.atk_bud[1]; }
@@ -2084,27 +1915,13 @@ struct Core {
                 const bool aimable = P.throw_err <= 0 || pred_err[who] <= P.throw_err ||
                                      nowST[who] == S_STUN || nowST[who] == S_RECALL;
                 const bool model_ok = !P.throw_model || (o.p[who].vis && model_hit_prob(who, o, Me) >= P.throw_p);
-                // v9 候选"安全刷分"：对手空手、没在硬直、不朝我冲，且身边没有第三个对手——
-                // 这是混战里唯一"扔了也不亏"的远窗口（Astra 对空手目标一路扔到 7.2m，我们卡在 3.5m）。
-                bool safe_farm = false;
-                if (cf.mode == M_FFA && P.ffa_safe_farm > 0 && noDartNow && !committed(E)) {
-                    i64 d3min = 1LL << 40;
-                    for (int k = 0; k < o.n; ++k) {
-                        if (k == me || k == who || !base.p[k].alive) continue;
-                        d3min = imin(d3min, ilen(nowX[k] - nowX[who], nowY[k] - nowY[who]));
-                    }
-                    const i64 rx = nowX[who] - Me.x, ry = nowY[who] - Me.y;
-                    const i64 rl = imax(i64(1), ilen(rx, ry));
-                    const i64 toward = (E.vx * rx + E.vy * ry) / rl;   // 目标速度朝我方向的分量（<300 = 不冲我）
-                    safe_farm = (d3min > P.ffa_safe_farm_d3) && toward < 300 && dNow <= P.ffa_safe_farm_range;
-                }
-                const bool throw_go = free && P.throws && !P.passive && !adaptPassive && ihave &&
-                                      (inWindow || safe_farm) && aimable && model_ok &&
+                const bool throw_go = free && P.throws && !adaptPassive && ihave &&
+                                      inWindow && aimable && model_ok &&
                                       dNow < cf.range + 1500 && !wall_between(G.M(), Me.x, Me.y, ex, ey);
                 if (free && P.throws && ihave && inWindow) ++DS.win;
                 if (free && P.throws && ihave) {
                     if (!throw_go) {
-                        if (P.passive || adaptPassive) ++DS.w_passive;
+                        if (adaptPassive) ++DS.w_passive;
                         else if (inWindow && !aimable) ++DS.w_aim;
                         else if (inWindow && !model_ok) ++DS.w_model;
                         else if (inWindow && dNow >= cf.range + 1500) ++DS.w_range;
@@ -2151,7 +1968,7 @@ struct Core {
                         const int close_need = cover_now;
                         const int need_now = punish ? 35
                                              : (free_case ? P.cover_free
-                                             : (safe_farm ? imin(cover_now, P.ffa_safe_farm_cover) : close_need));
+                                             : close_need);
                         consider(a, need_now, false, free_case && P.free_recovery > 0);
                     }
                     if (why_on()) {

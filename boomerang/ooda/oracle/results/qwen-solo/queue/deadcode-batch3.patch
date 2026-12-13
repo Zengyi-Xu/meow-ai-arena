@@ -1,7 +1,7 @@
 
 --- a/player.cpp
 +++ b/player.cpp
-@@ -128,16 +128,6 @@
+@@ -128,13 +128,7 @@
      int cover = OODA_COVER_DEFAULT; // 扔镖要求的覆盖率（百分比，1v1）
 -    // v7（结构实验）：对手行为模型"自然延续"权重（0=关，旧行为）。
 -    // Astra 源码实测：quality = .44*自然延续 + .29*早反应 + .27*反应躲闪，阈值 0.38；
@@ -15,7 +15,7 @@
 -    int jit = 0;           // 走位随机化幅度（0=关）：同安全度走法之间的 tie-break，打乱对手按速度外推的预判
      // v7 修复：引擎的移动输入是"方向"（|M|>=1000 才全速），把观察到的速度 vx（mm/步，<=250）直接当
      // 方向喂进去，推演里的对手只走 1/4 速度。旧代码在 3 处这么做：
-@@ -156,32 +146,18 @@
+@@ -156,17 +146,7 @@
      bool predict = true;   // 用"DELAY 步以前的世界 + 我做过的动作"推演；false = 把观察当成现在
      int pref = 4800;       // 都有镖时想保持的距离（实测 4.5~5.5 米比 3.5 米更能躲开强队的 4 米镖）
      int pref_ffa = 5200;   // 四人局站远一点，少挨第三方冷镖
@@ -45,12 +45,12 @@
      int est_gate = 0;     // 教师预测位置只在"对手最近抖动大"时使用（0=总是用）
      int dash_pen = 25000;      // 走位时"冲刺有冷却、锁死 8 步"的固定扣分（越大越少冲刺；300 局：25000 比 2500 高 +2.7 点，Astra 24.2%→30.0%）
      bool team = true;      // 照顾队友
-@@ -190,7 +161,6 @@
+@@ -190,4 +161,3 @@
      bool intercept = true; // 躲不开时朝飞来的镖扔镖，把它撞下来（镖撞镖，第三版）
 -    bool passive = false;  // 只为了拦镖才扔（从不主动扔镖；对照用的"消极打法"）
      bool kickstun = true;  // 踢：把"踢中、对手进入被踢硬直"也算成功（之后捡镖补刀）
      int close_d = 0;       // 离对手不到这么远、覆盖率够 close_c 时，出手不看软风险（0 = 关）
-@@ -212,12 +182,6 @@
+@@ -212,9 +182,3 @@
      int ffa_counter_hard = OODA_FFA_HARD_DEFAULT;
 -    // v9 候选"安全刷分"（默认 0=关）：满足条件时把空手目标窗口放宽到 ffa_safe_farm_range，
 -    // 并且用 ffa_safe_farm_cover 作为该窗口的覆盖率门槛。条件：无镖且自由、不朝我冲、第三人在 d3 外。
@@ -60,21 +60,21 @@
 -    int ffa_safe_farm_cover = 22;
      // 四人局：追"空手且自由"的对手时，只走到离他这么远（毫米）就停；0 = 关（走到底）。
      int ffa_hunt_stop = OODA_FFA_HUNT_STOP_DEFAULT;
-@@ -234,9 +198,6 @@
+@@ -234,6 +198,3 @@
      int ffa_maxfoes = 3;       // 安全度里按最坏情况考虑几个对手
      int ffa_push = -1;         // 四人局"往前压"的风险权重（-1 = 用 push）
 -    int ffa_floors = 0;        // >0：四人局里离所有对手至少这么远（软约束，按每毫米扣分；实测收益被击杀损失抵消）
 -    int ffa_floor_w = 100;     // 上面这条底线每压进 1 毫米扣多少分
 -    int ffa_busy = 0;          // >0：四人局扔镖时，目标正忙着和第三人交手（朝第三人跑）→ 反应慢这么多步（实测+0.02，噪声级）
      int ffa_H = 14;            // >0：四人局用这个推演步数（1v1 仍是 H=18）。1920 局：14 比 18 略好（+0.05~0.11）
-@@ -242,10 +203,6 @@
+@@ -242,6 +203,2 @@
      int ffa_block = -1;        // 四人局格挡：-1 = 原行为；0 = 不主动格挡（只保留"站着必死"以外的情况也不挡）；2 = 严格（还要求镖落点离主人 ≥3.5m 且身边 3.5m 内没有第三个对手）
 -    // 回放证据：被踢 30 次/128 局，踢中时我们离对方中位 1.26m；被踢后 40 步内死亡 21 次（= 全部死亡的 24%）。
 -    // 空手且自由的对手 2 步就能起脚，而我们观察延迟 4 步——进了 1.5m 基本躲不开。
 -    int ffa_keepkick = 0;      // >0：四人局走位时，落点别进"空手且自由"的对手这么近（毫米），每压进 1mm 扣 ffa_floor_w
 -    int ffa_endgame = 0;       // 1 = 四人局只剩 2 人时切成 1v1 参数（H=P.H、cover/pref 用 1v1 值、格挡/冲刺近战按 1v1）
      // 回放证据（128 局 arena 强敌场 + 官方混合场）：我们的死亡里 61% 在 4.4m 内被镖打中，95% 的凶手=最近对手；
-@@ -908,38 +865,6 @@
+@@ -908,33 +865,2 @@
          }
 -        // 四人局：目标正忙着跟第三个人交手（朝另一个对手跑），对我们的出手反应会慢几拍。
 -        // 这是"对手行为模型"类修正（同类于 1v1 的 react0/dashdodge）；Astra 手记也写"对方正忙着和第三人交手，这一镖更值得出手"。
@@ -108,7 +108,7 @@
 -            }
 -        }
          const int dd = (gi && gi->cfg.mode == M_FFA) ? P.ffa_dashdodge : P.dashdodge;
-@@ -963,16 +934,6 @@
+@@ -963,14 +934,4 @@
          }
          if (empty) *empty = tot ? int(empty_sum / tot) : 0;
          int c = hit * 100 / tot;
@@ -123,7 +123,7 @@
 -            c = (P.natw * nat + (100 - P.natw) * c) / 100;
 -        }
          // 对手站着等、镖飞近了挥砍格挡：挡得住就打折扣
-@@ -1173,13 +1134,6 @@
+@@ -1173,9 +1134,3 @@
      Action think(const Obs& o) {
          const GameInfo& G = *gi;
 -        if (P.jit > 0 && jseed == 0) {
@@ -133,7 +133,7 @@
 -            jseed = h | 1;
 -        }
          const Config& cf = G.cfg;
-@@ -1356,45 +1310,18 @@
+@@ -1356,42 +1310,9 @@
          for (size_t i = 0; i < fl.size() && i < maxfoes; ++i) foes.push_back(fl[i].second);
          const int tgt = foes.empty() ? -1 : foes[0];
 -        // v7 候选：四人局残局（只剩 1 个对手）切 1v1 参数；以及"空手且自由"的对手（能起脚）列表
@@ -180,7 +180,7 @@
 +        const int cover_now = cf.mode == M_FFA ? P.cover_ffa : P.cover;
 +        const i64 pref_now = cf.mode == M_FFA ? P.pref_ffa : P.pref;
          // 决策理由编码：why = 正在尝试的动作理由；whyAccepted/pickWhy = 最终选中它的理由
-@@ -1490,7 +1467,7 @@
+@@ -1490,6 +1467,6 @@
          bool block_ok2 = false;
          Action block_act2;
          int sv_stand2 = curH + 1;
@@ -188,7 +188,7 @@
 -        const int ffa_blk = (cf.mode == M_FFA) ? (ffa_eg ? -1 : P.ffa_block) : -1;
 +        const int ffa_blk = (cf.mode == M_FFA) ? P.ffa_block : -1;
          if (free && P.block && cf.block && ihave && ffa_blk != 0) {
-@@ -1821,62 +1798,6 @@
+@@ -1821,58 +1798,8 @@
              sc += far ? align * 3 : align;
 -            // E3 危险距离带内横移：对手有镖且在 evade_zig_far 内，按周期换向，打乱他的线性预判
 -            if (P.evade_zig && tgt >= 0 && foe_armed(tgt)) {
@@ -247,7 +247,7 @@
 -                }
 -            }
              if (c.dash) {
-@@ -1906,10 +1827,6 @@
+@@ -1906,8 +1827,4 @@
                      if (!standable(G, lx, ly, o.t + 14)) sc -= P.pitkick;
                  }
              }
@@ -256,14 +256,14 @@
 -                sc += i64(h % u64(2 * P.jit + 1)) - P.jit;
 -            }
              if (dbg_on(o.t)) std::fprintf(stderr, "t %lld me %d cand mx %lld my %lld dash %d sv %d sc %lld\n", o.t, me, c.mx, c.my, int(c.dash), sv, sc);
-@@ -1944,7 +1861,7 @@
+@@ -1944,5 +1861,5 @@
          if (free || dashm) {
              int bestc = -1;
              Action bestA;
 -            if (free && P.throws && ihave && !P.passive) ++DS.open;  // 有镖+自由：扔镖的前提
 +            if (free && P.throws && ihave) ++DS.open;  // 有镖+自由：扔镖的前提
              for (int who : foes) {
-@@ -2062,24 +1979,11 @@
+@@ -2062,23 +1979,9 @@
                  const bool model_ok = !P.throw_model || (o.p[who].vis && model_hit_prob(who, o, Me) >= P.throw_p);
 -                // v9 候选"安全刷分"：对手空手、没在硬直、不朝我冲，且身边没有第三个对手——
 -                // 这是混战里唯一"扔了也不亏"的远窗口（Astra 对空手目标一路扔到 7.2m，我们卡在 3.5m）。
@@ -290,17 +290,17 @@
 -                        if (P.passive || adaptPassive) ++DS.w_passive;
 +                        if (adaptPassive) ++DS.w_passive;
                          else if (inWindow && !aimable) ++DS.w_aim;
-@@ -2017,7 +1925,7 @@
+@@ -2017,3 +1925,3 @@
                  bool melee_allowed = true;
 -                if (cf.mode == M_FFA && !ffa_eg) {
 +                if (cf.mode == M_FFA) {
                      if (P.ffa_melee <= 0) melee_allowed = false;
-@@ -2031,7 +1939,7 @@
+@@ -2031,3 +1939,3 @@
                  const bool dml_deny = P.dashml_unarmed && foeCanKick;
 -                const bool dml_ok = cf.mode != M_FFA || ffa_eg || (P.ffa_dashml == 1) || (P.ffa_dashml >= 2 && commitNow);
 +                const bool dml_ok = cf.mode != M_FFA || (P.ffa_dashml == 1) || (P.ffa_dashml >= 2 && commitNow);
                  const bool dash_chain_wanted = free && dml_ok && !nokick && !dml_deny && P.dash && Me.cd == 0 &&
-@@ -2127,9 +2035,8 @@
+@@ -2127,5 +2035,5 @@
                          const int close_need = cover_now;
                          const int need_now = punish ? 35
                                               : (free_case ? P.cover_free
