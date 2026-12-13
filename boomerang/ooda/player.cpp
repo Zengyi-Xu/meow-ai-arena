@@ -227,6 +227,9 @@ struct Params {
     int ap_fix = 0;            // G8：1=踢硬直事件计数+对手死亡事件解锁 adaptPassive（0=旧死代码路径）
     int safemel = 0;           // G7：1=safety 补"近距对手冲上来近战"假设（防召回/蓄势期被踢；Codex 复现过送死局）
     int safemel_d = 3500;      // G7：触发距离门（扫 2200=真踢程威胁）
+    int pitw = 1500;           // H1-C：坑/塌区 1500mm 探针罚分（对辩：量纲错配修复扫 -30000）
+    int pitmask = 0;           // H1-B：1=罚分升级为 -2e9 事实硬掩码
+    int dashjump_safe = 0;     // H1-C：1=越坑冲刺 +30000 要求整条路径无坑，否则按 pitw 罚
     int softw = 15000;     // 躲闪时"对手完美预判扔镖、我看到也来不及"的每种时机扣多少分
     int push = 3000;      // 离对手比射程远、都有镖时，"被完美预判反扔的风险"每种扣多少分（越小越敢往前压；15000 = 第二版的保守）
     // v4（晋级）：扔镖"覆盖率"评分里，对手从第几步开始躲。
@@ -1716,11 +1719,24 @@ struct Core {
             if (c.dash) {
                 sc -= P.dash_pen;  // 冲刺有冷却、锁死 8 步：同样安全时不浪费
                 // 跑不过去的地方（隔着坑）冲刺过去：想去的方向走不到、冲刺方向对得上时加分
-                if (!path_ok && need_jump && align > 900) sc += 30000;  // 要越坑才能去想去的地方
+                // H1-C（对辩反方方案）：dashjump_safe=1 时，只有整条冲刺路径（中点+落点）无坑才给加分，
+                // 否则按坑罚分处理——治"越坑冲刺 +30000 买断 sc-=1500"的量纲错配。
+                if (!path_ok && need_jump && align > 900) {
+                    bool jump_ok = true;
+                    if (P.dashjump_safe > 0) {
+                        i64 ux, uy;
+                        scale_to(c.mx, c.my, dash_len, ux, uy);
+                        jump_ok = standable(G, Me.x + ux, Me.y + uy, o.t + dpre(cf) + cf.dash_t + 4) &&
+                                  standable(G, Me.x + ux / 2, Me.y + uy / 2, o.t + 20);
+                    }
+                    sc += (P.dashjump_safe > 0 && !jump_ok) ? -P.pitw : 30000;
+                }
                 else if (!path_ok && align > 700) sc += 4000;
             } else if (L1) {
                 const i64 px = Me.x + c.mx * 1500 / L1, py = Me.y + c.my * 1500 / L1;
-                if (!standable(G, px, py, o.t + 20)) sc -= 1500;
+                // H1：坑罚分参数化。pitmask=1 时升级为事实硬掩码（-2e9 压过一切加分）；
+                // 默认 pitw=1500 与旧字面量一致 → 零漂移。
+                if (!standable(G, px, py, o.t + 20)) sc -= P.pitmask > 0 ? 2000000000LL : P.pitw;
             }
             // v7：被踢进坑风险——按这条走法 2 步后的位置，若被空手对手朝"他→我"方向踢，
             // 滑 12 步 ~2.8 米后的停点（= 我的位置 + 2.8 米 * 单位(我-他)）不可站，就重罚。
