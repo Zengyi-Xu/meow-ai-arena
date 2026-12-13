@@ -399,6 +399,7 @@ struct Core {
         // Phase 2 ROI 账本：决策阶梯各 rung 的选中计数（fin() 里按理由首字符分类）
         long long rung_blk = 0, rung_rec = 0, rung_int = 0, rung_melee = 0,
                   rung_throw = 0, rung_dashml = 0, rung_move = 0, rung_other = 0;
+        long long rej_cov_band[5] = {};   // 被拒投掷的覆盖率分布：0-9/10-19/20-29/30-39/40-49
         void reset() { *this = DStats(); }
         void dump(long long t, int seat, int md) const {
             std::fprintf(stderr,
@@ -423,6 +424,9 @@ struct Core {
                          "RUNG t=%lld seat=%d md=%d blk=%lld rec=%lld int=%lld mel=%lld thr=%lld dml=%lld mv=%lld oth=%lld\n",
                          t, seat, md, rung_blk, rung_rec, rung_int, rung_melee, rung_throw, rung_dashml,
                          rung_move, rung_other);
+            std::fprintf(stderr, "CBAND t=%lld seat=%d md=%d b0=%lld b1=%lld b2=%lld b3=%lld b4=%lld\n",
+                         t, seat, md, rej_cov_band[0], rej_cov_band[1], rej_cov_band[2], rej_cov_band[3],
+                         rej_cov_band[4]);
         }
     };
     mutable DStats DS;
@@ -2000,7 +2004,10 @@ struct Core {
                         dbg_mr = mr;
                     }
                     if ((mr && P.team) || c < need || c <= bestc) {
-                        if (a.act == A_THROW && !(mr && P.team) && c < need) ++DS.rej_cover;
+                        if (a.act == A_THROW && !(mr && P.team) && c < need) {
+                            ++DS.rej_cover;
+                            ++DS.rej_cov_band[imin(c, 49) / 10];  // 覆盖率拒绝分布带（Phase 2 诊断）
+                        }
                         return;
                     }
                     int sf = 0;
