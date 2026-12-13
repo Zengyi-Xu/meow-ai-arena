@@ -505,3 +505,10 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
 - 删 11 簇默认关开关（evade_zig/natw/jit/floor_w/dash_floor/ffa_safe_farm/ffa_busy/ffa_keepkick/
   ffa_floors/ffa_endgame/passive），sim.cpp env 加载表同步清理。24 局零漂移 + FFA 冒烟过。
 - 遗留死字段入 batch4：floor_d、ffa_e1w、commit_kick+mel_w 主干（47行）、jseed/mix64。
+
+## 2026-12-13 HERD2 逼位梯度：否决（剂量依赖的单调恶化）
+- 2000→0.653 / 6000→0.620 / base 0.677。单调负相关，无 120 局噪声可解释。
+- HERD（目标替换）与 HERD2（打分梯度）两种实现都净负 → "把对手往地形赶"整体路线否决，
+  不是实现问题，是方向问题：对手会重新选位，粗糙开放度探针≠roll() 的 26 步真实逃逸。
+- Phase 4 窗口创造转向其他候选：接近/踢击主动性、block→punish 转换率、假动作诱导
+  （astra 破绽 #2 方向连续性）。

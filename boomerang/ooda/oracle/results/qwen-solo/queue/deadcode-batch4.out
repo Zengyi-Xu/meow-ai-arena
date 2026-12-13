@@ -1,0 +1,119 @@
+{"wall_seconds": 215.9, "finish_reason": "stop", "usage": {"completion_tokens": 6736, "prompt_tokens": 43541, "prompt_tokens_details": {"cached_tokens": 13}, "total_tokens": 50277}, "out": "results\\qwen-solo\\queue\\deadcode-batch4.json"}
+## Unified diff
+
+```diff
+--- a/player.cpp
++++ b/player.cpp
+@@ -150,7 +150,6 @@
+     int pref = 4800;       // 都有镖时想保持的距离（实测 4.5~5.5 米比 3.5 米更能躲开强队的 4 米镖）
+     int pref_ffa = 5200;   // 四人局站远一点，少挨第三方冷镖
+-    int floor_d = 4200;
+     // v5（候选）：对手空手且能动（S_FREE/S_DASH）时不冲刺近战——冲刺锁死 8 步，正撞他踢。
+     // 2400 局配对 +1.92pt（p=0.043），但 G1 反向，属弱候选。
+     int dashml_unarmed = 1;
+@@ -167,7 +166,6 @@
+     bool block = true;     // 规则开了格挡时会挡
+     int block_thr = 25000; // 站着不死时，格挡定价 V 到这个分才挡（调低 = 更愿意挡）
+     long long budget = 7000;  // 每步大约最多推演多少个 Game::step（超过就不再看新的候选；4v4 实测单步最多约 8 毫秒）
+-    int commit_kick = 0;   // 1 = 格挡也用真实近战链检查承诺后的踢击/落坑风险（Qwen 实验开关，默认关）
+     bool intercept = true; // 躲不开时朝飞来的镖扔镖，把它撞下来（镖撞镖，第三版）
+     bool kickstun = true;  // 踢：把"踢中、对手进入被踢硬直"也算成功（之后捡镖补刀）
+     int close_d = 0;       // 离对手不到这么远、覆盖率够 close_c 时，出手不看软风险（0 = 关）
+@@ -172,7 +170,5 @@
+     int close_d = 0;       // 离对手不到这么远、覆盖率够 close_c 时，出手不看软风险（0 = 关）
+     int close_c = 60;
+-    int mel_w = 0;         // 近身冲砍 / 踢的威胁，每种闪不掉的算几份风险（0 = 不考虑）
+-    int mel_far = 6000;    // 对手在这么近时才考虑近身威胁
+     int near_dart = 3000;  // 地上的镖离主人这么近，算他马上又有镖
+     int recall_far = 6500; // 拿着镖的对手在这么近时不开始召回
+     bool nokick = false;   // 空手时不去踢拿着镖、没在硬直的对手（被踢落坑新规则下关掉：踢中能打断出手、硬直 12 步，推演判断安全就踢；对旧版 1v1 228:154）
+@@ -211,10 +207,6 @@
+     // 而格挡后 30 步内死亡占我们全部死亡的 20%。四人局里第三个对手/镖主人会趁这 8 步冲上来补刀。
+     int ffa_block = -1;        // 四人局格挡：-1 = 原行为；0 = 不主动格挡（只保留"站着必死"以外的情况也不挡）；2 = 严格（还要求镖落点离主人 ≥3.5m 且身边 3.5m 内没有第三个对手）
+-    // 回放证据（128 局 arena 强敌场 + 官方混合场）：我们的死亡里 61% 在 4.4m 内被镖打中，95% 的凶手=最近对手；
+-    // E1 距离底线（floor_d=4200）在 1v1 里被关掉（floor_w=0），但四人局的死亡分布显示它在这里才对。
+-    // 官方场 960 局配对：floor_w 60/150 局分 +0.02/+0.09，死亡 0.551→0.539→0.520、击杀不降（剂量响应成立）。
+-    int ffa_e1w = 0;           // >0：四人局 E1 距离底线的扣分权重（每压进 1mm 扣多少）；0 = 沿用 P.floor_w
+     int blkpen2 = 40;      // 认出他会格挡以后用的折扣
+     int blkpen = 0;       // 对手能站着挡下这一镖时，覆盖率打几折（百分比扣减）
+     bool selfblk = true;   // 躲闪推演里把"原地等着格挡"也当成一种躲法
+@@ -302,12 +294,6 @@
+         ox = vx * s;
+         oy = vy * s;
+     }
+-    static u64 mix64(u64 h) {
+-        h ^= h >> 33; h *= 0xff51afd7ed558ccdULL;
+-        h ^= h >> 33; h *= 0xc4ceb9fe1a85ec53ULL;
+-        h ^= h >> 33; return h;
+-    }
+-    u64 jseed = 0;  // 本局走位随机种子（由出生点决定，局内固定、双方不可预知）
+     static bool dbg_on(i64 t) {
+         static const char* e = std::getenv("PRO_DEBUG");
+         return e && std::atoll(e) == t;
+@@ -795,54 +781,6 @@
+                 }
+             }
+-            // 近身威胁：他（从推演起点或 N 步后起）直接冲上来砍 / 踢（能冲刺就冲刺接近战），我看到后跑开或先砍他
+-            if ((use_counter && P.mel_w > 0 || P.commit_kick == 1) && E.alive && E.st != S_STUN && ilen(E.x - Me.x, E.y - Me.y) < P.mel_far) {
+-                if (!have_traj) {
+-                    traj(pl, H + 40, tx, ty, free_at);
+-                    have_traj = true;
+-                }
+-                const i64 la = iatan2(Me.y - E.y, Me.x - E.x);
+-                for (int at = 0; at <= N; at += imax(1, N)) {
+-                    int bestd = -1;
+-                    const int ndd = (cf.block && have_now) ? 4 : 3;
+-                    for (int dd = 0; dd < ndd; ++dd) {
+-                        Plan q = pl;
+-                        q.dodge = la + (dd == 0 ? 0 : dd == 1 ? 6000 : -6000);
+-                        q.dodge_at = imax(free_at, at + 1);
+-                        q.cs_who = dd == 3 ? who : -1;
+-                        q.blk = dd == 3;  // 站着等他进挥砍范围
+-                        Opp op;
+-                        op.who = who;
+-                        op.react = 0;
+-                        op.ex = E.vx;
+-                        op.ey = E.vy;
+-                        op.run = at;
+-                        op.mel = at;
+-                        const Res r = roll(q, op, H);
+-                        if (r.invalid) { bestd = H + 1; break; }
+-                        const int v = r.my_death < 0 ? H + 1 : r.my_death;
+-                        bestd = imax(bestd, v);
+-                        if (bestd > H) break;
+-                    }
+-                    if (bestd <= H && soft) *soft += P.mel_w;
+-                    if (P.commit_kick == 1 && pl.first.act == A_MELEE) {
+-                        // commit_kick：格挡/近战承诺不可撤回，评估 pl 自身在该进攻时机下的死亡，
+-                        // 不能被"换个躲闪方向能活"的 imax 聚合掩盖（否则格挡候选仍会通过否决）。
+-                        // 只作用于近战承诺候选：对全部候选开会把常见近身局面过度判死（A/B -8.1pt）。
+-                        Plan q = pl;
+-                        q.dodge_at = imax(free_at, at + 1);
+-                        Opp op;
+-                        op.who = who;
+-                        op.react = 0;
+-                        op.ex = E.vx;
+-                        op.ey = E.vy;
+-                        op.run = at;
+-                        op.mel = at;
+-                        const Res r = roll(q, op, H);
+-                        if (!r.invalid && r.my_death >= 0) worst = imin(worst, r.my_death);
+-                    }
+-                }
+-            }
+         }
+         return worst;
+     }
+```
+
+## 论证（≤6 行）
+
+1. `commit_kick` 默认 0、`mel_w` 默认 0：近身威胁块的门 `(use_counter && P.mel_w > 0 || P.commit_kick == 1)` 恒假 → 整块（798–845）不可达，删块即删两字段的全部使用点；块内 `q/op/r/bestd` 均为局部量，无外部副作用（只有 `traj` 的 `++work`，恒假路径本就不执行）。
+2. `floor_d`、`ffa_e1w` 在 batch3 删 E1 块后全文零引用（仅注释提及），删字段 + 其证据注释；无 DS 字段受影响，故无 dump 行需删。
+3. `jseed` 零引用；`mix64` 是 `Core` 的 static 成员，全文（含 88–2053）无其他调用方 → 函数一并删；若外部另有调用请回退该函数删除。
+4. `safety()` 的 `use_counter` 仍被 732 行反扔块使用，且 1608/1698/1860 传 `true` → 保留形参，不做签名简化（未取【风险】项）。
+5. 未触碰 80–87、est_gate、counter_dodge_lag、ffa_push、ffa_block、nokick/nokick_multi、dashml_unarmed、herd、throw_model 簇。
+
+## 【跳过】清单
+
+- 无跳过项。唯一保守决定：`safety(..., bool use_counter, ...)` 形参保留（仍有 `true` 调用方），未简化签名。
