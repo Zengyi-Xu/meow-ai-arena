@@ -258,12 +258,12 @@ struct Core {
         if (shrecs.empty() && sh_msv < 0) return;
         if (sh_msv >= 0)
             std::fprintf(stderr, "SH {\"g\":%d,\"t\":%lld,\"st\":2,\"act\":0,\"who\":-1,\"d\":-1,\"cov\":%lld,"
-                                 "\"hv\":%lld,\"sf\":%lld,\"fost\":-1,\"fodart\":-1,\"mecd\":-1}\n",
-                         sh_game, t, sh_msv, sh_msv, sh_msf);
+                                 "\"hv\":%lld,\"sf\":%lld,\"fost\":-1,\"fodart\":-1,\"mecd\":-1,\"curh\":%d}\n",
+                         sh_game, t, sh_msv, sh_msv, sh_msf, curH);
         for (const ShRec& r : shrecs)
             std::fprintf(stderr, "SH {\"g\":%d,\"t\":%lld,\"st\":%d,\"act\":%d,\"who\":%d,\"d\":%lld,\"cov\":%lld,"
-                                 "\"hv\":%lld,\"sf\":%lld,\"fost\":%lld,\"fodart\":%lld,\"mecd\":%lld}\n",
-                         sh_game, r.t, r.stage, r.act, r.who, r.d, r.c, r.hv, r.sf, r.fost, r.fodart, r.mecd);
+                                 "\"hv\":%lld,\"sf\":%lld,\"fost\":%lld,\"fodart\":%lld,\"mecd\":%lld,\"curh\":%d}\n",
+                         sh_game, r.t, r.stage, r.act, r.who, r.d, r.c, r.hv, r.sf, r.fost, r.fodart, r.mecd, curH);
         std::fprintf(stderr, "SHD {\"g\":%d,\"t\":%lld,\"act\":%d}\n", sh_game, t, chosen);
         shrecs.clear();
     }

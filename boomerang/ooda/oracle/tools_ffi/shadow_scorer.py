@@ -74,17 +74,25 @@ def main():
 
     # 每 tick 的 move_sv（支配比较基准）：move 记录(st==2,act==0)的 hv
     tick_msv = {}
+    tick_curh = {}  # 新增：记录每 tick 的 curH（用于 hv_need = min(move_sv, curH+1)）
     for gt, cands in ticks.items():
         for e in cands.values():
             c = e["c"]
             if c["act"] == 0 and 2 in e["st"]:
                 tick_msv[gt] = c["hv"]
+                # 从 move 记录推断 curH：move 的 hv 就是 curH（安全值）
+                tick_curh[gt] = c["hv"]
 
     # z 归一化（跨 act 统一量纲；常数特征 std=0 保持 0）
     def feats_m(c, gt):
         f = feats(c)
         msv = tick_msv.get(gt, 0)
-        f["margin"] = (c["hv"] - msv) if c["act"] != 0 else 0.0
+        curh = tick_curh.get(gt, 0)
+        # 修复：与脊柱 hv_need = min(move_sv, curH+1) 对齐
+        # 当 move_sv > curH+1 时，脊柱允许 hv >= curH+1 的攻击
+        # 影子应使用 hv_need = min(msv, curh+1) 作为基准
+        hv_need = min(msv, curh + 1) if curh > 0 else msv
+        f["margin"] = (c["hv"] - hv_need) if c["act"] != 0 else 0.0
         return f
     keys = [k for k in feats(allc[0]).keys()] if allc else []
     keys = keys + ["margin"]
