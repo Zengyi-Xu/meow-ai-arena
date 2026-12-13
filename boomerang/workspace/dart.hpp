@@ -1181,6 +1181,7 @@ struct Game {
                 Q.st = S_FREE;
             }
             Q.msg = (mates(seat, k) || k == seat) ? p[k].msg : 0;  // 消息不延迟
+            if (k == seat) { Q.cause = P.cause; Q.killer = P.killer; Q.dead_t = P.dead_t; }  // 自知：自己怎么死的对自己可见（对辩 G9 修：协议原本不传，死因恒为 K_NONE 占位）
             const Dart& D = old ? S->d[k] : d[k];
             Dart& E = o.d[k];
             E = Dart();
