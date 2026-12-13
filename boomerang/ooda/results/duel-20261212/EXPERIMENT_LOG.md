@@ -670,3 +670,12 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
   → PYTHONPATH 验证修复可行 → ESCALATION 请示，未动输入文件、未越权。
 - 批复选 B（授权本地修，范围限定两项），DIRECTIVE 已落盘 xiaohei/。
 - 本地 make_job.py 已修（repo/ 嵌套 + match.py）。mimo 已关停，Qwen4-3B 下载中（~42min）。
+
+## 2026-12-13 FFA 死因批量分析（Qwen4，20 局 6 死）
+- 6/6 环境死（坠坑/塌陷，killer=-1）；未见被对手击杀死亡——FFA 生存端死因单一。
+- 机制（Qwen 回放分析）：①sv=15 饱和但坑不在 15 步代价内（"认为安全地走向坑"）②sv 递减 9 步无消费
+  ③预算耗尽兜底（work=74 签名）3/6 ④动作锁定（投掷/格挡/DASH）落点无地形校验——
+  "隔着坑冲刺 +30000"被滥用为死亡向量。
+- H1 假设：坑/塌陷硬掩码 + 落点校验器 + 兜底路径校验。验证探针：sv_sat_steps/pit_reject_cnt/
+  death_after_nosrch；判据：cause=0/百局降 ≥70% 且被杀率不显著升。
+- 状态：待反方对辩 → 实现 → A/B。
