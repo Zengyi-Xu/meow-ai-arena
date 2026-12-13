@@ -244,6 +244,23 @@ struct Params {
 };
 
 struct Core {
+    // ---- SHADOWLOG（REARCH Step 0）：候选特征转储，只记录不裁决 ----
+    struct ShRec { long long t; int stage; int act; int who; long long d; long long c; long long hv; long long sf;
+                   long long fost; long long fodart; long long mecd; };
+    mutable std::vector<ShRec> shrecs;
+    static bool shadow_on() {
+        static const char* e = std::getenv("OODA_SHADOW");
+        return e && *e && std::atoi(e) != 0;
+    }
+    void shadow_dump(long long t, int chosen) const {
+        if (shrecs.empty()) return;
+        for (const ShRec& r : shrecs)
+            std::fprintf(stderr, "SH {\"t\":%lld,\"st\":%d,\"act\":%d,\"who\":%d,\"d\":%lld,\"cov\":%lld,"
+                                 "\"hv\":%lld,\"sf\":%lld,\"fost\":%lld,\"fodart\":%lld,\"mecd\":%lld}\n",
+                         r.t, r.stage, r.act, r.who, r.d, r.c, r.hv, r.sf, r.fost, r.fodart, r.mecd);
+        std::fprintf(stderr, "SHD {\"t\":%lld,\"act\":%d}\n", t, chosen);
+        shrecs.clear();
+    }
     Params P;
     static const int HB = 64;
     Player myp[HB];
@@ -1066,6 +1083,7 @@ struct Core {
 #else
         Action out = think(o);
 #endif
+        if (shadow_on()) shadow_dump(o.t, int(out.act));
         DS.work_sum += work; DS.bud_sum += bud; ++DS.nsteps;
         if (stats_on() && o.t % 100 == 0) DS.dump(o.t, me, int(cf.mode));
         if (std::getenv("PRO_WORKLOG")) std::fprintf(stderr, "W %lld %d %lld\n", o.t, me, work);
@@ -1843,6 +1861,10 @@ struct Core {
                 bool dbg_mr = false;
                 auto consider = [&](const Action& a, int need, bool stun_ok = false, bool recovery_penalty = false,
                                     int then_at = -1, int then_who = -1) {
+                    // SHADOWLOG stage0：候选生成即记录（含将被门槛灭掉的反事实候选）
+                    if (shadow_on() && a.act != A_NONE)
+                        shrecs.push_back({o.t, 0, a.act, who, d, -1, -1, -1,
+                                          nowST[who], nowDart[who], o.me().cd});
                     const int ak = a.act == A_THROW ? 2 : 0;
                     if (stats_on()) ++DS.atk_gen[ak];
                     if (a.act == A_THROW) ++DS.try_;
@@ -1918,6 +1940,13 @@ struct Core {
                     }
                     int sf = 0;
                     const int hv = safety(pl, foes, true, nullptr, &sf);
+                    if (shadow_on()) {
+                        for (auto it = shrecs.rbegin(); it != shrecs.rend(); ++it)
+                            if (it->stage == 0 && it->act == a.act && it->who == who && it->t == o.t) {
+                                it->stage = 2; it->c = c; it->hv = hv; it->sf = sf;
+                                break;
+                            }
+                    }
                     const int hv_need = imin(move_sv, curH + 1);
                     const int soft_need = move_soft + 1;
                     if (hv < hv_need || sf > soft_need) {  // 出手不能比"不出手、挑最安全的走法"明显更危险
