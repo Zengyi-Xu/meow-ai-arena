@@ -248,17 +248,23 @@ struct Core {
     struct ShRec { long long t; int stage; int act; int who; long long d; long long c; long long hv; long long sf;
                    long long fost; long long fodart; long long mecd; };
     mutable std::vector<ShRec> shrecs;
+    long long sh_msv = -1, sh_msf = -1;   // 本 tick 最优移动候选的安全值（影子用）
+    int sh_game = 0;                      // 影子日志的局序号（t 跨局重复，需要它分组）
     static bool shadow_on() {
         static const char* e = std::getenv("OODA_SHADOW");
         return e && *e && std::atoi(e) != 0;
     }
     void shadow_dump(long long t, int chosen) const {
-        if (shrecs.empty()) return;
+        if (shrecs.empty() && sh_msv < 0) return;
+        if (sh_msv >= 0)
+            std::fprintf(stderr, "SH {\"g\":%d,\"t\":%lld,\"st\":2,\"act\":0,\"who\":-1,\"d\":-1,\"cov\":%lld,"
+                                 "\"hv\":%lld,\"sf\":%lld,\"fost\":-1,\"fodart\":-1,\"mecd\":-1}\n",
+                         sh_game, t, sh_msv, sh_msv, sh_msf);
         for (const ShRec& r : shrecs)
-            std::fprintf(stderr, "SH {\"t\":%lld,\"st\":%d,\"act\":%d,\"who\":%d,\"d\":%lld,\"cov\":%lld,"
+            std::fprintf(stderr, "SH {\"g\":%d,\"t\":%lld,\"st\":%d,\"act\":%d,\"who\":%d,\"d\":%lld,\"cov\":%lld,"
                                  "\"hv\":%lld,\"sf\":%lld,\"fost\":%lld,\"fodart\":%lld,\"mecd\":%lld}\n",
-                         r.t, r.stage, r.act, r.who, r.d, r.c, r.hv, r.sf, r.fost, r.fodart, r.mecd);
-        std::fprintf(stderr, "SHD {\"t\":%lld,\"act\":%d}\n", t, chosen);
+                         sh_game, r.t, r.stage, r.act, r.who, r.d, r.c, r.hv, r.sf, r.fost, r.fodart, r.mecd);
+        std::fprintf(stderr, "SHD {\"g\":%d,\"t\":%lld,\"act\":%d}\n", sh_game, t, chosen);
         shrecs.clear();
     }
     Params P;
@@ -1106,8 +1112,9 @@ struct Core {
             }
             return Action();
         }
-        if (o.t == 0) { nThrow = nPunish = nThrowKill = 0; lastThrowT = -1000; adaptPassive = false; prevMyDartSt = 0; prevMeSt = 0; lastLockT = -100000; for (int k = 0; k < 8; ++k) foeDeadT[k] = -1000; }
+        if (o.t == 0) { ++sh_game; nThrow = nPunish = nThrowKill = 0; lastThrowT = -1000; adaptPassive = false; prevMyDartSt = 0; prevMeSt = 0; lastLockT = -100000; for (int k = 0; k < 8; ++k) foeDeadT[k] = -1000; }
         dbg_sv = 0;
+        sh_msv = sh_msf = -1;
         for (int k = 0; k < o.n; ++k)
             if (o.p[k].vis) {
                 if (k != me && pred_t[k] > 0) {  // 先算"上一帧外推 vs 这一帧实际"的误差
@@ -1813,6 +1820,7 @@ struct Core {
                 pick = pl.first;
                 move_sv = sv;
                 move_soft = sf;
+                if (shadow_on()) { sh_msv = sv; sh_msf = sf; }
                 dbg_sv = sv;
                 if (c.dash) pickWhy = "DASH_MOVE";
                 else if (go_dart) pickWhy = "MOVE_DART";
