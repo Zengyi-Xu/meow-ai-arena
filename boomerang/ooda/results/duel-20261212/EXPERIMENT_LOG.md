@@ -679,3 +679,36 @@ Qwen guard 审查首次为 HTTP timeout，模型列表接口随后恢复；已�
 - H1 假设：坑/塌陷硬掩码 + 落点校验器 + 兜底路径校验。验证探针：sv_sat_steps/pit_reject_cnt/
   death_after_nosrch；判据：cause=0/百局降 ≥70% 且被杀率不显著升。
 - 状态：待反方对辩 → 实现 → A/B。
+
+# ============ 压缩交接点（2026-12-13 ~14:00，上下文将压缩，此后从本条目恢复）============
+
+## 此刻状态（全部已提交，工作树干净时可信任 git log）
+- 代码：player.cpp ~2070 行。决策脊柱 BLOCK>RECALL>THROW>INTERCEPT>MOVE 完成；探针全部参数门默认关。
+- 正式目标：**BT +50（200.5→250.5）**，月度复核；<+15 触发换赛道评估。破零目标=held-out +1.5pt。
+- H1 三臂实验**正在后台跑**（bash-ijlrlmc4）：base / PITMASK=1 / PITW=30000+DASHJUMP_SAFE=1，
+  train 族 600 局×3，结果在 results/h1-screen.json。出来后：①看胜率 ②跑 FFA 死因探针
+  （20局/臂数 DTH 行数，判别判据=对辩预注册：C 单独消 ≥80% 坑死且 B 无增量→量纲错配确诊）。
+- 等小黑：DIRECTIVE（选B授权修包：补 workspace/match.py + 加 repo/ 嵌套层）已投 mail/to_xiaohei/；
+  修完自检后跑 BT 基线（49,920局×2）。我的 make_job.py 已修同样缺陷。
+- 信箱/通知架构：mail/ 双向协议 + watch_mailbox.py 后台循环（bash-m5qht43b，零token看守，
+  写 ATTENTION_K28.md）+ 我每2小时安全网 cron（01M9QDT9TMN5M9028JGBW2KZWD，只读 ATTENTION）。
+  人类已退出中转。看守循环随本会话死亡——提权后可用 schtasks 永久化。
+
+## 今日十连否（全部留档默认关，勿重试）
+COVER扫/TCLose扫/HERD/HERD2/dodge_lag↑/passive_rec/THROW_HOLD/AP_FIX/SAFEMEL×2/PITAIM(对辩击毙)。
+Meta-pattern：参数级+单机制级+估值修复级探针在当前均衡全部洗平/为负。
+**剩余两条主线**：①死因驱动修复（H1 在跑）②对 astra 针对性训练（.55 是最大单项失分）。
+
+## 关键工具位置
+- evotune 变体模板：oracle/evotune_*.py（克隆 sed 改 GRID/BASE_ENV/results 目录）；abx.py 多 cfg 配对。
+- Qwen 委托：oracle/qwen_delegate.py（--context 格式 path:first:last，相对 oracle/，今天两次笔误）。
+- GPU 队列：oracle/results/qwen-solo/queue/GPU_STANDING_QUEUE.md；对辩协议=每个新机制先反方对辩。
+- 压缩自动化：docs/COMPACT_AUTOMATION.md（同一 js 单元格：点(760,762)→type /compact→等900ms→点发送箭头(1050,810)）。
+- 蒸馏文档：docs/LESSONS.md（Qwen 资料员维护，新会话先读它）。
+- 24局零漂移基线：results/qwen-solo/zero-drift/base_*.txt（旧二进制 sim_commitkick.exe 生成，勿删）。
+- 编译："D:/kimi_workspace/AI-games/arena006/tools/w64devkit/bin/g++.exe" -std=c++17 -O2 -I ../../workspace -o sim.exe sim.cpp（在 oracle/ 下；sim.cpp #include ../player.cpp）。
+
+## 恢复后立即做
+1. 读 TaskOutput bash-ijlrlmc4 → H1 三臂结果 → FFA 死因探针（OODA_DEATHTRACE=1，20局/臂数DTH）。
+2. 读 ATTENTION_K28.md（小黑可能已回 BT 基线/RECEIPT）→ 终审 → 记入 BT 基线。
+3. 按 H1 判据裁决；若 C 臂确诊量纲错配，做 held-out 复核后晋级为交付默认值（首个正收益）。
