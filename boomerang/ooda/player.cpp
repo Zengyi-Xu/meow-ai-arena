@@ -223,6 +223,7 @@ struct Params {
     int herd = 0;              // 1 = 逼位绕行：双方持镖对峙时，选对手背后更封闭的一侧绕（详见 orbit 分支）
     int herd2 = 0;             // 逼位梯度权重：移动打分项，"让对手更封闭"的走法加分（tie-break 级；v1 已否决）
     int passive_rec = 0;       // >0：adaptPassive 单向锁的时间衰减（锁后多少步自动重试出手）；0=旧单向锁
+    int throw_hold = 0;        // G10：投掷候选出手后的横移尾巴步数（0=旧行为站定；Codex 终审建议扫 4/6）
     int softw = 15000;     // 躲闪时"对手完美预判扔镖、我看到也来不及"的每种时机扣多少分
     int push = 3000;      // 离对手比射程远、都有镖时，"被完美预判反扔的风险"每种扣多少分（越小越敢往前压；15000 = 第二版的保守）
     // v4（晋级）：扔镖"覆盖率"评分里，对手从第几步开始躲。
@@ -1820,6 +1821,14 @@ struct Core {
                     Plan pl;
                     pl.first = a;
                     pl.hold = 0;
+                    // G10 探针（Codex 终审）：投掷候选带"出手后横移尾巴"，与移动基线（hold=8）公平比较。
+                    // 方向垂直于瞄准方向；roll() 真实模拟蓄势期位移对出弹点的影响，coverage/safety 同计划评估。
+                    if (a.act == A_THROW && P.throw_hold > 0) {
+                        pl.hold = P.throw_hold;
+                        const i64 al = imax(i64(1), ilen(a.ax, a.ay));
+                        pl.mx = -a.ay * 1000 / al;
+                        pl.my = a.ax * 1000 / al;
+                    }
                     if (then_at >= 0) { pl.then_at = then_at; pl.then_who = then_who; }
                     bool mr = false;
                     int empty = 0;
